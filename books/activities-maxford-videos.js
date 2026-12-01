@@ -83,6 +83,140 @@
      }
     ]
    }
+  ],
+  "10": [
+   {
+    "type": "videos",
+    "label": "Videos",
+    "icon": "▶️",
+    "title": "Simply Maths Step C videos",
+    "button": {
+     "x": 49,
+     "y": 0.8
+    },
+    "videos": [
+     {
+      "title": "Numbers 10-19",
+      "src": "https://youtu.be/0t75cKkuRNE"
+     },
+     {
+      "title": "Backward 19-10",
+      "src": "https://youtu.be/E2kbT046FCg"
+     },
+     {
+      "title": "Number Words 10-19",
+      "src": "https://youtu.be/ztZ2tYPsmDM"
+     },
+     {
+      "title": "Making Ones & Tens",
+      "src": "https://youtu.be/7IbwGN58bb8"
+     },
+     {
+      "title": "Value of Tens & Ones",
+      "src": "https://youtu.be/Gwij4OKBzaM"
+     },
+     {
+      "title": "Teachers",
+      "src": "https://youtu.be/LazP7F38sts"
+     },
+     {
+      "title": "Parents",
+      "src": "https://youtu.be/CymDkoPlS7I"
+     }
+    ]
+   }
+  ],
+  "15": [
+   {
+    "type": "videos",
+    "label": "Videos",
+    "icon": "▶️",
+    "title": "Simply Maths Step C videos",
+    "button": {
+     "x": 63,
+     "y": 5.5
+    },
+    "videos": [
+     {
+      "title": "Greater & Smaller",
+      "src": "https://youtu.be/uGbWvPjKYgA"
+     },
+     {
+      "title": "Comparing Numbers",
+      "src": "https://youtu.be/35z4B-y5OY8"
+     },
+     {
+      "title": "Count the Dots",
+      "src": "https://youtu.be/1DDVZag13s4"
+     },
+     {
+      "title": "Flat Shapes",
+      "src": "https://youtu.be/_FfbEk5b4tg"
+     },
+     {
+      "title": "Teachers",
+      "src": "https://youtu.be/P6RVpxfyKjw"
+     },
+     {
+      "title": "Parents",
+      "src": "https://youtu.be/gEMaW0v93dw"
+     }
+    ]
+   }
+  ],
+  "19": [
+   {
+    "type": "videos",
+    "label": "Videos",
+    "icon": "▶️",
+    "title": "Simply Maths Step C videos",
+    "button": {
+     "x": 63,
+     "y": 5.5
+    },
+    "videos": [
+     {
+      "title": "Numbers 20-29",
+      "src": "https://youtu.be/ASB0im_Rmc8"
+     },
+     {
+      "title": "Backward 29-20",
+      "src": "https://youtu.be/gf272oL8qi8"
+     },
+     {
+      "title": "Number Words 20-29",
+      "src": "https://youtu.be/ZFPCWqpbyvE"
+     },
+     {
+      "title": "Tens & Ones 20-29",
+      "src": "https://youtu.be/n0QMqcSwWnU"
+     },
+     {
+      "title": "Numbers 30-39",
+      "src": "https://youtu.be/KeQ-JhIGjsA"
+     },
+     {
+      "title": "Backward 39-30",
+      "src": "https://youtu.be/ca7BLKwcpVA"
+     },
+     {
+      "title": "Number Words 30-39",
+      "src": "https://youtu.be/2Y9t_Hjj3WY"
+     },
+     {
+      "title": "Tens & Ones 30-39",
+      "src": "https://youtu.be/d76bKgcRuRE"
+     },
+     {
+      "title": "Teachers 20-39",
+      "src": "https://youtu.be/2_gg4kNsmq0"
+     },
+     {
+      "title": "Parents 20-39",
+      "src": "https://youtu.be/mvwRoHt5VyQ"
+     }
+    ]
+   }
   ]
  },
  "maxford-global-qaida-3-english": {
@@ -182,6 +316,174 @@
      {
       "title": "Vocabulary",
       "src": "https://youtu.be/q903jGrCyMU"
+     }
+    ]
+   }
+  ],
+  "19": [
+   {
+    "type": "videos",
+    "label": "Vocabulary",
+    "icon": "🔤",
+    "title": "Letter Cc Vocabulary for Kids | C Words | ABC Learning",
+    "button": {
+     "x": 68,
+     "y": 20.5
+    },
+    "videos": [
+     {
+      "title": "Vocabulary",
+      "src": "https://youtu.be/TVFrzvQfVyQ"
+     }
+    ]
+   }
+  ],
+  "23": [
+   {
+    "type": "videos",
+    "label": "Story",
+    "icon": "📖",
+    "title": "Story of Letter Dd for Kids | Alphabet Learning | Preschool",
+    "button": {
+     "x": 68,
+     "y": 20.5
+    },
+    "videos": [
+     {
+      "title": "Story",
+      "src": "https://youtu.be/j5z1utmFPgE"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "Phonic Poem",
+    "icon": "🎵",
+    "title": "Letter Dd Phonic Poem for Kids | D Sound | ABC Phonics",
+    "button": {
+     "x": 68,
+     "y": 25.0
+    },
+    "videos": [
+     {
+      "title": "Phonic Poem",
+      "src": "https://youtu.be/KQU7Y511GJM"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "Vocabulary",
+    "icon": "🔤",
+    "title": "Letter Dd Vocabulary for Kids | D Words | ABC Learning",
+    "button": {
+     "x": 68,
+     "y": 29.5
+    },
+    "videos": [
+     {
+      "title": "Vocabulary",
+      "src": "https://youtu.be/oZkVoypd29c"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "Animals & Birds",
+    "icon": "🐦",
+    "title": "Animals and Birds Names for Kids | English Vocabulary",
+    "button": {
+     "x": 68,
+     "y": 34.0
+    },
+    "videos": [
+     {
+      "title": "Animals & Birds",
+      "src": "https://youtu.be/Jk0kzxfnA7U"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "Review",
+    "icon": "🔁",
+    "title": "Alphabet Review A to D for Kids | ABC Phonics & Revision",
+    "button": {
+     "x": 68,
+     "y": 38.5
+    },
+    "videos": [
+     {
+      "title": "Review",
+      "src": "https://youtu.be/yA223ALPUm4"
+     }
+    ]
+   }
+  ],
+  "31": [
+   {
+    "type": "videos",
+    "label": "Vocabulary",
+    "icon": "🔤",
+    "title": "Letter Ee Vocabulary for Kids | E Words | ABC Learning",
+    "button": {
+     "x": 68,
+     "y": 20.5
+    },
+    "videos": [
+     {
+      "title": "Vocabulary",
+      "src": "https://youtu.be/pGg_nI6EwhM"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "Activities",
+    "icon": "🎨",
+    "title": "Letter Ee Activities for Kids | Fun ABC Learning",
+    "button": {
+     "x": 68,
+     "y": 25.0
+    },
+    "videos": [
+     {
+      "title": "Activities",
+      "src": "https://youtu.be/AVedaIp1SUI"
+     }
+    ]
+   }
+  ],
+  "35": [
+   {
+    "type": "videos",
+    "label": "Vocabulary",
+    "icon": "🔤",
+    "title": "Letter Ff Vocabulary for Kids | F Words | ABC Learning",
+    "button": {
+     "x": 68,
+     "y": 20.5
+    },
+    "videos": [
+     {
+      "title": "Vocabulary",
+      "src": "https://youtu.be/ubTDaEf2yvQ"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "Activities",
+    "icon": "🎨",
+    "title": "Letter Ff Activities for Kids | Fun ABC Learning",
+    "button": {
+     "x": 68,
+     "y": 25.0
+    },
+    "videos": [
+     {
+      "title": "Activities",
+      "src": "https://youtu.be/Wy5iQaUzYTg"
      }
     ]
    }
@@ -751,7 +1053,7 @@
     "type": "videos",
     "label": "نظم",
     "icon": "🎵",
-    "title": "Alif (ا) Urdu Phonic Poem for Kids",
+    "title": "Urdu Qaida Alif (ا) | Urdu Alphabet Poem for Kids",
     "button": {
      "x": 41.3,
      "y": 24.0
@@ -759,7 +1061,7 @@
     "videos": [
      {
       "title": "نظم",
-      "src": "https://youtu.be/GYidCcyksUk"
+      "src": "https://youtu.be/Py1ZVSb4hx0"
      }
     ]
    },
@@ -1379,12 +1681,28 @@
   "56": [
    {
     "type": "videos",
+    "label": "کہانی",
+    "icon": "📖",
+    "title": "Story of Letter Daal د | Urdu Alphabet for Kids",
+    "button": {
+     "x": 37.7,
+     "y": 19.5
+    },
+    "videos": [
+     {
+      "title": "کہانی",
+      "src": "https://youtu.be/lKxfwn-jXvg"
+     }
+    ]
+   },
+   {
+    "type": "videos",
     "label": "نظم",
     "icon": "🎵",
     "title": "Daal (د) Urdu Phonic Poem for Kids",
     "button": {
      "x": 41.3,
-     "y": 19.5
+     "y": 24.0
     },
     "videos": [
      {
@@ -1400,7 +1718,7 @@
     "title": "Daal (د) Urdu Words Recognition for Kids",
     "button": {
      "x": 37.7,
-     "y": 24.0
+     "y": 28.5
     },
     "videos": [
      {
@@ -1416,7 +1734,7 @@
     "title": "Daal (د) Urdu Letter Recognition & Writing for Kids",
     "button": {
      "x": 36.0,
-     "y": 28.5
+     "y": 33.0
     },
     "videos": [
      {
@@ -1474,6 +1792,38 @@
       "src": "https://youtu.be/_DtzecVI1BQ"
      }
     ]
+   },
+   {
+    "type": "videos",
+    "label": "اساتذہ",
+    "icon": "👩‍🏫",
+    "title": "Letter Ddaal ڈ | Teacher's Guide | Urdu Qaida",
+    "button": {
+     "x": 36.0,
+     "y": 33.0
+    },
+    "videos": [
+     {
+      "title": "اساتذہ",
+      "src": "https://youtu.be/uygJRVrj64g"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "والدین",
+    "icon": "👪",
+    "title": "Letter Ddaal ڈ | Parent's Guide | Urdu Qaida",
+    "button": {
+     "x": 36.0,
+     "y": 37.5
+    },
+    "videos": [
+     {
+      "title": "والدین",
+      "src": "https://youtu.be/oG8q6VvIWw8"
+     }
+    ]
    }
   ],
   "62": [
@@ -1529,7 +1879,7 @@
     "type": "videos",
     "label": "لکھائی",
     "icon": "✏️",
-    "title": "Zaal (ذ) Urdu Letter Recognition & Writing for Kids",
+    "title": "Letter Zaal ذ Writing Practice | Urdu Qaida for Kids",
     "button": {
      "x": 36.0,
      "y": 33.0
@@ -1537,6 +1887,22 @@
     "videos": [
      {
       "title": "لکھائی",
+      "src": "https://youtu.be/YCsX_G81c7E"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "لکھائی 2",
+    "icon": "✏️",
+    "title": "Zaal (ذ) Urdu Letter Recognition & Writing for Kids",
+    "button": {
+     "x": 32.5,
+     "y": 37.5
+    },
+    "videos": [
+     {
+      "title": "لکھائی 2",
       "src": "https://youtu.be/IsJbaAc8iJY"
      }
     ]
@@ -1957,12 +2323,28 @@
    },
    {
     "type": "videos",
+    "label": "کہانی 2",
+    "icon": "📖",
+    "title": "Suaad (ص) Urdu Alphabet Story for Kids | Preschool & Homeschooling",
+    "button": {
+     "x": 34.3,
+     "y": 24.0
+    },
+    "videos": [
+     {
+      "title": "کہانی 2",
+      "src": "https://youtu.be/XmK9CXKx_qk"
+     }
+    ]
+   },
+   {
+    "type": "videos",
     "label": "نظم",
     "icon": "🎵",
     "title": "Suaad (ص) Urdu Phonic Poem for Kids",
     "button": {
      "x": 41.3,
-     "y": 24.0
+     "y": 28.5
     },
     "videos": [
      {
@@ -1978,7 +2360,7 @@
     "title": "Suaad (ص) Urdu Phonic Poem for Kids",
     "button": {
      "x": 37.7,
-     "y": 28.5
+     "y": 33.0
     },
     "videos": [
      {
@@ -1994,7 +2376,7 @@
     "title": "Suaad (ص) Urdu Words for Kids",
     "button": {
      "x": 37.7,
-     "y": 33.0
+     "y": 37.5
     },
     "videos": [
      {
@@ -2010,12 +2392,94 @@
     "title": "Suaad (ص) Urdu Letter Recognition & Writing",
     "button": {
      "x": 36.0,
-     "y": 37.5
+     "y": 42.0
     },
     "videos": [
      {
       "title": "لکھائی",
       "src": "https://youtu.be/FmqGnI75JOs"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "لکھائی 2",
+    "icon": "✏️",
+    "title": "Suaad (ص) Urdu Letter Recognition & Writing | Preschool & Homeschoolin",
+    "button": {
+     "x": 32.5,
+     "y": 46.5
+    },
+    "videos": [
+     {
+      "title": "لکھائی 2",
+      "src": "https://youtu.be/SM0RfRmpZss"
+     }
+    ]
+   }
+  ],
+  "90": [
+   {
+    "type": "videos",
+    "label": "کہانی",
+    "icon": "📖",
+    "title": "Story of Urdu Letter Zuaad (ض) for Kids | Zuaad Ki Kahani | Urdu Alpha",
+    "button": {
+     "x": 37.7,
+     "y": 19.5
+    },
+    "videos": [
+     {
+      "title": "کہانی",
+      "src": "https://youtu.be/1rivdFcmF5I"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "نظم",
+    "icon": "🎵",
+    "title": "Urdu Letter Zuaad (ض) Sound Poem | Harf Zuaad Ki Awaz Nazm Ke Sath | U",
+    "button": {
+     "x": 41.3,
+     "y": 24.0
+    },
+    "videos": [
+     {
+      "title": "نظم",
+      "src": "https://youtu.be/REdD6u9aa-E"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "الفاظ",
+    "icon": "🔤",
+    "title": "New Words with Urdu Letter Zuaad (ض) | Harf Zuaad Se Naye Alfaaz | Urd",
+    "button": {
+     "x": 37.7,
+     "y": 28.5
+    },
+    "videos": [
+     {
+      "title": "الفاظ",
+      "src": "https://youtu.be/cZoCfHk_yFY"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "لکھائی",
+    "icon": "✏️",
+    "title": "Urdu Letter Zuaad (ض) Recognition & Writing | Harf Zuaad Ki Pehchan Au",
+    "button": {
+     "x": 36.0,
+     "y": 33.0
+    },
+    "videos": [
+     {
+      "title": "لکھائی",
+      "src": "https://youtu.be/VEB4VJOrPxY"
      }
     ]
    }
@@ -2617,12 +3081,44 @@
   "128": [
    {
     "type": "videos",
+    "label": "کہانی",
+    "icon": "📖",
+    "title": "Urdu Qaida Meem (م) | Urdu Alphabet Story for Kids",
+    "button": {
+     "x": 37.7,
+     "y": 19.5
+    },
+    "videos": [
+     {
+      "title": "کہانی",
+      "src": "https://youtu.be/0cBVd7cxLQo"
+     }
+    ]
+   },
+   {
+    "type": "videos",
+    "label": "نظم",
+    "icon": "🎵",
+    "title": "Letter Meem (م) Phonic Poem | Urdu Phonics for Kids",
+    "button": {
+     "x": 41.3,
+     "y": 24.0
+    },
+    "videos": [
+     {
+      "title": "نظم",
+      "src": "https://youtu.be/iCu9-eUIdWI"
+     }
+    ]
+   },
+   {
+    "type": "videos",
     "label": "الفاظ",
     "icon": "🔤",
     "title": "New Words with Urdu Letter Meem (م)",
     "button": {
      "x": 37.7,
-     "y": 19.5
+     "y": 28.5
     },
     "videos": [
      {
@@ -2638,7 +3134,7 @@
     "title": "Urdu Letter Meem (م) Recognition & Writing for Kids",
     "button": {
      "x": 36.0,
-     "y": 24.0
+     "y": 33.0
     },
     "videos": [
      {
@@ -2988,6 +3484,22 @@
   "16": {
    "title": "How to write b",
    "src": "https://youtu.be/ZSl_4NzB81E"
+  },
+  "20": {
+   "title": "How to write c",
+   "src": "https://youtu.be/YgMHpZ8qTrE"
+  },
+  "24": {
+   "title": "How to write d",
+   "src": "https://youtu.be/HOi6XmWBFjM"
+  },
+  "32": {
+   "title": "How to write e",
+   "src": "https://youtu.be/lmdMBhfL9w0"
+  },
+  "36": {
+   "title": "How to write f",
+   "src": "https://youtu.be/uU9D3_mcYd8"
   }
  }
 });

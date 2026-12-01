@@ -132,6 +132,14 @@ def rebuild_library():
                                 v['label'] = g['label']
                         ids = {v['id'] for v in have}
                         item['videos'] = have + [v for v in videos if v['id'] not in ids]
+            # videos-skip.json: videos of another page's letter, or no longer on YouTube ({page: [id]}),
+            # left out of that page (the QR itself is the publisher's to correct)
+            skip = os.path.join(os.path.dirname(m), 'videos-skip.json')
+            if os.path.exists(skip):
+                with open(skip, encoding='utf-8') as f:
+                    for page, ids in json.load(f).items():
+                        if isinstance(qr.get(page), dict):
+                            qr[page]['videos'] = [v for v in qr[page].get('videos', []) if v['id'] not in ids]
             # only pages whose QR really leads to a video get a button
             meta['qr'] = {k: v for k, v in qr.items() if isinstance(v, dict) and v.get('videos')}
         metas.append(meta)

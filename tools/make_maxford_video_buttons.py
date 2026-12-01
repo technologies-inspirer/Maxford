@@ -23,6 +23,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 KINDS = [
     (r"teacher", 'teachers', "Teachers", 'اساتذہ', '👩‍🏫'),
     (r"parent", 'parents', "Parents", 'والدین', '👪'),
+    (r"animals and birds", 'animals', 'Animals & Birds', 'جانور اور پرندے', '🐦'),
     (r"story", 'story', 'Story', 'کہانی', '📖'),
     (r"poem|rhyme", 'poem', 'Phonic Poem', 'نظم', '🎵'),
     (r"words? .*writing", 'words', 'Words & Writing', 'الفاظ اور لکھائی', '✏️'),
@@ -30,9 +31,11 @@ KINDS = [
     (r"vocabulary|words", 'words', 'Vocabulary', 'الفاظ', '🔤'),
     (r"objects", 'objects', 'Objects', 'چیزیں', '🍎'),
     (r"comparison|compare", 'compare', 'Compare', 'موازنہ', '⚖️'),
+    (r"review", 'review', 'Review', 'دہرائی', '🔁'),
+    (r"activit", 'activity', 'Activities', 'سرگرمی', '🎨'),
     (r"lesson", 'lesson', 'Lesson', 'سبق', '📚'),
 ]
-ORDER = ['story', 'poem', 'words', 'objects', 'compare', 'lesson', 'formation', 'teachers', 'parents']
+ORDER = ['story', 'poem', 'words', 'objects', 'compare', 'lesson', 'activity', 'animals', 'review', 'formation', 'teachers', 'parents']
 STEP = 4.5          # between buttons, % of the page height (as in Stemford English 3+)
 # the column's top corner on each page's big picture: (x, y, side); 'left' = x is the column's left edge,
 # 'right' = x is its right edge (the Urdu book reads from the right, its picture is on the left of the letter)
@@ -47,7 +50,7 @@ FILL_FORMATION = {'maxford-global-qaida-3-english'}
 # books whose QR pages have no picture to hold a column (a number chart, a table): one "Videos" button at (x, y),
 # between the page's title and its QR code, opening all the page's videos as tabs, in the publisher's order
 # (videos-extra.json), each tab named as the publisher's list names it ('label')
-GROUP = {'maxford-global-qaida-5-maths': (63, 5.5)}
+GROUP = {'maxford-global-qaida-5-maths': {None: (63, 5.5), '10': (49, 0.8)}}   # page 10: above "Watch this", beside its QR code
 
 
 def library():
@@ -74,13 +77,14 @@ ENGLISH_PAGES = [11, 15, 19, 23, 31, 35, 39, 43, 49, 53, 57, 61, 69, 73, 77, 81,
 def main(show):
     books = {b['id']: b for b in library()}
     out, fills, notes = {}, {}, []
-    for book, (x, y) in GROUP.items():
+    for book, places in GROUP.items():
         extra_path = os.path.join(ROOT, 'books', book, 'videos-extra.json')
         order = json.load(open(extra_path, encoding='utf-8')) if os.path.exists(extra_path) else {}
         for page, item in sorted(books[book].get('qr', {}).items(), key=lambda kv: int(kv[0])):
             vids = item.get('videos', [])
             if not vids:
                 continue
+            x, y = places.get(page, places[None])
             rank = {v['id']: k for k, v in enumerate(order.get(page, []))}
             vids = sorted(vids, key=lambda v: rank.get(v['id'], len(rank)))
             label = 'Videos'
