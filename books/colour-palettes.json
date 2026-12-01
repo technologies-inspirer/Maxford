@@ -917,14 +917,16 @@
         ]
       },
       "3": {
-        "picture": "No requested colouring: black pencil for reading notes, matching or writing",
+        "picture": "Trace the printed numbers 1 to 5",
         "colours": [
+          "red",
           "black"
         ]
       },
       "4": {
-        "picture": "No requested colouring: black pencil for reading notes, matching or writing",
+        "picture": "Trace the printed numbers 6 to 10",
         "colours": [
+          "red",
           "black"
         ]
       },

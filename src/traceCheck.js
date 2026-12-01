@@ -186,6 +186,29 @@ export function finished(ink, covered, maxGap = .08, missShare = .05) {
 // The easier test used when the child lifts their finger: most of the letter gone over, and no whole part of it
 // left out (a 'u' without its stick is not finished; one with a few gaps is, and the gaps are filled in).
 export const nearlyFinished = (ink, covered) => finished(ink, covered, .2, .25);
+
+// Check the part of the printed ink closest to the current stroke.
+export function strokeInk(ink, paths) {
+  const groups = paths.map(() => []);
+  ink.middle.forEach(([x, y], index) => {
+    let closest = 0, distance = Infinity;
+    paths.forEach((path, stroke) => {
+      path.forEach(([px, py]) => {
+        const gap = (x - px) ** 2 + (y - py) ** 2;
+        if (gap < distance) { distance = gap; closest = stroke; }
+      });
+    });
+    groups[closest].push(index);
+  });
+  return groups;
+}
+
+export function strokeInkFinished(ink, indices, covered, onRelease) {
+  if (!indices.length) return false;
+  const missed = indices.filter(index => !covered[index]).map(index => ink.middle[index]);
+  return missed.length <= indices.length * (onRelease ? .25 : .1)
+    && longestGap(missed, ink.step || 3) / ink.h <= (onRelease ? .2 : .1);
+}
 // Group missed points that touch (within two grid steps) and give the size of the biggest group.
 function longestGap(points, step) {
   const seen = new Uint8Array(points.length), near = (step * 2.1) ** 2;

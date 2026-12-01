@@ -7,12 +7,26 @@ import { getLearningBooks } from '../src/data/learningCatalog.js';
 const ID = 'maxford-global-qaida-3-maths';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const exists = path => existsSync(new URL('../' + path, import.meta.url));
-const context = { window: { BOOK_QUESTIONS: {} } };
+const context = { window: { BOOK_ACTIVITIES: {}, BOOK_QUESTIONS: {} } };
 vm.createContext(context);
-for (const file of ['books/library.js', 'books/questions-maxford-maths.js']) vm.runInContext(read(file), context);
-const { PDF_BOOKS, BOOK_QUESTIONS } = JSON.parse(JSON.stringify(context.window));
+for (const file of ['books/library.js', 'books/questions-maxford-maths.js', 'books/activities-maxford-maths.js']) vm.runInContext(read(file), context);
+const { PDF_BOOKS, BOOK_QUESTIONS, BOOK_ACTIVITIES } = JSON.parse(JSON.stringify(context.window));
 const book = PDF_BOOKS.find(item => item.id === ID);
 const questions = BOOK_QUESTIONS[ID];
+
+test('the two Touch and feel number pages support full-page guided filling', () => {
+  for (const [page, first] of [[3, 1], [4, 6]]) {
+    const activity = BOOK_ACTIVITIES[ID][page];
+    assert.equal(activity.type, 'fill');
+    const marks = activity.steps.flatMap(step => step.marks);
+    assert.deepEqual(marks.map(mark => mark.glyph), Array.from({ length: 5 }, (_, i) => String(first + i)));
+    marks.forEach((mark, i) => {
+      const { x, y, w, h } = questions[page][0].lines[i];
+      assert.deepEqual(mark.box, [x, y, w, h]);
+      assert.ok(exists(mark.ink.src), mark.ink.src);
+    });
+  }
+});
 
 // pages whose only task is to say something aloud: About the Book, Contents, and "Number N: count and say"
 const SAY_ONLY = [1, 2, 9, 13, 17, 21, 27, 33, 39, 43, 47, 55, 57, 65, 68, 71, 74, 77, 84, 87, 90, 93, 96];

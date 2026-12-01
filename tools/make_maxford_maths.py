@@ -993,6 +993,10 @@ if __name__ == '__main__':
         name_of = {v.lower(): k for k, v in palettes['colours'].items()}
         pages = {}
         for n in range(1, len(pdf_pages) + 1):
+            if n in (3, 4):
+                pages[str(n)] = {'picture': f'Trace the printed numbers {1 if n == 3 else 6} to {5 if n == 3 else 10}',
+                                 'colours': ['red', 'black']}
+                continue
             qs = data.get(str(n), [])
             colours = ['black'] + [name_of[c.lower()] for q in qs if q['kind'] == 'colour' for p in q['parts'] for c in p['colours']]
             colours = list(dict.fromkeys(colours))

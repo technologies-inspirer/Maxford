@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes } from '../src/traceCheck.js';
+import { evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes, strokeInk, strokeInkFinished } from '../src/traceCheck.js';
 
 // A dotted "L" in a 60 x 60 ink picture: a stick 4 pixels thick down from (20, 6) to (20, 50),
 // then along to (48, 50). Its middle line is what a child should trace.
@@ -8,6 +8,23 @@ const W = 60, H = 60, alpha = new Uint8Array(W * H);
 for (let y = 6; y < 52; y++) for (let x = 18; x < 22; x++) alpha[y * W + x] = 255;
 for (let y = 48; y < 52; y++) for (let x = 18; x < 50; x++) alpha[y * W + x] = 255;
 const ink = inkShape(alpha, W, H);
+
+test('a painted stroke completes despite an offset template and the next stroke needs fresh ink', () => {
+  const stem = evenly([[20, 6], [20, 50]], 2);
+  const base = evenly([[22, 44], [48, 44]], 2);
+  const groups = strokeInk(ink, [stem, base]);
+  const covered = new Uint8Array(ink.middle.length);
+
+  stem.forEach(point => cover(ink, covered, point, 5));
+  assert.equal(strokeInkFinished(ink, groups[0], covered, true), true);
+  assert.equal(strokeInkFinished(ink, groups[1], covered, true), false);
+
+  covered.fill(0);
+  cover(ink, covered, [22, 50], 5);
+  assert.equal(strokeInkFinished(ink, groups[1], covered, true), false);
+  evenly([[22, 50], [48, 50]], 2).forEach(point => cover(ink, covered, point, 5));
+  assert.equal(strokeInkFinished(ink, groups[1], covered, true), true);
+});
 const R = Math.max(ink.half * 2.2, H * .07);          // how far around the finger the letter is coloured (app.js)
 const trace = (...corners) => {
   const done = new Uint8Array(ink.middle.length);

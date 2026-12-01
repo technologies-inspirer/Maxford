@@ -13,7 +13,7 @@ import os
 import cv2
 import numpy as np
 
-from ink import PAD, make_ink
+from ink import INK, PAD, make_ink
 from book_colours import page_colours
 
 # How "Show me how" says to write each letter (as in English 3+).
@@ -340,6 +340,42 @@ def game_for(L, words):
                     for (a, b), w in zip(THIRDS, words)]}
 
 
+MODEL_A_PEN = 'M.74 .24C.54 .06 .14 .16 .14 .5C.14 .88 .57 .99 .76 .73M.86 .14V.86'
+SMALL_B_PEN = 'M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93'
+SMALL_A_CURVES = (
+    ((.87, .19), (.61, -.11), (.05, .06), (.05, .51)),
+    ((.05, .51), (.05, .96), (.59, 1.08), (.95, .83)),
+)
+SMALL_A_STEM = ((.95, .09), (.95, .95))
+SMALL_A_PEN = (
+    'M' + ' '.join(map(str, SMALL_A_CURVES[0][0]))
+    + ''.join('C' + ' '.join(str(v) for p in curve[1:] for v in p) for curve in SMALL_A_CURVES)
+    + 'M' + 'L'.join(' '.join(map(str, p)) for p in SMALL_A_STEM)
+)
+
+
+def shape_small_a(src):
+    """Join the guide dots with a thin stroke inside the printed letter box."""
+    rgba = cv2.imread(src, cv2.IMREAD_UNCHANGED)
+    h, w = rgba.shape[:2]
+    mask = np.zeros((h, w), np.uint8)
+
+    def point(x, y):
+        return tuple(round((v + PAD) / (1 + 2 * PAD) * size)
+                     for v, size in ((x, w), (y, h)))
+
+    t = np.linspace(0, 1, 32)[:, None]
+    weights = np.hstack(((1 - t)**3, 3 * t * (1 - t)**2, 3 * t**2 * (1 - t), t**3))
+    curves = [weights @ np.array(curve) for curve in SMALL_A_CURVES]
+    strokes = [np.array([point(x, y) for x, y in stroke]) for stroke in
+               [np.vstack(curves), SMALL_A_STEM]]
+    thickness = max(2, round(min(w, h) * .045))
+    cv2.polylines(mask, strokes, False, 255, thickness, cv2.LINE_AA)
+    rgba[..., :3] = INK
+    rgba[..., 3] = mask
+    cv2.imwrite(src, rgba)
+
+
 def trace_page(L, page):
     im = page_img(page)
     big1 = big_letter(im, 20.5, 42)
@@ -347,6 +383,11 @@ def trace_page(L, page):
     # matching the first one, and takes the first one's ink
     big2 = find_same(im, big1, 66, 99, 10, 27)
     rows = [dotted_row(im, a, b, dotted=L in 'ij') for a, b in ((27.9, 38.2), (38.4, 50.3), (50.6, 61.6))]
+    # The illustration below these rows touches the detector's search area.
+    if L == 'b':
+        rows[2][3] = [64.0, 50.21, 3.92, 7.1]
+    elif L == 'q':
+        rows[2][2] = [45.77, 53.85, 6.62, 7.1]
     src1, ib1 = fill_ink(page, big1)
     ib2 = [round(big2[0] - big1[2] * PAD, 2), round(big2[1] - big1[3] * PAD, 2), ib1[2], ib1[3]]
     def marks(bs):
@@ -354,6 +395,11 @@ def trace_page(L, page):
         for b in bs:
             src, box = make_ink(BOOK, page, b)
             m = {'glyph': L, 'box': b}
+            if L == 'a':
+                shape_small_a(src)
+                m['pen'] = SMALL_A_PEN
+            elif L == 'b':
+                m['pen'] = SMALL_B_PEN
             # letters printed too faint to cut out (like the small l) are simply drawn by the pencil
             if cv2.imread(src, cv2.IMREAD_UNCHANGED)[..., 3].mean() > 8:
                 m['ink'] = {'src': src, 'box': box}
@@ -368,6 +414,9 @@ def trace_page(L, page):
         {'say': 'Next line.', 'marks': marks(rows[1])},
         {'say': 'One more line. Good job!', 'marks': marks(rows[2])},
     ]
+    if L == 'a':
+        for step in steps[:2]:
+            step['marks'][0]['pen'] = MODEL_A_PEN
     if L in COLOUR:
         name, word, col = COLOUR[L]
         cx, cy, rx, ry = sketch(im)

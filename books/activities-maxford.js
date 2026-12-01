@@ -2174,7 +2174,8 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         21.81,
         15.92
        ]
-      }
+      },
+      "pen": "M.74 .24C.54 .06 .14 .16 .14 .5C.14 .88 .57 .99 .76 .73M.86 .14V.86"
      }
     ]
    },
@@ -2197,7 +2198,8 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         21.81,
         15.92
        ]
-      }
+      },
+      "pen": "M.74 .24C.54 .06 .14 .16 .14 .5C.14 .88 .57 .99 .76 .73M.86 .14V.86"
      }
     ]
    },
@@ -2212,6 +2214,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_131_296.png",
        "box": [
@@ -2230,6 +2233,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_300_296.png",
        "box": [
@@ -2248,6 +2252,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_468_296.png",
        "box": [
@@ -2266,6 +2271,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_637_296.png",
        "box": [
@@ -2284,6 +2290,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_805_296.png",
        "box": [
@@ -2307,6 +2314,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_131_417.png",
        "box": [
@@ -2325,6 +2333,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_300_417.png",
        "box": [
@@ -2343,6 +2352,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_468_417.png",
        "box": [
@@ -2361,6 +2371,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_637_417.png",
        "box": [
@@ -2379,6 +2390,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_805_417.png",
        "box": [
@@ -2402,6 +2414,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_131_537.png",
        "box": [
@@ -2420,6 +2433,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_300_537.png",
        "box": [
@@ -2438,6 +2452,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_468_537.png",
        "box": [
@@ -2456,6 +2471,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_637_537.png",
        "box": [
@@ -2474,6 +2490,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        4.31,
        3.64
       ],
+      "pen": "M0.87 0.19C0.61 -0.11 0.05 0.06 0.05 0.51C0.05 0.96 0.59 1.08 0.95 0.83M0.95 0.09L0.95 0.95",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p012_805_537.png",
        "box": [
@@ -3042,6 +3059,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_134_261.png",
        "box": [
@@ -3060,6 +3078,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.03
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_303_261.png",
        "box": [
@@ -3078,6 +3097,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_472_261.png",
        "box": [
@@ -3096,6 +3116,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_640_261.png",
        "box": [
@@ -3114,6 +3135,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_808_261.png",
        "box": [
@@ -3137,6 +3159,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.16
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_134_381.png",
        "box": [
@@ -3155,6 +3178,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_303_382.png",
        "box": [
@@ -3173,6 +3197,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.16
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_472_381.png",
        "box": [
@@ -3191,6 +3216,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.16
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_640_381.png",
        "box": [
@@ -3209,6 +3235,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_808_382.png",
        "box": [
@@ -3232,6 +3259,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_134_502.png",
        "box": [
@@ -3250,6 +3278,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_303_502.png",
        "box": [
@@ -3268,6 +3297,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_472_502.png",
        "box": [
@@ -3283,16 +3313,17 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
       "box": [
        64.0,
        50.21,
-       7.31,
-       13.52
+       3.92,
+       7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_640_502.png",
        "box": [
-        62.17,
-        46.83,
-        10.96,
-        20.28
+        63.02,
+        48.44,
+        5.88,
+        10.65
        ]
       }
      },
@@ -3304,6 +3335,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        3.92,
        7.1
       ],
+      "pen": "M.07 .04V.93M.07 .48C.28 .45 .93 .43 .96 .68C1 .93 .61 .97 .07 .93",
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p016_808_502.png",
        "box": [
@@ -15681,15 +15713,15 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
        45.77,
        53.85,
        6.62,
-       11.04
+       7.1
       ],
       "ink": {
        "src": "books/maxford-global-qaida-3-english/ink/p088_458_538.png",
        "box": [
         44.12,
-        51.09,
+        52.08,
         9.93,
-        16.56
+        10.65
        ]
       }
      },

@@ -592,6 +592,7 @@ img.ink { pointer-events: none; }
   width: max(2.2cqw, 14px); height: max(2.2cqw, 14px); border-radius: 50%; border: max(.25cqw, 2px) solid #d62f6f;
 }
 .trace-start.on::after { background: #2bb673; }
+.trace-start.printed-dot:not(.on)::after { content: none; }
 .trace-start.on::before { border-color: #2bb673; animation: traceRing 1.4s ease-out infinite; }
 .trace-fb.busy .trace-start:not(.on) { opacity: .35; }
 .trace-start.hint::before { animation: traceRing 1s ease-out infinite; }
