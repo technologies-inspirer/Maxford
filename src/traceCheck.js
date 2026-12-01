@@ -65,17 +65,28 @@ export function inkDistance(ink, [x, y]) {
 }
 
 // The book's dark, round start-dot is larger than its little tracing dashes. Grey letter dots and
-// coloured writing lines are excluded. rect is the padded letter crop in source-image pixels.
-export function printedTraceStart(rgba, w, h, rect) {
+// coloured writing lines are excluded by the component size and shape. A stroke position selects
+// the nearest coloured marker when there are several in the crop.
+export function printedTraceStart(rgba, w, h, rect, expected) {
   const [rx, ry, rw, rh] = rect, x0 = Math.max(0, Math.floor(rx)), y0 = Math.max(0, Math.floor(ry));
   const x1 = Math.min(w, Math.ceil(rx + rw)), y1 = Math.min(h, Math.ceil(ry + rh));
-  const seen = new Uint8Array(w * h);
-  const dark = i => Math.max(rgba[i * 4], rgba[i * 4 + 1], rgba[i * 4 + 2]) < 90;
+  if (x1 <= x0 || y1 <= y0) return null;
+  const stride = x1 - x0;
+  const visited = (x, y) => (y - y0) * stride + x - x0;
+  const seen = new Uint8Array(stride * (y1 - y0));
+  const isMarker = i => {
+    const off = i * 4, r = rgba[off], g = rgba[off + 1], b = rgba[off + 2];
+    if (!expected) return Math.max(r, g, b) < 90;
+    const pink = r > 135 && r - g > 65 && b - g > 30;
+    const orange = r > 155 && r - g > 80 && g < 130 && r - b > 35;
+    return pink || orange;
+  };
   let best = null;
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     const seed = y * w + x;
-    if (seen[seed] || !dark(seed)) continue;
-    const stack = [seed]; seen[seed] = 1;
+    const cell = visited(x, y);
+    if (seen[cell] || !isMarker(seed)) continue;
+    const stack = [seed]; seen[cell] = 1;
     let area = 0, sx = 0, sy = 0, ax = x, bx = x, ay = y, by = y;
     while (stack.length) {
       const i = stack.pop(), px = i % w, py = Math.floor(i / w);
@@ -83,15 +94,31 @@ export function printedTraceStart(rgba, w, h, rect) {
       ax = Math.min(ax, px); bx = Math.max(bx, px); ay = Math.min(ay, py); by = Math.max(by, py);
       for (let yy = Math.max(y0, py - 1); yy <= Math.min(y1 - 1, py + 1); yy++) for (let xx = Math.max(x0, px - 1); xx <= Math.min(x1 - 1, px + 1); xx++) {
         const next = yy * w + xx;
-        if (!seen[next] && dark(next)) { seen[next] = 1; stack.push(next); }
+        const cell = visited(xx, yy);
+        if (!seen[cell] && isMarker(next)) { seen[cell] = 1; stack.push(next); }
       }
     }
     const width = bx - ax + 1, height = by - ay + 1, density = area / (width * height);
-    if (area < 3 || width < 2 || height < 2 || width / height < .6 || width / height > 1.65 || density < .55 || Math.max(width, height) > Math.min(rw, rh) * .22) continue;
-    const score = area * density;
-    if (!best || score > best.score) best = { score, point: [sx / area, sy / area] };
+    if (area < 3 || width < 2 || height < 2 || width / height < .6 || width / height > 1.65 || density < (expected ? .5 : .55) || Math.max(width, height) > Math.min(rw, rh) * .22) continue;
+    const point = [sx / area, sy / area];
+    const score = expected
+      ? -Math.hypot((point[0] - expected[0]) / rw, (point[1] - expected[1]) / rh)
+      : area * density;
+    if (expected && score < -.35) continue;
+    if (!best || score > best.score) best = { score, point };
   }
   return best?.point || null;
+}
+
+// An oversized crop can put the template's first few points above the printed start.
+// Join the beginning of the stroke where it passes closest to that marker.
+export function alignTraceStart(stroke, start) {
+  const distance = ([x, y]) => (x - start[0]) ** 2 + (y - start[1]) ** 2;
+  let closest = 0;
+  for (let i = 1; i <= Math.floor((stroke.length - 1) / 3); i++) {
+    if (distance(stroke[i]) < distance(stroke[closest])) closest = i;
+  }
+  return [start, ...stroke.slice(closest + 1)];
 }
 
 // Follow connected ink by distance along the stroke, not a greedy jump to the next nearby dot.

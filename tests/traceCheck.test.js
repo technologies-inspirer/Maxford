@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, orderedInkStrokes } from '../src/traceCheck.js';
+import { evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes } from '../src/traceCheck.js';
 
 // A dotted "L" in a 60 x 60 ink picture: a stick 4 pixels thick down from (20, 6) to (20, 50),
 // then along to (48, 50). Its middle line is what a child should trace.
@@ -71,6 +71,26 @@ test('Urdu starts on the printed black dot rather than the top-right corner or g
   const point = printedTraceStart(rgba, w, h, [10, 15, 65, 70]);
   assert.ok(Math.hypot(point[0] - 24, point[1] - 27) < .5);
   assert.equal(printedTraceStart(new Uint8ClampedArray(w * h * 4).fill(255), w, h, [10, 10, 60, 60]), null);
+});
+
+test('colour start markers take priority over heading text and writing lines', () => {
+  const w = 100, h = 100, rgba = new Uint8ClampedArray(w * h * 4).fill(255);
+  const paint = (x, y, colour) => rgba.set(colour, (y * w + x) * 4);
+  for (let x = 12; x < 85; x++) paint(x, 26, [235, 80, 23]);
+  for (const [cx, cy, colour] of [[24, 20, [32, 26, 28]], [34, 32, [235, 80, 23]], [64, 60, [221, 33, 102]]]) {
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) {
+      if (dx * dx + dy * dy <= 4) paint(cx + dx, cy + dy, colour);
+    }
+  }
+  const crop = [10, 10, 80, 80];
+  assert.deepEqual(printedTraceStart(rgba, w, h, crop, [24, 20]), [34, 32]);
+  assert.deepEqual(printedTraceStart(rgba, w, h, crop, [64, 63]), [64, 60]);
+  assert.equal(printedTraceStart(rgba, w, h, crop, [85, 15]), null);
+});
+
+test('the hint starts at the printed marker and follows the rest of the stroke', () => {
+  const stroke = Array.from({ length: 10 }, (_, y) => [4, y]);
+  assert.deepEqual(alignTraceStart(stroke, [5, 2]), [[5, 2], ...stroke.slice(3)]);
 });
 
 test('Urdu hint follows the connected body first and lifts before the separate letter dot', () => {
