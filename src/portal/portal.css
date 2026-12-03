@@ -1569,7 +1569,7 @@ a.resource-option-card .resource-option-status { color: var(--portal-accent-text
 .user-portal-header nav .portal-textlink[aria-current="page"] { background: linear-gradient(135deg, #8a5cf0, #6b3fd6); color: #fff; box-shadow: 0 4px 10px #6b3fd655; }
 
 .learning-dashboard.mx-world { position: relative; display: flex; flex-direction: column; gap: clamp(10px, 1.6dvh, 18px);
-  height: max(470px, calc(100dvh - 146px)); overflow-x: clip; }
+  min-height: max(470px, calc(100dvh - 146px)); overflow-x: clip; }
 .learning-dashboard.mx-world > * { animation: mx-rise .75s cubic-bezier(.2, .8, .2, 1) both; }
 
 /* the banner */
@@ -1582,7 +1582,7 @@ a.resource-option-card .resource-option-status { color: var(--portal-accent-text
 .mx-world .mx-hero .mx-sparkle { fill: #fff8cf; }
 
 /* the five cards */
-.mx-world .mx-cards { position: relative; z-index: 2; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.3vw, 20px);
+.mx-world .mx-cards { position: relative; z-index: 2; flex: 1 0 auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.3vw, 20px);
   padding: 0 clamp(0px, 1vw, 16px); animation: none; }
 .mx-card { --c1: #efe4ff; --c2: #d9c6fb; --ink: #3b2a7a; --btn: #7c4ae0; --btn2: #6236c6;
   position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden; border: 3px solid #ffffffd9; border-radius: 26px; text-decoration: none; color: #24304a;
@@ -1594,7 +1594,7 @@ a.resource-option-card .resource-option-status { color: var(--portal-accent-text
 .mx-card-pink { --c1: #ffe6ef; --c2: #ffc7dc; --ink: #4a1230; --btn: #ef4778; --btn2: #d32e5e; }
 .mx-card-green { --c1: #e8f9df; --c2: #c9efb6; --ink: #1c3a12; --btn: #2fae3e; --btn2: #1f8f2e; }
 a.mx-card:hover, a.mx-card:focus-visible { transform: translateY(-8px) rotate(-.5deg); box-shadow: 0 18px 30px color-mix(in srgb, var(--btn) 34%, transparent), inset 0 0 0 1px #fff; }
-.mx-card-art { position: relative; flex: 1 1 0; min-height: 0; display: block; }
+.mx-card-art { position: relative; flex: 1 0 auto; min-height: clamp(76px, 12dvh, 128px); display: block; }
 .mx-card-art .dashboard-artwork { position: absolute; inset: 6% 6% 0; width: 88%; height: 94%; animation: mx-bob 4.5s ease-in-out infinite;
   mask-image: radial-gradient(ellipse 52% 54% at 50% 54%, #000 56%, transparent 100%); }
 .mx-card:nth-child(2) .mx-card-art .dashboard-artwork { animation-delay: -.9s; }
@@ -1630,6 +1630,7 @@ a.mx-card:hover .mx-card-button { transform: translateY(-2px); box-shadow: 0 6px
 .user-workspace:has(.learning-world-scenery):not(:has(.library-open-selection)) .user-footer { background: #fffaf2d9; backdrop-filter: blur(4px); }
 .learning-world-scenery .mx-ground .dashboard-artwork { width: 100%; height: 100%; mask-image: linear-gradient(to bottom, transparent, #000 35%); }
 .mx-world .mx-cards { margin-bottom: clamp(14px, 4dvh, 40px); }
+.mx-world .mx-cards:has(+ .continue-reading), .mx-world .continue-reading { margin-block: 0; }
 
 @keyframes mx-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
 @keyframes mx-drift { from { transform: translateX(0); } to { transform: translateX(130vw); } }
@@ -1641,7 +1642,7 @@ a.mx-card:hover .mx-card-button { transform: translateY(-2px); box-shadow: 0 6px
 }
 /* narrower windows: the cards in rows, the page scrolls */
 @media (max-width: 1100px) {
-  .learning-dashboard.mx-world { height: auto; }
+  .learning-dashboard.mx-world { min-height: 0; }
   .mx-world .mx-hero { width: 100%; }
   .mx-world .mx-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); flex: none; }
   .mx-card { min-height: 300px; }
