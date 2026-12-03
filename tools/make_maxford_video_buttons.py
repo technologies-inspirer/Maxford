@@ -3,8 +3,8 @@
     python tools/make_maxford_video_buttons.py          # writes books/activities-maxford-videos.js
     python tools/make_maxford_video_buttons.py --show   # and an overlay of each page in tools/_video_buttons/
 
-Only the books whose video lists the publisher gave (Qaida 3+ English, Maths and Urdu), and only the pages whose
-printed QR code has those videos. As in Stemford English 3+ (D:/javed publishers, books/activities-english3.js):
+Only pages with videos linked to their printed QR code get buttons.
+As in Stemford English 3+ (D:/javed publishers, books/activities-english3.js):
 the videos are one column of buttons on the page's big picture, in its top corner, in the order Story, Phonic
 Poem, Vocabulary (then the others), 4.5% of the page apart; and the letter's Formation video is not a page button
 but "How to write a" in its writing page's Write/Colour, beside Show me how (the fill activity's `video`). The
@@ -50,7 +50,13 @@ FILL_FORMATION = {'maxford-global-qaida-3-english'}
 # books whose QR pages have no picture to hold a column (a number chart, a table): one "Videos" button at (x, y),
 # between the page's title and its QR code, opening all the page's videos as tabs, in the publisher's order
 # (videos-extra.json), each tab named as the publisher's list names it ('label')
-GROUP = {'maxford-global-qaida-5-maths': {None: (63, 5.5), '10': (49, 0.8)}}   # page 10: above "Watch this", beside its QR code
+GROUP = {
+    'maxford-global-qaida-5-maths': {None: (63, 5.5), '10': (49, 0.8)},
+    'maxford-global-qaida-4-english': {None: (80, 2.5)},
+    'maxford-global-qaida-4-maths': {None: (80, 2.5)},
+    'maxford-global-qaida-4-urdu': {None: (9.6, 2.5)},
+    'maxford-global-qaida-5-urdu': {None: (8.2, 2.5)},
+}
 
 
 def library():

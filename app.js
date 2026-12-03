@@ -2,6 +2,7 @@ import { books } from './src/data/books.js';
 import { series, seriesOf } from './src/data/series.js';
 import { createLoadingScope } from './src/loading/loadingState.js';
 import { setDrawingCursor } from './src/drawingCursors.js';
+import { dottedPatternMarks, dottedWorkbookExercise, dottedWorkbookMarks, prewritingMarks } from './src/prewritingGuides.js';
 import { evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes, strokeInk, strokeInkFinished } from './src/traceCheck.js';
 import { regionFrom, spread, partColour, colourRegionAt, componentColourRegion, restrictColourRegion, closestColour, requiredSwatch, colourName, hexOf, pageColours } from './src/colourFill.js';
 import bookColourRegions from './books/colour-regions.json';
@@ -218,7 +219,8 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     if (pg.html) node.append(el('div', { class: 'page-no' }, String(idx + 1)));
     if (!pg.html) {
       // Book pages: what the child wrote in the zoomed view stays on the page, and a click zooms in.
-      const ink = drawings[`${book.id}:${idx}:page`], traced = drawings[`${book.id}:${idx}:page:letters`];
+      const pageKey = `${book.id}:${idx}:page${pg.acts?.some(act => act.trace === 'pattern') ? ':guided-pattern' : ''}`;
+      const ink = drawings[pageKey], traced = drawings[pageKey + ':letters'];
       if (ink) node.append(el('img', { class: 'ink', src: ink, alt: '' }));
       if (traced) node.append(el('img', { class: 'ink-letters', src: traced, alt: '' }));
       if (pg.qr) node.append(videoButton(book, idx, live));
@@ -404,8 +406,11 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       // colour and write: the pencil works on this question's part of the page, kept apart from the rest.
       // Colour stays inside the part of the picture where the stroke began (as on the page); writing stays on the
       // question's lines (q.lines), and going outside them is told to the child.
-      const key = `${book.id}:${idx}:question:${c.x},${c.y}`;
+      const pattern = q.trace === 'pattern';
+      const key = `${book.id}:${idx}:question:${c.x},${c.y}${pattern ? ':guided-pattern' : ''}`;
       const write = q.kind === 'write';
+      const prewriting = write ? prewritingMarks(book.id, idx + 1, c) : [];
+      const dottedWorkbook = dottedWorkbookExercise(book.id, idx + 1, q);
       const guideGlyphs = q.trace && QUESTION_GUIDES[book.id]?.[idx + 1];
       const tell = (text, spoken = text) => {
         scene.classList.add('q-warn');
@@ -417,7 +422,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       // A question that traces the big printed letters or numbers themselves (q.trace: 'letter' or 'number') is
       // written on the letter, not on lines: the pencil marks only the letter's own colour in each box (and the white
       // dashed guide inside it), a little past its edge, and nothing on the paper round it.
-      const limit = write && q.lines?.length ? document.createElement('canvas') : null;
+      const limit = write && q.lines?.length && !prewriting.length && !pattern ? document.createElement('canvas') : null;
       const traceMask = (lx, r0) => {
         const hp = fullPixelsOf(pic);
         if (!hp) return;
@@ -660,21 +665,52 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         if (traced.every(t => t.done || !t.area)) { chime('done'); feedback(ur ? ALL_DONE.ur : ALL_DONE.en); }
         else { chime('good'); feedback(praise()); }
       };
-      const surface = write ? { crop: c, limit, loose: !!q.trace, after: q.trace ? checkTraced : null, outside: q.trace ? null : () => tell(T.lines) }
+      const surface = write ? { crop: c, limit, loose: !!q.trace && !pattern, after: q.trace && !pattern ? checkTraced : null, outside: q.trace ? null : () => tell(T.lines) }
         : partsOf.length ? { img: pic, crop: c, pick, miss: () => tell(T.inside),
           wrongAll: (allowed, name) => tell(...T.use(names(allowed), name)) }
         : { img: pic, crop: c };
       // (a traced letter shows the crayon's own colour, laid over the printed letter, not blended into it)
       let guide;
       const canvasFor = () => {
-        const cv = inkCanvas(book, { w: c.w, h: c.h }, key, guide, guide ? null : surface);
+        const cv = inkCanvas(book, { w: c.w, h: c.h }, key, guide, guide && !dottedWorkbook ? null : surface);
         if (q.trace) cv.classList.add('trace');
         return cv;
       };
       let canvas = canvasFor();
       scene.append(canvas);
-      const guideScore = guideGlyphs && el('div', { class: 'trace-score', hidden: true });
-      if (guideGlyphs && guideGlyphs.length === q.lines?.length) {
+      const guideScore = (pattern || guideGlyphs || prewriting.length || dottedWorkbook) && el('div', { class: 'trace-score', hidden: true });
+      const useGuide = (marks, freeBoxes) => {
+        if (!marks.length) return;
+        guide = traceChecker(book, { steps: [{ marks }], freeBoxes }, scene, guideScore, key, canvas);
+        const fresh = canvasFor();
+        canvas.replaceWith(fresh);
+        canvas = fresh;
+        scene.querySelector('.q-hint')?.remove();
+      };
+      if (prewriting.length) {
+        useGuide(prewriting);
+      } else if (dottedWorkbook) {
+        const installDotted = () => {
+          const pixels = fullPixelsOf(pic);
+          if (!pixels) return;
+          const { marks, blanks } = dottedWorkbookMarks(pixels, q.lines, c, q.title);
+          if (!marks.length) return;
+          const freeBoxes = blanks.map(({ x, y, w, h }) => [(x - c.x) / c.w * 100, (y - c.y) / c.h * 100, w / c.w * 100, h / c.h * 100]);
+          scene.querySelectorAll('.q-line').forEach(line => line.remove());
+          useGuide(marks, freeBoxes);
+        };
+        if (pic.complete) installDotted();
+        else pic.addEventListener('load', installDotted, { once: true });
+      } else if (pattern) {
+        const installPattern = () => {
+          const pixels = fullPixelsOf(pic);
+          if (pixels) useGuide(dottedPatternMarks(pixels, q.lines, c, ratio));
+        };
+        if (pic.complete) installPattern();
+        else pic.addEventListener('load', installPattern, { once: true });
+      } else if (guideGlyphs && guideGlyphs.length === q.lines?.length) {
+        const pageGuides = pageOf(book, idx)?.acts?.find(activity => activity.type === 'fill')
+          ?.steps.flatMap(step => step.marks) || [];
         const installGuide = () => {
           if (guide || traced.length !== guideGlyphs.length || traced.some(t => !t.area)) return;
           const boxInCrop = ([x, y, w, h]) => [(x - c.x) / c.w * 100, (y - c.y) / c.h * 100, w / c.w * 100, h / c.h * 100];
@@ -685,17 +721,20 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
             t.on.forEach((value, k) => { if (value) pixels.data[k * 4 + 3] = 255; });
             mx.putImageData(pixels, 0, 0);
             const { x, y, w, h } = q.lines[i], glyph = guideGlyphs[i];
+            const authored = pageGuides.find(mark => mark.glyph === glyph && mark.traceColour);
             return {
-              glyph, pen: QUESTION_PENS[glyph], box: boxInCrop([x, y, w, h]),
+              glyph,
+              // a pen measured on the printed number or letter starts exactly at its printed dot (not moved
+              // onto the middle of the thick letter, which put the 5's dot on its left edge)
+              formation: !authored?.pen && QUESTION_PENS[glyph] ? 'touch' : undefined,
+              pen: authored?.pen || QUESTION_PENS[glyph],
+              traceColour: authored?.traceColour,
+              box: boxInCrop(authored?.box || [x, y, w, h]),
               ink: { src: mask.toDataURL(), box: [t.X0 / limit.width * 100, t.Y0 / limit.height * 100,
                 t.bw / limit.width * 100, t.bh / limit.height * 100] }
             };
           });
-          guide = traceChecker(book, { steps: [{ marks }] }, scene, guideScore, key, canvas);
-          const fresh = canvasFor();
-          canvas.replaceWith(fresh);
-          canvas = fresh;
-          scene.querySelector('.q-hint')?.remove();
+          useGuide(marks);
         };
         if (pic.complete) installGuide();
         else pic.addEventListener('load', installGuide, { once: true });
@@ -708,14 +747,15 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       }
       // only the colours this question needs: black to write with, or the colours of its pictures
       // (tracing a big letter: bright crayons, yellow first, which shows on every letter's colour)
-      const needed = write ? (q.trace ? ['#ffd60a', '#ff4d6d', '#4cc9f0', '#52b788', '#9b5de5', '#222222'] : ['#222222']) : [...new Set(partsOf.flatMap(p => [...p.colours, ...(p.seeds || []).map(sd => sd.colour)]))];
+      const needed = write ? (q.trace && !pattern ? ['#ffd60a', '#ff4d6d', '#4cc9f0', '#52b788', '#9b5de5', '#222222'] : ['#222222']) : [...new Set(partsOf.flatMap(p => [...p.colours, ...(p.seeds || []).map(sd => sd.colour)]))];
       const tools = drawTools(() => { guide?.reset(); delete drawings[key]; const fresh = canvasFor(); canvas.replaceWith(fresh); canvas = fresh; traced.forEach(t => { t.done = false; }); },
         needed.length ? needed : ['#222222', '#e63946', '#f4a261', '#f9c74f', '#43aa8b', '#4aa3df', '#7b5ea7', '#ff8fab', '#8d5524']);
       tools.hidden = false;
       if (ur) { tools.dir = 'rtl'; tools.querySelector('.tools-lbl').textContent = write ? 'پنسل' : 'رنگ'; tools.querySelectorAll('.txt').forEach((b, i) => { b.textContent = i ? 'مٹائیں سب' : 'ربڑ'; }); }
       // writing is the thin black pencil, colouring a broad colour; tracing a big printed letter is a thick crayon about
       // as wide as the letter's band (what falls off the letter does not show)
-      if (write) { brush.color = needed[0]; brush.size = q.trace ? 30 : 7; } else { brush.color = needed[0] || '#e63946'; brush.size = SIZES.at(-1)[0]; }
+      if (write) { brush.color = needed[0]; brush.size = q.trace && !pattern ? 30 : 7; }
+      else { brush.color = needed[0] || '#e63946'; brush.size = SIZES.at(-1)[0]; }
       brush.erase = false; tools.sync();
       // small coloured pictures from the book show how each should look: q.samples (words of the book's own Play
       // games or explicit { page, x, y, w, h } crops) or q.sample (one crop or { word }).
@@ -975,6 +1015,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     stopDemo(layer);
     const token = demoToken;
     const pencil = el('div', { class: 'pencil' }, '✏️');
+    let pencilMotion;
     layer.append(pencil);
     const step = i => {
       if (token !== demoToken) return;
@@ -986,11 +1027,26 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       const gap = k => s.marks.slice(0, k).reduce((t, m) => t + (m.scribble ? 2600 : m.letter || m.glyph ? 1700 : 1400), 0);
       s.marks.forEach((m, k) => schedule(() => {
         if (token !== demoToken) return;
+        pencilMotion?.cancel();
         const mark = makeMark(m, layer);
         const [x, y] = startFor?.(m) || [m.px ?? m.x, m.py ?? m.y];
         pencil.style.left = x + '%';
         pencil.style.top = y + '%';
-        schedule(() => token === demoToken && layer.append(mark), 450);
+        schedule(() => {
+          if (token !== demoToken) return;
+          layer.append(mark);
+          if (!m.traceColour && !(m.formation === 'touch' && m.glyph === '5')) return;
+          const [left, top, width, height] = m.box;
+          const frames = glyphStrokes(penOf(m)).flatMap((stroke, index) => {
+            const points = stroke.map(([u, v]) => ({
+              left: left + u * width + '%',
+              top: top + v * height + '%',
+              opacity: 1
+            }));
+            return index ? [{ ...points[0], opacity: 0 }, ...points] : points;
+          });
+          pencilMotion = pencil.animate?.(frames, { duration: 1300, fill: 'forwards', easing: 'ease-in-out' });
+        }, 450);
       }, gap(k)));
       schedule(() => { drew = true; go(); }, gap(s.marks.length) + 600);
       speak('Show me how', s.say, () => { spoke = true; go(); });
@@ -1088,7 +1144,9 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     2: 'M.22 .23C.44 -.02 .84 .01 .84 .29C.84 .48 .45 .69 .22 .88M.22 .88H.87',
     3: 'M.19 .18C.52 -.04 .93 .12 .81 .39C.76 .49 .57 .51 .39 .51M.39 .51C.72 .48 .92 .61 .83 .78C.74 .98 .31 .99 .18 .86',
     4: 'M.16 .08V.39H.82M.82 .08V.92',
-    5: 'M.21 .12H.82M.21 .12V.53C.42 .38 .84 .46 .85 .69C.86 .91 .48 .98 .2 .85',
+    // 5: down from the top-left dot, round the belly, then the pen lifts for the top bar ("down, round, hat on")
+    // (measured on the printed 5: its start dot at .23 .10, its middle dot at .23 .52, the top bar ending at .78)
+    5: 'M.774 .104H.228V.513C.416 .375 .722 .477 .824 .607C.921 .745 .793 .882 .593 .916C.414 .949 .259 .892 .167 .802',
     6: 'M.77 .12C.43 .09 .16 .37 .17 .69C.18 .98 .85 1 .85 .69C.85 .44 .37 .42 .17 .65',
     7: 'M.13 .13H.85M.85 .13L.36 .88',
     8: 'M.5 .09C.16 .09 .13 .39 .5 .47C.92 .55 .94 .92 .5 .92C.06 .92 .08 .58 .5 .47C.88 .39 .84 .09 .5 .09',
@@ -1137,7 +1195,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       const [x, y, w, h] = m.box, d = penOf(m);
       const [sx, sy] = d.match(/^M([-\d.]+) ([-\d.]+)/).slice(1).map(Number);
       m.px = x + sx * w; m.py = y + sy * h;
-      if (m.ink) {
+      if (m.ink && !m.traceColour) {
         // The letter's own shape, cut from the page (tools/ink.py), is uncovered along the pen strokes,
         // so the colour lands exactly on the book's letter. ink.box is the box plus a 25% margin.
         const [ix, iy, iw, ih] = m.ink.box, id = 'mk' + Math.random().toString(36).slice(2);
@@ -1151,7 +1209,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       }
       const px = (layer.clientWidth * (w > 7 ? .011 : .007)).toFixed(1);
       return el('div', { class: 'mk glyph', style: `left:${x}%;top:${y}%;width:${w}%;height:${h}%`,
-        html: `<svg viewBox="0 0 1 1" preserveAspectRatio="none"><path pathLength="1" d="${d}" vector-effect="non-scaling-stroke" style="stroke-width:${px}px"/></svg>` });
+        html: `<svg viewBox="0 0 1 1" preserveAspectRatio="none"><path pathLength="1" d="${d}" vector-effect="non-scaling-stroke" style="stroke-width:${px}px;${m.traceColour ? `stroke:${m.traceColour}` : ''}"/></svg>` });
     }
     if (m.letter) {
       // x, y = top-left of the letter, s = its width; all in % of the page width
@@ -1193,14 +1251,23 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
   function openFocus(book, idx, fromEl, writeNow = false) {
     if (focusEl || R?.busy) return;
     stopSpeak(); closeMenu();
-    const pg = pageOf(book, idx), ratio = book.ratio || 0.75, key = `${book.id}:${idx}:page`;
+    const pg = pageOf(book, idx), ratio = book.ratio || 0.75;
+    const patternQuestions = (pg.acts || []).filter(q => q.trace === 'pattern');
+    const key = `${book.id}:${idx}:page${patternQuestions.length ? ':guided-pattern' : ''}`;
     const img = el('img', { class: 'page-bg', alt: `Page ${idx + 1}`, draggable: 'false' });
     setPageImage(img, book, pg);
-    const fillAct = (pg.acts || []).find(a => a.type === 'fill'), fill = !!fillAct;
+    const prewriting = prewritingMarks(book.id, idx + 1);
+    const dottedQuestions = (pg.acts || []).filter(q => dottedWorkbookExercise(book.id, idx + 1, q));
+    const fillAct = (pg.acts || []).find(a => a.type === 'fill') || (prewriting.length ? {
+      steps: [{ say: 'Start at each red dot and trace along its dotted line.', marks: prewriting }],
+      colours: ['#222222'],
+      traceOnly: true
+    } : null);
+    const fill = !!fillAct;
     const sheet = el('div', { class: 'fx-page' }, img);
     // On trace pages each dotted letter is traced from its start dot, with a star when it is done.
     const score = el('div', { class: 'trace-score', hidden: true });
-    const checker = fill ? traceChecker(book, fillAct, sheet, score, key) : null;
+    let checker = fill ? traceChecker(book, fillAct, sheet, score, key) : null;
     // Colouring the picture: the colours on offer, and what to show when the child picks the wrong one for a part
     // (a red strawberry coloured blue): a note by their finger, the right colour's button glows, and a voice.
     // Bundled pages use the reviewed task palette, never colours sampled from decoration.
@@ -1235,6 +1302,22 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     const regions = fillAct?.colourRegions || bookColourRegions[book.id]?.[idx + 1] || [];
     const canvasFor = () => inkCanvas(book, { w: 100, h: 100 }, key, checker, { img, palette, regions, wrong: wrongColour, add: addColour, reviewedOnly: fillAct?.drawingMode === 'regions' });
     sheet.prepend(img, canvasFor());
+    if (dottedQuestions.length || patternQuestions.length) {
+      const installDotted = () => {
+        const pixels = fullPixelsOf(img);
+        if (!pixels) return;
+        const marks = [
+          ...dottedQuestions.flatMap(q => dottedWorkbookMarks(pixels, q.lines, undefined, q.title).marks),
+          ...patternQuestions.flatMap(q => dottedPatternMarks(pixels, q.lines, q.crop, ratio, true))
+        ];
+        if (!marks.length) return;
+        const traceBoxes = dottedQuestions.flatMap(q => q.lines.map(({ x, y, w, h }) => [x, y, w, h]));
+        checker = traceChecker(book, { steps: [{ marks }], traceBoxes, traceOnly: patternQuestions.length > 0 }, sheet, score, key);
+        sheet.querySelector('canvas.ink').replaceWith(canvasFor());
+      };
+      if (img.complete) installDotted();
+      else img.addEventListener('load', installDotted, { once: true });
+    }
     if (pg.qr) sheet.append(videoButton(book, idx, true));
 
     const listen = el('button', { class: 'fx-btn listen', hidden: true, html: I.speaker + '<span>Listen</span>' });
@@ -1265,10 +1348,10 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       onclick: () => { sheet.classList.remove('pen'); tools.hidden = true; playDemo(fillAct, demo, checker?.startFor); } });
     const myself = fill && el('button', { class: 'fx-btn self', html: I.pen + "<span>I'll do it myself</span>",
       onclick: () => { stopDemo(demo); brush.erase = false; sheet.classList.add('pen'); tools.hidden = false; tools.sync(); } });
-    if (!fill || writeNow) { sheet.classList.add('pen'); tools.hidden = false; }
+    if (!fill || writeNow || prewriting.length) { sheet.classList.add('pen'); tools.hidden = false; }
     const panel = el('div', { class: 'fx-panel' },
       el('button', { class: 'fx-btn close', onclick: closeFocus, html: I.x + '<span>Close</span>' }),
-      showHow, myself, checker && score,
+      showHow, myself, (checker || dottedQuestions.length > 0 || patternQuestions.length > 0) && score,
       fillAct?.video && el('button', { class: 'fx-btn video', onclick: () => openVideos(fillAct.video.title, [fillAct.video]), html: I.play + `<span>${fillAct.video.title}</span>` }),
       listen,
       pg.qr && el('button', { class: 'fx-btn video', onclick: () => playVideo(book, idx, { id: 'page' }), html: I.play + '<span>Watch video</span>' }),
@@ -1452,7 +1535,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       const p = pos(e), mode = watch ? watch.down(p, c, brush.erase) : 'free';
       if (mode === 'block') return;
       // (page.loose: a stroke begun off the letter being traced still goes on; only its part on the letter shows)
-      if (page?.limit && !brush.erase && !limitAt(p)) { page.outside?.(p); if (!page.loose) return; }
+      if (mode !== 'own' && page?.limit && !brush.erase && !limitAt(p)) { page.outside?.(p); if (!page.loose) return; }
       let area;
       if (page?.pick && !brush.erase) {
         // an exercise question's parts: the whole part, in one of its own colours
@@ -1475,7 +1558,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     c.addEventListener('pointermove', e => {
       if (!last) return;
       const p = pos(e);
-      if (page?.limit && !brush.erase && !limitAt(p)) page.outside?.(p);
+      if (!own && page?.limit && !brush.erase && !limitAt(p)) page.outside?.(p);
       if (own) {
         watch.move(e, c);
       } else {
@@ -1572,6 +1655,21 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       const o = document.createElement('canvas');
       o.width = t.img.naturalWidth; o.height = t.img.naturalHeight;
       const x = o.getContext('2d');
+      if (t.m.lineWidth) {
+        x.strokeStyle = colour;
+        x.lineWidth = t.m.lineWidth;
+        x.lineCap = x.lineJoin = 'round';
+        x.beginPath();
+        for (const stroke of pathOf(t)) {
+          const points = stroke.map(point => inInk(t, point));
+          x.moveTo(...points[0]);
+          for (const point of points.slice(1)) x.lineTo(...point);
+        }
+        x.stroke();
+        x.globalCompositeOperation = 'destination-in';
+        x.drawImage(t.img, 0, 0);
+        return o;
+      }
       x.drawImage(t.img, 0, 0);
       x.globalCompositeOperation = 'source-in';
       x.fillStyle = colour;
@@ -1587,7 +1685,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       if (g) {
         const [u, v] = g.match(/^M([-\d.]+) ([-\d.]+)/).slice(1).map(Number);
         const want = glyphPoint(t, [u, v]);
-        if (t.m.formation === 'touch') return want;
+        if (t.m.formation === 'touch' || t.m.traceColour) return want;
         far = p => Math.hypot(p[0] - want[0], p[1] - want[1]);
       } else {
         far = p => p[1] / s.h - (book.rtl ? p[0] : -p[0]) / s.w * .6;
@@ -1651,11 +1749,11 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     }
 
     function begin(t, p, c) {
-      if (!t.tint || t.tint.colour !== brush.color) { t.tint = tinted(t, brush.color); t.tint.colour = brush.color; }
+      const colour = t.m.traceColour || brush.color;
+      if (!t.tint || t.tint.colour !== colour) { t.tint = tinted(t, colour); t.tint.colour = colour; }
       const strokes = pathOf(t);
       if (strokes.length > 1) {
         t.strokeInk ??= strokeInk(t.shape, strokes.map(path => path.map(point => inInk(t, point))));
-        t.strokeStarted = true;
       }
       painting = { t, last: p, strokes };
       paintAt(t, p, c);
@@ -1692,21 +1790,15 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       lx.clip();
       lx.drawImage(t.tint, ...inkRect(t, letters));
       lx.restore();
-      moveDotToNextStroke(t, pathOf(t)[1]);
+      advanceToNextStroke(t);
       return true;
     }
 
-    function moveDotToNextStroke(t, nextStroke) {
+    function advanceToNextStroke(t) {
       t.stroke++;
       t.progress = 0;
       t.covered.fill(0);
-      t.strokeStarted = false;
       painting = null;
-      const [x, y] = nextStroke[0];
-      t.circle.style.left = x + '%';
-      t.circle.style.top = y + '%';
-      t.circle.setAttribute('aria-label', 'Start the next stroke');
-      t.circle.classList.remove('printed-dot');
     }
 
     // Colour the letter around the finger: only the letter's own ink, never anything beside it.
@@ -1740,7 +1832,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       if (t.progress < strokes[t.stroke].length
         && !strokeInkFinished(t.shape, t.strokeInk[t.stroke], t.covered, onRelease)) return false;
       if (t.stroke === strokes.length - 1) complete(t, c);
-      else moveDotToNextStroke(t, strokes[t.stroke + 1]);
+      else advanceToNextStroke(t);
       return true;
     }
 
@@ -1903,9 +1995,10 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         return;
       }
       startsReady = true;
+      for (const t of targets) if (t.shape && t.m.start) t.startInk = inInk(t, t.m.start);
       const pixels = pageImage && (book.rtl ? pixelsOf(pageImage) : fullPixelsOf(pageImage));
       if (pixels) for (const t of targets) {
-        if (!t.shape?.middle.length || (book.rtl ? !t.m.dots : t.m.glyph === 'ur')) continue;
+        if (!t.shape?.middle.length || t.m.traceColour || (book.rtl ? !t.m.dots : t.m.glyph === 'ur')) continue;
         const [x, y, w, h] = t.dots.box;
         const rect = [x / 100 * pixels.w, y / 100 * pixels.h, w / 100 * pixels.w, h / 100 * pixels.h];
         const expected = book.rtl ? undefined : onPage(t, startOf(t)).map((value, axis) => value / 100 * (axis ? pixels.h : pixels.w));
@@ -1965,7 +2058,6 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         const t = letterAt(p, c);
         if (erasing) return t ? 'block' : 'free';
         if (active) {
-          if (active.stroke && !active.strokeStarted) { nudge(active, false); scheduleHint(); return 'block'; }
           // on the letter, or just beside it (the colour still only lands on the letter)
           if (t === active || rectGap(p, letterRect(active, c)) < inkRect(active, c)[3] * .25) { begin(active, p, c); return 'own'; }
           nudge(active, false);
@@ -1973,7 +2065,10 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
           return 'block';
         }
         if (t) { if (!t.done) nudge(t, true); scheduleHint(); return 'block'; }
-        return drawingCanvas ? 'block' : 'free';
+        const point = [p[0] / c.width * 100, p[1] / c.height * 100];
+        if (act.freeBoxes?.some(box => inRect(point, box))) return 'free';
+        if (act.traceBoxes?.some(box => inRect(point, box))) return 'block';
+        return drawingCanvas || act.traceOnly ? 'block' : 'free';
       },
       move: tracePointer,
       up,
@@ -1987,7 +2082,6 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         layer.classList.remove('busy');
         targets.forEach(t => {
           t.done = false; t.badge = null; t.circle = null; t.stroke = 0; t.progress = 0;
-          t.strokeStarted = false;
           if (startsReady && t.shape?.middle.length) { t.covered.fill(0); addCircle(t); }
         });
         showScore();
@@ -2160,10 +2254,11 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
           el('button', { onclick: () => openDrawing(currentLesson), html: I.pen + `<span>${urduDock ? 'تصویر بنائیں' : 'Drawing pad'}</span>` }),
           rhymes.length > 0 && el('button', { type: 'button', class: 'reader-rhymes-button', lang: 'en', dir: 'ltr', 'aria-haspopup': 'dialog', onclick: openRhymes }, el('span', { 'aria-hidden': 'true' }, '♫'), el('span', {}, 'Rhymes')))),
       secondRail);
+    const returnHref = libraryHref || `#/series/${seriesOf(book).id}`;
     const root = el('div', { class: 'reader' + (lessons.length ? ' english-learning' : '') },
       el('div', { class: 'rbar' },
-        readerBook ? el('button', { class: 'btn ghost', onclick: () => readerOptions.onClose?.(), html: I.left + '<span>Back to upload</span>' }) : el('a', { class: 'btn ghost', href: libraryHref || `#/series/${seriesOf(book).id}`, html: I.left + '<span>Library</span>' }),
-        el('button', { class: 'btn ghost hide-sm', onclick: () => R.close() }, 'Close book'),
+        readerBook ? el('button', { class: 'btn ghost', onclick: () => readerOptions.onClose?.(), html: I.left + '<span>Back to upload</span>' }) : el('a', { class: 'btn ghost', href: returnHref, html: I.left + '<span>Library</span>' }),
+        el('button', { class: 'btn ghost hide-sm', onclick: closeBook }, 'Close book'),
         el('b', {}, book.title),
         el('span', { class: 'grow' }),
         label, !readerBook && editBtn,
@@ -2347,12 +2442,14 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       sheet.classList.remove('no-anim', 'go');
       bookEl.classList.add('closed');
       schedule(() => {
-        if (R === reader) { if (readerBook) readerOptions.onClose?.(); else location.hash = link(book); }
+        if (R !== reader) return;
+        if (readerBook) readerOptions.onClose?.();
+        else location.hash = returnHref;
       }, 1250);
     }
 
     if (rtl) slider.style.direction = 'rtl';
-    R = { book, root, spread: 0, busy: false, rtl, show, flip, close: closeBook, closeLesson,
+    R = { book, root, spread: 0, busy: false, rtl, show, flip, closeLesson,
       restoreLesson: key => { const lesson = lessons.find(item => item.key === key); if (!lesson || R.busy) return false; selectLesson(lesson, true); return true; },
       stepLesson: direction => selectLesson(lessons[clamp(lessons.indexOf(currentLesson) + direction, 0, lessons.length - 1)]) };
     show(startSpread);

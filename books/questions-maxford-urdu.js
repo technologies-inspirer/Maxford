@@ -348,7 +348,8 @@ window.BOOK_QUESTIONS['maxford-global-qaida-3-urdu'] = {
    "type": "question",
    "kind": "write",
    "title": "پنسل پھیریں۔",
-   "say": "سرخ نقطے سے شروع کر کے ہر لکیر پر پنسل پھیریں۔",
+   "say": "رنگین نقطے سے شروع کر کے ہر لکیر پر پنسل پھیریں۔",
+   "trace": "pattern",
    "button": {
     "x": 62.19,
     "y": 9.42
@@ -396,7 +397,8 @@ window.BOOK_QUESTIONS['maxford-global-qaida-3-urdu'] = {
    "type": "question",
    "kind": "write",
    "title": "پنسل پھیریں۔",
-   "say": "سرخ نقطے سے شروع کر کے ہر شکل پر پنسل پھیریں۔",
+   "say": "رنگین نقطے سے شروع کر کے ہر شکل پر پنسل پھیریں۔",
+   "trace": "pattern",
    "button": {
     "x": 62.19,
     "y": 9.05

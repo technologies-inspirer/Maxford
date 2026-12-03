@@ -1536,7 +1536,72 @@ window.PDF_BOOKS = [
   "c2": "#85010b",
   "frontCover": true,
   "author": "Maxford Global Learning",
-  "qr": {}
+  "qr": {
+   "5": {
+    "url": "https://o2o.to/i/KA8D7XHR1CI2",
+    "box": [
+     86.2,
+     10.4,
+     5.8,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "kbFzg4IChQ4",
+      "title": "Story of Number 1 | Maths 4 Plus | Learn Numbers for Kids"
+     },
+     {
+      "id": "TW158L7qjyE",
+      "title": "One Object | Learn Number 1 with Objects | Maths 4 Plus"
+     },
+     {
+      "id": "SF-LMmqoGxA",
+      "title": "Number 1 Formation | Learn to Write One | Maths 4 Plus"
+     },
+     {
+      "id": "OpEnKIkvN5Y",
+      "title": "Number 1 | Teacher's Guide | Maths 4 Plus"
+     },
+     {
+      "id": "J4dSl15ztSg",
+      "title": "Number 1 | Parent's Guide | Maths 4 Plus"
+     }
+    ],
+    "title": "1"
+   },
+   "7": {
+    "url": "https://o2o.to/i/P9Y71TFHWDIQ",
+    "box": [
+     86.2,
+     10.4,
+     5.8,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "I3VeFSl-31k",
+      "title": "Story of Number 2 | Maths 4 Plus | Learn Numbers for Kids"
+     },
+     {
+      "id": "PoQMoi7jIec",
+      "title": "Number Two Poem | Learn Number 2 | Maths 4 Plus"
+     },
+     {
+      "id": "NNuiL5_w-NQ",
+      "title": "Number 2 Formation | Learn to Write Two | Maths 4 Plus"
+     },
+     {
+      "id": "TJ85sP1jX7U",
+      "title": "Number 2 | Teacher's Guide | Maths 4 Plus"
+     },
+     {
+      "id": "AnKweXFb5oo",
+      "title": "Number 2 | Parent's Guide | Maths 4 Plus"
+     }
+    ],
+    "title": "2"
+   }
+  }
  },
  {
   "id": "maxford-global-qaida-4-urdu",
@@ -2972,6 +3037,38 @@ window.PDF_BOOKS = [
      }
     ],
     "title": "5"
+   },
+   "31": {
+    "url": "https://o2o.to/i/LTMV0WS4C2AI",
+    "box": [
+     84.3,
+     6.2,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "H5M8zGAAlw0",
+      "title": "Introduction to Ascending and Descending Order",
+      "label": "Introduction"
+     },
+     {
+      "id": "XQz8j-BisdA",
+      "title": "Arrange Numbers in Ascending and Descending Order",
+      "label": "Arrange Numbers"
+     },
+     {
+      "id": "tuEtKyoyOIE",
+      "title": "Ascending and Descending Order Teachers Guide",
+      "label": "Teachers"
+     },
+     {
+      "id": "rA4yKuv1Tk4",
+      "title": "Ascending and Descending Order Parents Guide",
+      "label": "Parents"
+     }
+    ],
+    "title": "7"
    }
   }
  },
@@ -2986,6 +3083,83 @@ window.PDF_BOOKS = [
   "rtl": true,
   "frontCover": true,
   "author": "Maxford Global Learning",
-  "qr": {}
+  "qr": {
+   "2": {
+    "url": "https://o2o.to/i/JQ9XVLINCM07",
+    "box": [
+     8.2,
+     10.5,
+     5.9,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "jMFZGmpeHQs",
+      "title": "Huroof-e-Tahaji | Urdu Alphabets | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "N7lQToNnPow",
+      "title": "Huroof-e-Tahaji Ki Aadhi Ashkal | Urdu 5+ | حروف کی آدھی اشکال"
+     },
+     {
+      "id": "ozqE1Dho4HU",
+      "title": "Nuqtay Wale Aur Baghair Nuqtay Huroof | Urdu 5+"
+     },
+     {
+      "id": "loxqEZZUsEY",
+      "title": "Huroof Ki Mukammal Aur Aadhi Shaklein | Urdu 5+"
+     },
+     {
+      "id": "zYOtLeA8H9w",
+      "title": "Huroof Ki Shanakht | Urdu Letter Recognition | Urdu 5+"
+     },
+     {
+      "id": "ldafLTYjpgk",
+      "title": "Huroof Ki Shanakht Ki Sargarmiyan | Urdu 5+"
+     },
+     {
+      "id": "RaxtQEwaeHc",
+      "title": "Huroof-e-Tahaji | Teacher's Guide | Urdu 5+"
+     },
+     {
+      "id": "-hBRJLfdbh0",
+      "title": "Huroof-e-Tahaji | Parent's Guide | Urdu 5+"
+     }
+    ],
+    "title": "1"
+   },
+   "8": {
+    "url": "https://o2o.to/i/C58TKU1SEG20",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "TNvJ_jU80Xw",
+      "title": "Nau Shararti Huroof | نو شرارتی حروف | Urdu 5+"
+     },
+     {
+      "id": "UDVpZ4mfopk",
+      "title": "Nau Shararti Huroof-e-Tahajji | نو شرارتی حروف | Urdu 5+"
+     },
+     {
+      "id": "TaGk4QM6Viw",
+      "title": "Nau Shararti Huroof Ki Sargarmiyan | Urdu 5+"
+     },
+     {
+      "id": "czOIfaMqXAg",
+      "title": "Nau Shararti Huroof Activities | Teacher's Guide | Urdu 5+"
+     },
+     {
+      "id": "PH3wtszVDWw",
+      "title": "Nau Shararti Huroof | Parent's Guide | Urdu 5+"
+     }
+    ],
+    "title": "2"
+   }
+  }
  }
 ];

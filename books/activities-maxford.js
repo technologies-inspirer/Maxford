@@ -5,7 +5,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
   "title": "Touch and feel the letters",
   "steps": [
    {
-    "say": "Touch and feel the letters, and say their sounds. The letter a. Go round like a ball, then go up, and come down with a little tail. a says ah, as in apple.",
+    "say": "Start at number one and go round to make the loop. Lift your pencil, then start at number two and go straight down. A says ah, as in apple.",
     "marks": [
      {
       "glyph": "a",
@@ -23,7 +23,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         27.0,
         19.95
        ]
-      }
+      },
+      "pen": "M.756 .306C.520 .001 .125 .185 .125 .505C.125 .858 .567 1.006 .799 .625M.829 .119V.895",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -46,7 +48,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         22.5,
         25.95
        ]
-      }
+      },
+      "pen": "M0.15 0.08V0.94M0.27 0.54C0.54 0.34 0.88 0.42 0.88 0.69C0.88 0.92 0.46 0.96 0.27 0.79",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -69,7 +73,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         24.45,
         20.7
        ]
-      }
+      },
+      "pen": "M0.87 0.27C0.59 0.01 0.17 0.18 0.17 0.51C0.17 0.84 0.58 0.99 0.86 0.74",
+      "traceColour": "#00a99e"
      }
     ]
    },
@@ -92,7 +98,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         24.45,
         28.8
        ]
-      }
+      },
+      "pen": "M0.74 0.54C0.50 0.32 0.18 0.47 0.18 0.69C0.18 0.94 0.54 0.99 0.75 0.81M0.85 0.08V0.94",
+      "traceColour": "#bd218e"
      }
     ]
    },
@@ -115,7 +123,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         25.95,
         20.7
        ]
-      }
+      },
+      "pen": "M0.28 0.50H0.87C0.83 0.15 0.56 0.06 0.33 0.22C0.04 0.41 0.14 0.79 0.41 0.86C0.62 0.93 0.83 0.79 0.85 0.74",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -138,7 +148,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         20.25,
         29.25
        ]
-      }
+      },
+      "pen": "M0.85 0.14C0.64 0.01 0.43 0.12 0.42 0.35V0.90M0.11 0.45H0.76",
+      "traceColour": "#5dbb46"
      }
     ]
    }
@@ -176,7 +188,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         21.9,
         24.0
        ]
-      }
+      },
+      "pen": "M0.70 0.18C0.48 0.01 0.15 0.14 0.15 0.34C0.15 0.58 0.46 0.67 0.70 0.49M0.84 0.10V0.65C0.84 0.93 0.52 0.98 0.19 0.82",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -199,7 +213,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         20.25,
         27.45
        ]
-      }
+      },
+      "pen": "M0.17 0.09V0.94M0.30 0.53C0.52 0.37 0.81 0.46 0.81 0.63V0.94",
+      "traceColour": "#00a99e"
      }
     ]
    },
@@ -222,7 +238,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         9.0,
         23.25
        ]
-      }
+      },
+      "pen": "M0.45 0.37V0.92M0.45 0.11V0.12",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -245,7 +263,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         15.0,
         29.55
        ]
-      }
+      },
+      "pen": "M0.75 0.27V0.69C0.75 0.88 0.46 0.97 0.13 0.88M0.75 0.08V0.09",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -268,7 +288,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         21.0,
         27.75
        ]
-      }
+      },
+      "pen": "M0.17 0.10V0.93M0.81 0.41L0.36 0.65L0.88 0.94",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -291,7 +313,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         7.5,
         26.55
        ]
-      }
+      },
+      "pen": "M0.49 0.05V0.94",
+      "traceColour": "#00a99e"
      }
     ]
    }
@@ -310,7 +334,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
   "title": "Touch and feel the letters",
   "steps": [
    {
-    "say": "Touch and feel the letters, and say their sounds. The letter m. Go down, then make two humps. m says mmm, as in mango.",
+    "say": "Start at number one. Go down, come back up the same line, and go over the first hump. Come back up the middle line and go over the second hump. Keep your pencil on the page. M says mmm, as in mango.",
     "marks": [
      {
       "glyph": "m",
@@ -328,7 +352,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         32.85,
         18.0
        ]
-      }
+      },
+      "pen": "M.109 .101L.109 .929L.109 .345C.230 .190 .320 .095 .420 .216C.480 .283 .505 .365 .505 .485L.505 .929L.505 .351C.641 .168 .727 .104 .822 .237C.874 .297 .898 .382 .898 .485L.898 .929",
+      "traceColour": "#bd218e"
      }
     ]
    },
@@ -351,7 +377,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         21.15,
         18.0
        ]
-      }
+      },
+      "pen": "M0.19 0.08V0.94M0.31 0.25C0.54 0.07 0.80 0.12 0.80 0.45V0.94",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -374,7 +402,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         27.6,
         20.7
        ]
-      }
+      },
+      "pen": "M0.50 0.15C0.04 0.15 0.01 0.87 0.50 0.87C0.98 0.87 0.98 0.15 0.50 0.15",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -397,7 +427,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         23.4,
         26.25
        ]
-      }
+      },
+      "pen": "M0.15 0.10V0.93M0.24 0.25C0.46 0.02 0.85 0.12 0.85 0.36C0.85 0.63 0.48 0.67 0.24 0.51",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -420,12 +452,14 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         33.75,
         26.85
        ]
-      }
+      },
+      "pen": "M0.53 0.23C0.30 0.00 0.11 0.15 0.11 0.34C0.11 0.61 0.35 0.67 0.52 0.49M0.61 0.08V0.94L0.94 0.50",
+      "traceColour": "#00a99e"
      }
     ]
    },
    {
-    "say": "The letter r. Go down, then up and over a little. r says rrr, as in racket. Well done! Now it is your turn.",
+    "say": "Start at number one and go straight down. Lift your pencil and follow the short curve from number two. R says rrr, as in racket. Well done! Now it is your turn.",
     "marks": [
      {
       "glyph": "r",
@@ -443,7 +477,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         19.35,
         21.3
        ]
-      }
+      },
+      "pen": "M.214 .098V.958M.351 .308C.514 .155 .727 .112 .876 .144",
+      "traceColour": "#bd218e"
      }
     ]
    }
@@ -481,7 +517,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         15.6,
         17.7
        ]
-      }
+      },
+      "pen": "M0.75 0.21C0.52 0.04 0.22 0.13 0.22 0.33C0.22 0.49 0.76 0.51 0.76 0.71C0.76 0.93 0.39 0.98 0.12 0.80",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -504,7 +542,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         19.2,
         23.7
        ]
-      }
+      },
+      "pen": "M0.48 0.06V0.70C0.48 0.94 0.83 0.96 0.95 0.73M0.09 0.33H0.90",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -527,7 +567,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         20.4,
         18.6
        ]
-      }
+      },
+      "pen": "M0.17 0.07V0.52C0.17 0.80 0.47 0.96 0.71 0.73M0.83 0.08V0.92",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -550,7 +592,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         20.1,
         18.45
        ]
-      }
+      },
+      "pen": "M0.13 0.10L0.51 0.85L0.87 0.09",
+      "traceColour": "#00a99e"
      }
     ]
    },
@@ -573,7 +617,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         32.25,
         18.3
        ]
-      }
+      },
+      "pen": "M0.10 0.16L0.30 0.88L0.50 0.16L0.72 0.89L0.92 0.16",
+      "traceColour": "#bd218e"
      }
     ]
    },
@@ -596,7 +642,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         19.35,
         17.4
        ]
-      }
+      },
+      "pen": "M0.17 0.09L0.87 0.90M0.81 0.08L0.11 0.89",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -619,7 +667,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         18.15,
         21.9
        ]
-      }
+      },
+      "pen": "M0.16 0.09V0.35C0.16 0.58 0.59 0.62 0.74 0.45M0.85 0.08V0.56C0.85 0.93 0.47 1.02 0.14 0.79",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -642,7 +692,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         17.85,
         17.25
        ]
-      }
+      },
+      "pen": "M0.19 0.15H0.71L0.16 0.86H0.88",
+      "traceColour": "#ed4c23"
      }
     ]
    }
@@ -2526,7 +2578,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
   "title": "Trace, write and say the sound",
   "steps": [
    {
-    "say": "Let us write the letter a. Go round like a ball, then go up, and come down with a little tail.",
+    "say": "Start at number one and go round to make the loop. Lift your pencil, then start at number two and go straight down.",
     "marks": [
      {
       "glyph": "a",
@@ -2544,7 +2596,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         25.38,
         19.92
        ]
-      }
+      },
+      "pen": "M.81 .42C.61 .18 .25 .29 .25 .63C.25 .96 .68 1.03 .83 .65M.88 .26V.94",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -3381,7 +3435,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         25.16,
         22.56
        ]
-      }
+      },
+      "pen": "M0.374 0.155L0.374 0.948M0.454 0.571C0.609 0.396 0.898 0.505 0.898 0.724C0.898 0.932 0.604 1.009 0.454 0.812",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -4210,7 +4266,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         22.5,
         20.46
        ]
-      }
+      },
+      "pen": "M0.896 0.412C0.663 0.159 0.286 0.388 0.286 0.635C0.286 0.871 0.627 0.997 0.890 0.810",
+      "traceColour": "#00a99e"
      }
     ]
    },
@@ -5040,7 +5098,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         25.16,
         22.56
        ]
-      }
+      },
+      "pen": "M0.818 0.571C0.647 0.390 0.379 0.516 0.374 0.708C0.368 0.932 0.641 1.003 0.818 0.812M0.903 0.155L0.903 0.948",
+      "traceColour": "#bd218e"
      }
     ]
    },
@@ -5869,7 +5929,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         24.81,
         19.92
        ]
-      }
+      },
+      "pen": "M0.384 0.584L0.894 0.584C0.878 0.281 0.558 0.188 0.352 0.386C0.145 0.584 0.314 0.907 0.536 0.901C0.677 0.907 0.802 0.857 0.873 0.758",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -6686,7 +6748,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         18.93,
         22.2
        ]
-      }
+      },
+      "pen": "M0.895 0.202C0.667 0.068 0.525 0.235 0.525 0.363L0.525 0.942M0.276 0.502L0.816 0.502",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -7517,7 +7581,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         21.22,
         21.56
        ]
-      }
+      },
+      "pen": "M0.773 0.248C0.582 0.093 0.303 0.208 0.291 0.391C0.278 0.575 0.570 0.723 0.773 0.540M0.887 0.179L0.887 0.660C0.887 0.941 0.557 0.993 0.329 0.844",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -8335,7 +8401,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         22.16,
         21.64
        ]
-      }
+      },
+      "pen": "M0.449 0.139L0.449 0.949M0.540 0.544C0.704 0.401 0.892 0.504 0.892 0.629L0.892 0.954",
+      "traceColour": "#00a99e"
      }
     ]
    },
@@ -9164,7 +9232,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         18.12,
         21.83
        ]
-      }
+      },
+      "pen": "M0.838 0.460L0.838 0.946M0.838 0.234L0.838 0.239",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -9993,7 +10063,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         18.12,
         23.28
        ]
-      }
+      },
+      "pen": "M0.853 0.304L0.853 0.765C0.853 0.946 0.638 0.967 0.474 0.882M0.853 0.129L0.853 0.134",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -10823,7 +10895,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         24.0,
         21.28
        ]
-      }
+      },
+      "pen": "M0.476 0.141L0.476 0.947M0.896 0.448L0.650 0.680L0.919 0.936",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -11652,7 +11726,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         16.62,
         21.38
        ]
-      }
+      },
+      "pen": "M0.857 0.164L0.857 0.937",
+      "traceColour": "#00a99e"
      }
     ]
    },
@@ -12483,7 +12559,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         29.54,
         21.02
        ]
-      }
+      },
+      "pen": "M.103 .307L.103 .942L.103 .514C.235 .333 .350 .309 .437 .450C.481 .513 .500 .574 .500 .636L.500 .948L.500 .515C.637 .334 .750 .304 .836 .429C.881 .493 .896 .549 .896 .607L.896 .948",
+      "traceColour": "#bd218e"
      }
     ]
    },
@@ -13313,7 +13391,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         22.72,
         20.1
        ]
-      }
+      },
+      "pen": "M0.327 0.254L0.327 0.935M0.433 0.389C0.641 0.217 0.860 0.327 0.860 0.549L0.860 0.942",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -14143,7 +14223,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         23.54,
         19.92
        ]
-      }
+      },
+      "pen": "M0.526 0.268C0.086 0.268 0.035 0.882 0.526 0.888C1.018 0.882 0.967 0.268 0.526 0.268",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -14974,7 +15056,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         24.0,
         23.1
        ]
-      }
+      },
+      "pen": "M0.321 0.157L0.321 0.948M0.410 0.253C0.584 0.076 0.887 0.162 0.887 0.386C0.887 0.600 0.579 0.680 0.405 0.499",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -15804,7 +15888,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         24.93,
         21.56
        ]
-      }
+      },
+      "pen": "M0.528 0.242C0.366 0.065 0.096 0.185 0.096 0.408C0.096 0.615 0.366 0.689 0.528 0.512M0.604 0.151L0.604 0.941L0.922 0.546",
+      "traceColour": "#00a99e"
      }
     ]
    },
@@ -16634,7 +16720,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         21.57,
         21.1
        ]
-      }
+      },
+      "pen": "M0.487 0.306L0.487 0.955M0.574 0.464C0.705 0.324 0.843 0.324 0.924 0.341",
+      "traceColour": "#bd218e"
      }
     ]
    },
@@ -17464,7 +17552,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         18.34,
         21.28
        ]
-      }
+      },
+      "pen": "M0.822 0.408C0.639 0.269 0.419 0.367 0.426 0.477C0.433 0.599 0.756 0.599 0.822 0.721C0.918 0.895 0.573 1.011 0.330 0.831",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -18294,7 +18384,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         23.88,
         22.2
        ]
-      }
+      },
+      "pen": "M0.553 0.135L0.553 0.786C0.553 0.964 0.875 1.003 0.920 0.758M0.283 0.402L0.869 0.402",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -19127,7 +19219,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         19.62,
         20.46
        ]
-      }
+      },
+      "pen": "M0.234 0.273L0.234 0.714C0.234 0.943 0.631 0.979 0.844 0.756M0.851 0.273L0.851 0.949",
+      "traceColour": "#ed4c23"
      }
     ]
    },
@@ -19961,7 +20055,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         23.66,
         20.56
        ]
-      }
+      },
+      "pen": "M0.325 0.266L0.615 0.884L0.888 0.266",
+      "traceColour": "#00a99e"
      }
     ]
    },
@@ -20792,7 +20888,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         30.12,
         20.46
        ]
-      }
+      },
+      "pen": "M0.157 0.334L0.358 0.931L0.545 0.334L0.751 0.931L0.948 0.334",
+      "traceColour": "#bd218e"
      }
     ]
    },
@@ -21626,7 +21724,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         23.19,
         19.38
        ]
-      }
+      },
+      "pen": "M0.383 0.289L0.917 0.932M0.877 0.276L0.331 0.932",
+      "traceColour": "#009bd6"
      }
     ]
    },
@@ -22446,7 +22546,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         19.16,
         22.02
        ]
-      }
+      },
+      "pen": "M0.295 0.164L0.295 0.400C0.295 0.624 0.605 0.719 0.794 0.495M0.886 0.159L0.886 0.652C0.886 0.899 0.534 1.028 0.295 0.826",
+      "traceColour": "#5dbb46"
      }
     ]
    },
@@ -23264,7 +23366,9 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-english'] = {
         22.72,
         19.1
        ]
-      }
+      },
+      "pen": "M0.421 0.299L0.794 0.299L0.433 0.881L0.912 0.881",
+      "traceColour": "#ed4c23"
      }
     ]
    },

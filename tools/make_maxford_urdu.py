@@ -200,13 +200,13 @@ def circle_letter_q(pg, letter, grid_area, is_letter, i=0, button=None):
 @page(9)
 def _(pg):
     rows = [[10, 16.5, 80, 17.5], [10, 38, 80, 13.5], [10, 56, 80, 13.5], [10, 73.5, 80, 17]]
-    return [write('پنسل پھیریں۔', 'سرخ نقطے سے شروع کر کے ہر لکیر پر پنسل پھیریں۔', before(pg, 0), union(rows, .5), rows)]
+    return [write('پنسل پھیریں۔', 'رنگین نقطے سے شروع کر کے ہر لکیر پر پنسل پھیریں۔', before(pg, 0), union(rows, .5), rows, trace='pattern')]
 
 
 @page(10)
 def _(pg):
     rows = [[11, 16.5, 78.5, 16.3], [11, 36.8, 78.5, 13.5], [12, 54.3, 76, 16.2], [12, 74.4, 77.5, 15.6]]
-    return [write('پنسل پھیریں۔', 'سرخ نقطے سے شروع کر کے ہر شکل پر پنسل پھیریں۔', before(pg, 0), union(rows, .5), rows)]
+    return [write('پنسل پھیریں۔', 'رنگین نقطے سے شروع کر کے ہر شکل پر پنسل پھیریں۔', before(pg, 0), union(rows, .5), rows, trace='pattern')]
 
 
 @page(14)

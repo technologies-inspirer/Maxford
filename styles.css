@@ -587,13 +587,12 @@ img.ink { pointer-events: none; }
   border-radius: 50%; background: #d62f6f; box-shadow: 0 0 0 max(.18cqw, 1.5px) #fff;
 }
 /* the letter to do next has a thin ring round its dot; the picked letter's ring is green and pulses */
-.trace-start.next::before, .trace-start.on::before {
+.trace-start.next::before {
   content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; box-sizing: border-box;
   width: max(2.2cqw, 14px); height: max(2.2cqw, 14px); border-radius: 50%; border: max(.25cqw, 2px) solid #d62f6f;
 }
-.trace-start.on::after { background: #2bb673; }
+.trace-start.on { opacity: 0; pointer-events: none; }
 .trace-start.printed-dot:not(.on)::after { content: none; }
-.trace-start.on::before { border-color: #2bb673; animation: traceRing 1.4s ease-out infinite; }
 .trace-fb.busy .trace-start:not(.on) { opacity: .35; }
 .trace-start.hint::before { animation: traceRing 1s ease-out infinite; }
 .trace-start.nudge { animation: traceShake .5s; }
@@ -643,7 +642,7 @@ img.ink { pointer-events: none; }
 .game-card h3 { font: 800 28px/1.1 var(--display); margin: 0; color: #c2571a; }
 .game-prompt { font: 600 22px/1.3 var(--display); margin: 6px 0 12px; min-height: 29px; }
 .game-prompt b { color: #e63946; }
-.game-scene { position: relative; overflow: hidden; border-radius: 14px; width: min(100%, calc(var(--game-height, 62dvh) * var(--game-aspect))); max-height: 62dvh; margin: 0 auto; box-shadow: 0 0 0 4px #ffd166; }
+.game-scene { position: relative; overflow: hidden; border-radius: 14px; width: min(100%, calc(var(--game-height, 62dvh) * var(--game-aspect))); max-height: var(--game-height, 62dvh); margin: 0 auto; box-shadow: 0 0 0 4px #ffd166; }
 .game-scene img { position: absolute; max-width: none; height: auto; }
 /* exercise questions: one question of a practice page in its own window */
 .question-card { width: min(94vw, 980px); }

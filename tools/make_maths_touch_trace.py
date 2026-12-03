@@ -55,7 +55,8 @@ def main():
         for glyph, line in zip(glyphs, question['lines'], strict=True):
             box = [line[axis] for axis in ('x', 'y', 'w', 'h')]
             steps.append({
-                'say': f'Trace the number {glyph}. Follow the arrows.',
+                'say': ('Start at the top right. Trace across to the left, go straight down, then curve around the bottom.'
+                        if glyph == '5' else f'Trace the number {glyph}. Follow the arrows.'),
                 'marks': [{'glyph': glyph, 'formation': 'touch', 'box': box,
                            'ink': number_ink(image, page, glyph, box)}],
             })

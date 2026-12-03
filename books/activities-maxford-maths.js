@@ -101,7 +101,7 @@ window.BOOK_ACTIVITIES['maxford-global-qaida-3-maths'] = {
     ]
    },
    {
-    "say": "Trace the number 5. Follow the arrows.",
+    "say": "Start at the top right. Trace across to the left, go straight down, then curve around the bottom.",
     "marks": [
      {
       "glyph": "5",
