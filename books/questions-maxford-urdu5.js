@@ -1,3 +1,5 @@
+import { prepUrduTracePage } from '../src/urduWorkbook.js';
+
 const box = (x, y, w, h) => ({ x, y, w, h });
 const question = (kind, title, say, x, crop, details = {}) => ({
   type: 'question', kind, title, say, button: { x, y: 8 }, crop, ...details
@@ -9,7 +11,9 @@ const dot = (id, x, y) => ({ id, x, y });
 const questions = {};
 const range = (start, end) => Array.from({ length: end - start + 1 }, (_, index) => start + index);
 const add = (pages, activity) => pages.forEach(page => {
-  (questions[page] ??= []).push(activity);
+  (questions[page] ??= []).push(activity.kind === 'write' && prepUrduTracePage(page)
+    ? { ...activity, urduTrace: true }
+    : activity);
 });
 
 // Writing areas follow the tasks in the printed edition. For worksheets with

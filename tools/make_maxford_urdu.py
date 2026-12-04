@@ -158,6 +158,10 @@ def make_first(n, name, colours):
         hs = headings(pg)
         q1 = trace_q(pg, trace_rows(pg, top=9))
         q2 = colour_picture(pg, name, colours)
+        if n == 25:
+            q2['crop'] = {'x': 7.56, 'y': 62.5, 'w': 50.79, 'h': 25.86}
+            q2['hint'] = {'x': 33, 'y': 76.5}
+            q2['parts'][0]['box'] = {'x': 8.56, 'y': 63.5, 'w': 48.79, 'h': 23.86}
         x, y = before(pg, trace_heading(pg), 1)
         q2['button'] = {'x': x, 'y': y}
         return [q1, q2]

@@ -1579,24 +1579,34 @@ window.PDF_BOOKS = [
     ],
     "videos": [
      {
-      "id": "I3VeFSl-31k",
-      "title": "Story of Number 2 | Maths 4 Plus | Learn Numbers for Kids"
+      "id": "gQgcvboTQ5A",
+      "title": "Story of Number 2",
+      "label": "Story"
+     },
+     {
+      "id": "ydu40r1rIhQ",
+      "title": "Two Objects | Learn Number 2",
+      "label": "Objects"
+     },
+     {
+      "id": "ul0hSMeixvg",
+      "title": "Number 2 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "oD5S77p7f9w",
+      "title": "Number 2 Teacher?s Guide",
+      "label": "Teacher?s Guide"
+     },
+     {
+      "id": "cd6RSnWD3UI",
+      "title": "Number 2 Parent?s Guide",
+      "label": "Parent?s Guide"
      },
      {
       "id": "PoQMoi7jIec",
-      "title": "Number Two Poem | Learn Number 2 | Maths 4 Plus"
-     },
-     {
-      "id": "NNuiL5_w-NQ",
-      "title": "Number 2 Formation | Learn to Write Two | Maths 4 Plus"
-     },
-     {
-      "id": "TJ85sP1jX7U",
-      "title": "Number 2 | Teacher's Guide | Maths 4 Plus"
-     },
-     {
-      "id": "AnKweXFb5oo",
-      "title": "Number 2 | Parent's Guide | Maths 4 Plus"
+      "title": "Number Two Poem | Learn Number 2 | Maths 4 Plus",
+      "label": "Poem"
      }
     ],
     "title": "2"

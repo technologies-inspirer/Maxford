@@ -3,7 +3,8 @@ import { series, seriesOf } from './src/data/series.js';
 import { createLoadingScope } from './src/loading/loadingState.js';
 import { setDrawingCursor } from './src/drawingCursors.js';
 import { dottedPatternMarks, dottedWorkbookExercise, dottedWorkbookMarks, prewritingMarks } from './src/prewritingGuides.js';
-import { raisedUrduFills, raisedUrduMarks, urduPatternMarks, urduTracingExercise, urduWorkbookMarks } from './src/urduTracing.js';
+import { raisedUrduFills, raisedUrduMarks, urduLetterWorkbookMarks, urduPatternMarks, urduTracingExercise, urduWorkbookMarks } from './src/urduTracing.js';
+import { advancedUrduExercise, advancedUrduMarks } from './src/urduWorkbook.js';
 import { advanceTraceCheckpoints, evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes, strokeInk, strokeInkFinished } from './src/traceCheck.js';
 import { regionFrom, spread, partColour, colourRegionAt, componentColourRegion, restrictColourRegion, closestColour, requiredSwatch, colourName, hexOf, pageColours } from './src/colourFill.js';
 import bookColourRegions from './books/colour-regions.json';
@@ -27,6 +28,7 @@ function exerciseColourParts(bookId, page, parts) {
       part: guide.name || part.part,
       box: guide.extendBottom ? { ...part.box, h: h + guide.extendBottom } : part.box,
       colours: guide.colours.map(name => swatches[name]),
+      ...(guide.clip ? { clip: guide.clip } : {}),
       ...(guide.seeds ? { pieces: true, seeds: guide.seeds.map(([u, v, name]) =>
         ({ x: x + u * w, y: y + v * h, colour: swatches[name] })) } : {})
     };
@@ -428,9 +430,11 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       // question's lines (q.lines), and going outside them is told to the child.
       const pattern = q.trace === 'pattern';
       const urduTrace = urduTracingExercise(book.id, idx + 1, q);
+      const advancedTrace = advancedUrduExercise(book.id, q);
       const raisedUrdu = raisedUrduMarks(book.id, idx + 1, c);
       const urduPatterns = pattern ? urduPatternMarks(book.id, idx + 1, c) : [];
-      const key = `${book.id}:${idx}:question:${c.x},${c.y}${raisedUrdu.length ? ':guided-letter-parts' : urduPatterns.length ? ':guided-pattern-path' : pattern || urduTrace ? ':guided-pattern' : ''}`;
+      const workbookLetterMarks = urduTrace ? urduLetterWorkbookMarks(book.id, idx + 1, c) : [];
+      const key = `${book.id}:${idx}:question:${c.x},${c.y}${raisedUrdu.length || workbookLetterMarks.length ? ':guided-letter-parts' : urduPatterns.length ? ':guided-pattern-path' : pattern || urduTrace || advancedTrace ? ':guided-pattern' : ''}`;
       const write = q.kind === 'write';
       const prewriting = write ? prewritingMarks(book.id, idx + 1, c) : [];
       const dottedWorkbook = dottedWorkbookExercise(book.id, idx + 1, q);
@@ -587,6 +591,18 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         if (shapes.has(p)) return shapes.get(p);
         const hp = fullPixelsOf(pic);
         if (!hp) return null;
+        if (p.clip) {
+          const [width, height, path] = p.clip;
+          const canvas = document.createElement('canvas');
+          canvas.width = hp.w; canvas.height = hp.h;
+          const context = canvas.getContext('2d');
+          context.scale(hp.w / width, hp.h / height);
+          const outline = new Path2D(path);
+          context.fill(outline);
+          const shape = { canvas, has: (x, y) => context.isPointInPath(outline, x * hp.w / 100, y * hp.h / 100) };
+          shapes.set(p, shape);
+          return shape;
+        }
         const b = boxOf(p, hp), edge = [];
         for (let x = 0; x < b.bw; x++) edge.push(x, (b.bh - 1) * b.bw + x);
         for (let y = 0; y < b.bh; y++) edge.push(y * b.bw, y * b.bw + b.bw - 1);
@@ -696,16 +712,16 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       // (a traced letter shows the crayon's own colour, laid over the printed letter, not blended into it)
       let guide;
       const canvasFor = () => {
-        const cv = inkCanvas(book, { w: c.w, h: c.h }, key, guide, guide && !dottedWorkbook && !urduTrace ? null : surface);
+        const cv = inkCanvas(book, { w: c.w, h: c.h }, key, guide, guide && !dottedWorkbook && !urduTrace && !advancedTrace ? null : surface);
         if (q.trace) cv.classList.add('trace');
         return cv;
       };
       let canvas = canvasFor();
       scene.append(canvas);
-      const guideScore = (pattern || guideGlyphs || prewriting.length || dottedWorkbook || urduTrace) && el('div', { class: 'trace-score', hidden: true });
-      const useGuide = (marks, freeBoxes) => {
+      const guideScore = (pattern || guideGlyphs || prewriting.length || dottedWorkbook || urduTrace || advancedTrace) && el('div', { class: 'trace-score', hidden: true });
+      const useGuide = (marks, freeBoxes, traceBoxes) => {
         if (!marks.length) return;
-        guide = traceChecker(book, { steps: [{ marks }], freeBoxes }, scene, guideScore, key, canvas);
+        guide = traceChecker(book, { steps: [{ marks }], freeBoxes, traceBoxes, freeOutsideTrace: advancedTrace }, scene, guideScore, key, canvas);
         const fresh = canvasFor();
         canvas.replaceWith(fresh);
         canvas = fresh;
@@ -722,11 +738,20 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         useGuide(urduPatterns);
       } else if (prewriting.length) {
         useGuide(prewriting);
-      } else if (urduTrace) {
-        const installUrdu = () => {
+      } else if (advancedTrace) {
+        const installAdvanced = () => {
           const pixels = fullPixelsOf(pic);
           if (!pixels) return;
-          const marks = urduWorkbookMarks(pixels, q.lines, c);
+          const { marks, traceBoxes } = advancedUrduMarks(book.id, idx + 1, pixels, q, c);
+          useGuide(marks, undefined, traceBoxes);
+        };
+        if (pic.complete) installAdvanced();
+        else pic.addEventListener('load', installAdvanced, { once: true });
+      } else if (urduTrace) {
+        const installUrdu = () => {
+          const pixels = workbookLetterMarks.length ? null : fullPixelsOf(pic);
+          if (!workbookLetterMarks.length && !pixels) return;
+          const marks = workbookLetterMarks.length ? workbookLetterMarks : urduWorkbookMarks(pixels, q.lines, c);
           const freeBoxes = q.lines.map(({ x, y, w, h }) => [(x - c.x) / c.w * 100, (y - c.y) / c.h * 100, w / c.w * 100, h / c.h * 100])
             .filter(([x, y, w, h]) => !marks.some(({ start: [sx, sy] }) => sx >= x && sx <= x + w && sy >= y && sy <= y + h));
           if (marks.length) scene.querySelectorAll('.q-line').forEach(line => line.remove());
@@ -1307,9 +1332,11 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     const pg = pageOf(book, idx), ratio = book.ratio || 0.75;
     const patternQuestions = (pg.acts || []).filter(q => q.trace === 'pattern');
     const urduQuestions = (pg.acts || []).filter(q => urduTracingExercise(book.id, idx + 1, q));
+    const advancedQuestions = (pg.acts || []).filter(q => advancedUrduExercise(book.id, q));
     const raisedUrdu = raisedUrduMarks(book.id, idx + 1);
     const urduPatterns = urduPatternMarks(book.id, idx + 1);
-    const key = `${book.id}:${idx}:page${raisedUrdu.length ? ':guided-letter-parts' : urduPatterns.length ? ':guided-pattern-path' : patternQuestions.length || urduQuestions.length ? ':guided-pattern' : ''}`;
+    const workbookLetterMarks = urduLetterWorkbookMarks(book.id, idx + 1);
+    const key = `${book.id}:${idx}:page${raisedUrdu.length || workbookLetterMarks.length ? ':guided-letter-parts' : urduPatterns.length ? ':guided-pattern-path' : patternQuestions.length || urduQuestions.length || advancedQuestions.length ? ':guided-pattern' : ''}`;
     const img = el('img', { class: 'page-bg', alt: `Page ${idx + 1}`, draggable: 'false' });
     setPageImage(img, book, pg);
     const prewriting = [...prewritingMarks(book.id, idx + 1), ...raisedUrdu];
@@ -1365,17 +1392,21 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     const canvasFor = () => inkCanvas(book, { w: 100, h: 100 }, key, checker, { img, palette, regions, wrong: wrongColour, add: addColour, reviewedOnly: fillAct?.drawingMode === 'regions' });
     sheet.prepend(img, canvasFor());
     const urduRows = raisedUrdu.length ? [] : urduQuestions.flatMap(q => q.lines);
-    if (dottedQuestions.length || patternQuestions.length || urduRows.length) {
+    if (dottedQuestions.length || patternQuestions.length || urduRows.length || advancedQuestions.length) {
       const installDotted = () => {
         const pixels = fullPixelsOf(img);
         if (!pixels) return;
+        const advancedGuides = advancedQuestions.map(q => advancedUrduMarks(book.id, idx + 1, pixels, q));
         const marks = [
           ...dottedQuestions.flatMap(q => dottedWorkbookMarks(pixels, q.lines, undefined, q.title).marks),
           ...(urduPatterns.length ? urduPatterns : patternQuestions.flatMap(q => dottedPatternMarks(pixels, q.lines, q.crop, ratio, true))),
-          ...urduWorkbookMarks(pixels, urduRows)
+          ...(workbookLetterMarks.length ? workbookLetterMarks : urduWorkbookMarks(pixels, urduRows)),
+          ...advancedGuides.flatMap(guide => guide.marks)
         ];
         if (!marks.length) return;
         const traceBoxes = dottedQuestions.flatMap(q => q.lines.map(({ x, y, w, h }) => [x, y, w, h]));
+        traceBoxes.push(...advancedGuides.flatMap(guide => guide.traceBoxes));
+        traceBoxes.push(...workbookLetterMarks.flatMap(mark => mark.fill ? [mark.fill.box] : []));
         for (const { x, y, w, h } of urduRows) {
           if (marks.some(({ start: [sx, sy] }) => sx >= x && sx <= x + w && sy >= y && sy <= y + h)) traceBoxes.push([x, y, w, h]);
         }
@@ -1429,7 +1460,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     if (!fill || writeNow || prewriting.length) { sheet.classList.add('pen'); tools.hidden = false; }
     const panel = el('div', { class: 'fx-panel' },
       el('button', { class: 'fx-btn close', onclick: closeFocus, html: I.x + '<span>Close</span>' }),
-      showHow, myself, (checker || raisedUrdu.length > 0 || dottedQuestions.length > 0 || patternQuestions.length > 0 || urduRows.length > 0) && score,
+      showHow, myself, (checker || raisedUrdu.length > 0 || dottedQuestions.length > 0 || patternQuestions.length > 0 || urduRows.length > 0 || advancedQuestions.length > 0) && score,
       fillAct?.video && el('button', { class: 'fx-btn video', onclick: () => openVideos(fillAct.video.title, [fillAct.video]), html: I.play + `<span>${fillAct.video.title}</span>` }),
       listen,
       pg.qr && el('button', { class: 'fx-btn video', onclick: () => playVideo(book, idx, { id: 'page' }), html: I.play + '<span>Watch video</span>' }),
@@ -2202,7 +2233,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         const point = [p[0] / c.width * 100, p[1] / c.height * 100];
         if (act.freeBoxes?.some(box => inRect(point, box))) return 'free';
         if (act.traceBoxes?.some(box => inRect(point, box))) return 'block';
-        return drawingCanvas || act.traceOnly ? 'block' : 'free';
+        return (drawingCanvas && !act.freeOutsideTrace) || act.traceOnly ? 'block' : 'free';
       },
       move: tracePointer,
       up,

@@ -128,6 +128,41 @@ export function urduPatternMarks(id, page, crop = fullPage) {
   return paths.map(points => strokeMark(points, crop, 0, 0, 3));
 }
 
+export function urduLetterWorkbookMarks(id, page, crop = fullPage) {
+  if (id !== bookId || ![21, 22, 28, 29].includes(page)) return [];
+  const ta = page >= 28;
+  const columns = [112, 196, 280, 364, 448];
+  const rows = page === 21 || page === 28
+    ? [[124, columns.slice(0, 2)], [205, columns], [286, columns],
+      ...[367, 447, 527].map(y => [y, columns.slice(3)])]
+    : [129, 209, 289, 369].map(y => [y, columns]);
+  const copies = rows.flatMap(([y, xs]) => xs.slice().reverse().map(x => [x, y]));
+  const practice = copies.flatMap(([x, y], letterGroup) => {
+    const curve = [[0, 0], [-2, 5], [-6, 9], [-13, 12], [-22, 14], [-34, 15],
+      [-47, 15], [-55, 14], [-59, 11], [-61, 7], [-61, 0]];
+    const body = strokeMark(curve.map(([dx, dy]) => [x + dx, y + dy]), crop, 0, 0, 3.2);
+    const dotY = ta ? y + 2 : y + 27;
+    const dots = (ta ? [x - 28, x - 34] : [x - 34]).map(dotX =>
+      strokeMark([[dotX, dotY], [dotX, dotY + .5]], crop, 0, 0, 3.3));
+    return [body, ...dots].map(mark => ({ ...mark, letterGroup }));
+  });
+  if (page !== 28) return practice;
+
+  const model = [
+    [ [[318, 99], [313, 106], [305, 111], [294, 115], [277, 119], [258, 120], [240, 118], [231, 115], [231, 107], [232, 97]],
+      [228, 94, 93, 34], 'M232 96 C231 106 234 109 247 110 C274 114 304 110 316 98 Q320 92 320 97 C316 110 304 119 289 123 C274 128 247 129 235 125 Q225 122 228 106 Z' ],
+    [ [[283, 87], [283, 88]], [273, 77, 20, 22], 'M282 78 L292 85 L284 98 L273 90 Z' ],
+    [ [[263, 87], [263, 88]], [253, 77, 22, 22], 'M263 78 L274 86 L265 98 L254 89 Z' ],
+  ].map(([points, [x, y, w, h], path]) => {
+    const mark = strokeMark(points, crop);
+    const box = [(x / 5 - crop.x) * 100 / crop.w, (y / 6.4 - crop.y) * 100 / crop.h,
+      w * 20 / crop.w, h * 15.625 / crop.h];
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x} ${y} ${w} ${h}"><path d="${path}"/></svg>`;
+    return { ...mark, letterGroup: copies.length, fill: { box, src: `data:image/svg+xml,${encodeURIComponent(svg)}` } };
+  });
+  return [...model, ...practice];
+}
+
 export function urduWorkbookMarks(pixels, rows, crop = fullPage) {
   const { w, h, data } = pixels;
   const marks = [];

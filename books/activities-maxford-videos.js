@@ -366,24 +366,28 @@
     },
     "videos": [
      {
-      "title": "Story of Number 2 | Maths 4 Plus | Learn Numbers for Kids",
-      "src": "https://youtu.be/I3VeFSl-31k"
+      "title": "Story",
+      "src": "https://youtu.be/gQgcvboTQ5A"
      },
      {
-      "title": "Number Two Poem | Learn Number 2 | Maths 4 Plus",
+      "title": "Objects",
+      "src": "https://youtu.be/ydu40r1rIhQ"
+     },
+     {
+      "title": "Formation",
+      "src": "https://youtu.be/ul0hSMeixvg"
+     },
+     {
+      "title": "Teacher?s Guide",
+      "src": "https://youtu.be/oD5S77p7f9w"
+     },
+     {
+      "title": "Parent?s Guide",
+      "src": "https://youtu.be/cd6RSnWD3UI"
+     },
+     {
+      "title": "Poem",
       "src": "https://youtu.be/PoQMoi7jIec"
-     },
-     {
-      "title": "Number 2 Formation | Learn to Write Two | Maths 4 Plus",
-      "src": "https://youtu.be/NNuiL5_w-NQ"
-     },
-     {
-      "title": "Number 2 | Teacher's Guide | Maths 4 Plus",
-      "src": "https://youtu.be/TJ85sP1jX7U"
-     },
-     {
-      "title": "Number 2 | Parent's Guide | Maths 4 Plus",
-      "src": "https://youtu.be/AnKweXFb5oo"
      }
     ]
    }
