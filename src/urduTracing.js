@@ -65,7 +65,7 @@ export function urduTracingExercise(id, page, question) {
     (Boolean(raised[page]) || (!question.trace && question.title.includes('پنسل پھیریں')));
 }
 
-function strokeMark(points, crop, offsetX = 0, offsetY = 0, weight = 5) {
+export function strokeMark(points, crop, offsetX = 0, offsetY = 0, weight = 5) {
     const xs = points.map(([x]) => x), ys = points.map(([, y]) => y);
     const x = Math.min(...xs) - 6, y = Math.min(...ys) - 6;
     const w = Math.max(...xs) - x + 6, h = Math.max(...ys) - y + 6;

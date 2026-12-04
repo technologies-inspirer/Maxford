@@ -591,6 +591,8 @@ img.ink { pointer-events: none; }
   content: ''; position: absolute; left: 50%; top: 50%; translate: -50% -50%; box-sizing: border-box;
   width: max(2.2cqw, 14px); height: max(2.2cqw, 14px); border-radius: 50%; border: max(.25cqw, 2px) solid #d62f6f;
 }
+.trace-start.compact::after { width: 3px; height: 3px; box-shadow: 0 0 0 1px #fff; }
+.trace-start.compact.next::before { width: 9px; height: 9px; border-width: 1px; }
 .trace-start.on { opacity: 0; pointer-events: none; }
 .trace-start.printed-dot:not(.on)::after { content: none; }
 .trace-fb.busy .trace-start:not(.on) { opacity: .35; }

@@ -1785,6 +1785,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         for (const stroke of pathOf(t)) {
           const points = stroke.map(point => inInk(t, point));
           x.moveTo(...points[0]);
+          if (points.length === 1) x.lineTo(points[0][0] + .01, points[0][1]);
           for (const point of points.slice(1)) x.lineTo(...point);
         }
         x.stroke();
@@ -1818,7 +1819,8 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     function addCircle(t) {
       const [x, y] = onPage(t, startOf(t));
       const showPrintedDot = t.startInk && t.m.glyph === 'a' && t.m.box[2] < 7;
-      const circle = el('button', { class: showPrintedDot ? 'trace-start printed-dot' : 'trace-start',
+      const circle = el('button', { class: 'trace-start' + (showPrintedDot ? ' printed-dot' : '') +
+        (t.m.compactStart ? ' compact' : ''),
         style: `left:${x}%;top:${y}%`, 'aria-label': 'Start this letter' });
       // touch the circle and carry on drawing from it
       circle.addEventListener('pointerdown', e => {
@@ -1883,7 +1885,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         const checkpoints = evenly(path, c.width * .006);
         checkpoints.push(path.at(-1));
         painting.checkpoints = checkpoints;
-        painting.radius = c.width * (t.m.letterGroup == null ? .013 : .021);
+        painting.radius = c.width * (t.m.strictEnd ? .0065 : t.m.letterGroup == null ? .013 : .021);
         checkRaisedStroke(painting, p);
       }
       paintAt(t, p, c);
@@ -1903,7 +1905,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     function checkRaisedStroke({ t, checkpoints, radius }, point) {
       t.progress = advanceTraceCheckpoints(checkpoints, t.progress, point, radius);
       const [x, y] = checkpoints.at(-1);
-      if (t.m.letterGroup != null && t.progress >= checkpoints.length * .8 && Math.hypot(point[0] - x, point[1] - y) <= radius) {
+      if (!t.m.strictEnd && t.m.letterGroup != null && t.progress >= checkpoints.length * .8 && Math.hypot(point[0] - x, point[1] - y) <= radius) {
         t.progress = checkpoints.length;
       }
     }

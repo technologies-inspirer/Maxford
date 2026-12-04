@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { getLearningBooks } from '../src/data/learningCatalog.js';
 
 const id = 'maxford-global-qaida-5-urdu';
@@ -11,6 +11,16 @@ await import('../books/questions-maxford-urdu5.js');
 const [book] = getLearningBooks(window.PDF_BOOKS, { classId: 'prep', seriesId: 'maxford', subjectId: 'urdu' });
 const questions = window.BOOK_QUESTIONS[id];
 const games = window.BOOK_ACTIVITIES[id];
+
+test('only printed QR codes with linked videos get playback buttons', () => {
+  const printed = JSON.parse(readFileSync(new URL(`../${book.dir}/qr.json`, import.meta.url), 'utf8'));
+  const linked = Object.keys(printed).filter(page => printed[page].videos?.length);
+  assert.deepEqual(Object.keys(book.qr), linked);
+  assert.ok(printed[12].url);
+  assert.equal(book.qr[12], undefined);
+  assert.equal(book.qr[2].videos.length, 8);
+  assert.equal(book.qr[8].videos.length, 5);
+});
 
 test('Prep Urdu has 110 reader pages and preserves right-to-left order', () => {
   assert.equal(book.id, id);
