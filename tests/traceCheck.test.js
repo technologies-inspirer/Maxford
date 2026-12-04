@@ -1,6 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes, strokeInk, strokeInkFinished } from '../src/traceCheck.js';
+import { advanceTraceCheckpoints, evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes, strokeInk, strokeInkFinished } from '../src/traceCheck.js';
+
+test('one pass along the Urdu letter curve finishes its stroke despite small finger offsets', () => {
+  const curve = [[234, 314], [225, 325], [211, 331], [191, 336], [165, 336], [152, 333], [148, 326], [149, 314]];
+  const path = evenly(curve, 3);
+  const trace = samples => samples.reduce((progress, point) => advanceTraceCheckpoints(path, progress, point, 7), 0);
+  assert.equal(trace(evenly(curve, 2).map(([x, y]) => [x + 2, y - 3])), path.length);
+  assert.ok(trace(evenly([curve[0], curve.at(-1)], 2)) < path.length);
+  assert.ok(trace(evenly(curve.slice(0, 4), 2)) < path.length);
+});
 
 // A dotted "L" in a 60 x 60 ink picture: a stick 4 pixels thick down from (20, 6) to (20, 50),
 // then along to (48, 50). Its middle line is what a child should trace.

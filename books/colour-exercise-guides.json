@@ -1,0 +1,409 @@
+{
+  "maxford-global-qaida-3-maths": {
+    "10": {
+      "number 1": {
+        "colours": [
+          "green"
+        ]
+      },
+      "car": {
+        "colours": [
+          "red",
+          "black"
+        ],
+        "seeds": [
+          [
+            0.5,
+            0.58,
+            "red"
+          ],
+          [
+            0.36,
+            0.29,
+            "red"
+          ],
+          [
+            0.58,
+            0.31,
+            "red"
+          ],
+          [
+            0.23,
+            0.84,
+            "black"
+          ],
+          [
+            0.23,
+            0.67,
+            "black"
+          ],
+          [
+            0.76,
+            0.84,
+            "black"
+          ],
+          [
+            0.76,
+            0.67,
+            "black"
+          ]
+        ],
+        "extendBottom": 2.1
+      }
+    },
+    "12": {
+      "number 1": {
+        "colours": [
+          "green"
+        ]
+      },
+      "house": {
+        "colours": [
+          "pink",
+          "blue",
+          "yellow"
+        ],
+        "seeds": [
+          [
+            0.33,
+            0.65,
+            "pink"
+          ],
+          [
+            0.5,
+            0.075,
+            "blue"
+          ],
+          [
+            0.23,
+            0.14,
+            "yellow"
+          ]
+        ]
+      }
+    },
+    "14": {},
+    "16": {
+      "number 2": {
+        "colours": [
+          "magenta"
+        ]
+      }
+    },
+    "18": {
+      "number 3": {
+        "colours": [
+          "teal"
+        ]
+      },
+      "apple": {
+        "colours": [
+          "red"
+        ]
+      }
+    },
+    "20": {
+      "number 3": {
+        "colours": [
+          "teal"
+        ]
+      },
+      "glass": {
+        "colours": [
+          "blue"
+        ]
+      }
+    },
+    "22": {
+      "1": {
+        "colours": [
+          "red"
+        ]
+      },
+      "2": {
+        "colours": [
+          "blue"
+        ]
+      },
+      "3": {
+        "colours": [
+          "green"
+        ]
+      },
+      "4": {
+        "colours": [
+          "orange"
+        ]
+      },
+      "number 4": {
+        "colours": [
+          "orange"
+        ]
+      }
+    },
+    "24": {
+      "number 4": {
+        "colours": [
+          "orange"
+        ]
+      },
+      "flower": {
+        "colours": [
+          "yellow"
+        ]
+      }
+    },
+    "28": {
+      "0": {
+        "name": "fish",
+        "colours": [
+          "blue"
+        ]
+      },
+      "1": {
+        "name": "number 5",
+        "colours": [
+          "blue"
+        ]
+      },
+      "2": {
+        "colours": [
+          "orange"
+        ]
+      },
+      "3": {
+        "colours": [
+          "green"
+        ]
+      },
+      "4": {
+        "colours": [
+          "green"
+        ]
+      },
+      "5": {
+        "colours": [
+          "orange"
+        ]
+      }
+    },
+    "30": {
+      "number 5": {
+        "colours": [
+          "blue"
+        ]
+      }
+    },
+    "34": {
+      "number 6": {
+        "colours": [
+          "green"
+        ]
+      },
+      "butterfly": {
+        "colours": [
+          "green",
+          "yellow",
+          "red"
+        ],
+        "seeds": [
+          [
+            0.12,
+            0.5,
+            "green"
+          ],
+          [
+            0.88,
+            0.42,
+            "green"
+          ],
+          [
+            0.19,
+            0.78,
+            "green"
+          ],
+          [
+            0.925,
+            0.73,
+            "green"
+          ],
+          [
+            0.29,
+            0.35,
+            "yellow"
+          ],
+          [
+            0.75,
+            0.31,
+            "red"
+          ],
+          [
+            0.32,
+            0.8,
+            "red"
+          ],
+          [
+            0.79,
+            0.69,
+            "yellow"
+          ]
+        ]
+      }
+    },
+    "40": {
+      "number 7": {
+        "colours": [
+          "magenta"
+        ]
+      },
+      "star": {
+        "colours": [
+          "red"
+        ]
+      }
+    },
+    "44": {
+      "number 8": {
+        "colours": [
+          "teal"
+        ]
+      },
+      "leaf": {
+        "colours": [
+          "leaf green"
+        ]
+      }
+    },
+    "48": {
+      "number 9": {
+        "colours": [
+          "orange"
+        ]
+      },
+      "strawberry": {
+        "colours": [
+          "red"
+        ]
+      }
+    },
+    "58": {
+      "number 10": {
+        "colours": [
+          "green"
+        ]
+      },
+      "mushroom": {
+        "colours": [
+          "red",
+          "yellow"
+        ],
+        "seeds": [
+          [
+            0.52,
+            0.37,
+            "red"
+          ],
+          [
+            0.51,
+            0.72,
+            "yellow"
+          ]
+        ]
+      }
+    },
+    "66": {
+      "pear": {
+        "colours": [
+          "purple"
+        ]
+      }
+    },
+    "69": {
+      "balloon": {
+        "colours": [
+          "teal"
+        ]
+      }
+    },
+    "72": {
+      "banana": {
+        "colours": [
+          "yellow"
+        ]
+      }
+    },
+    "75": {
+      "cap": {
+        "colours": [
+          "pink"
+        ]
+      }
+    },
+    "78": {
+      "ball": {
+        "colours": [
+          "blue"
+        ]
+      }
+    },
+    "85": {
+      "doughnut": {
+        "colours": [
+          "red",
+          "light brown"
+        ],
+        "seeds": [
+          [
+            0.5,
+            0.16,
+            "red"
+          ],
+          [
+            0.5,
+            0.92,
+            "light brown"
+          ]
+        ]
+      }
+    },
+    "88": {
+      "cupcake": {
+        "colours": [
+          "orange"
+        ]
+      }
+    },
+    "91": {
+      "mug": {
+        "colours": [
+          "blue"
+        ]
+      }
+    },
+    "94": {
+      "star": {
+        "colours": [
+          "leaf green"
+        ]
+      }
+    },
+    "97": {
+      "candy": {
+        "colours": [
+          "pink"
+        ]
+      }
+    }
+  },
+  "maxford-global-qaida-3-urdu": {
+    "28": {
+      "تتلی": {
+        "colours": [
+          "blue",
+          "yellow",
+          "red"
+        ]
+      }
+    }
+  }
+}

@@ -2782,6 +2782,60 @@ window.PDF_BOOKS = [
      }
     ],
     "title": "37"
+   },
+   "126": {
+    "url": "https://o2o.to/i/W7KX1N0P2MH8",
+    "box": [
+     9.6,
+     6.2,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "jMEt3xs8Ybw",
+      "title": "Introduction to Urdu Vowels | Musawaton Ka Taaruf | مصوتوں کا تعارف | Urdu Learning for Kids",
+      "label": "Introduction"
+     },
+     {
+      "id": "zrWiyfjA4Hc",
+      "title": "Introduction to Urdu Vowels for Teachers | Musawaton Ka Taaruf | Urdu Teaching Guide",
+      "label": "Teachers"
+     },
+     {
+      "id": "zxlr3p7nuw8",
+      "title": "Introduction to Urdu Vowels for Parents | Musawaton Ka Taaruf | Parents' Guide",
+      "label": "Parents"
+     }
+    ],
+    "title": "Introduction to Urdu Vowels"
+   },
+   "127": {
+    "url": "https://o2o.to/i/2Y9PIKGRWQ6O",
+    "box": [
+     9.6,
+     6.2,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "5RoaO97JmuY",
+      "title": "Haroof e Tahaji Ka Musawaton Se Milaap | Urdu Vowels and Letter Joining | Learn Urdu for Kids",
+      "label": "Joining Letters"
+     },
+     {
+      "id": "bgU6E9aj5Rk",
+      "title": "Joining Urdu Letters with Vowels | Huroof e Tahaji Ka Musawaton Se Milaap | Urdu Learning for Kids",
+      "label": "Teachers"
+     },
+     {
+      "id": "Xo-UyLM6SWY",
+      "title": "Introduction to Urdu Vowels for Parents | Musawaton Ka Taaruf | Urdu Learning Guide",
+      "label": "Parents"
+     }
+    ],
+    "title": "Joining Urdu Letters with Vowels"
    }
   }
  },

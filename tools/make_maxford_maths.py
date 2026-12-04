@@ -261,9 +261,26 @@ def make_count_trace(n, number, objects):
     def _(pg):
         x, y, w, h = pg.band(1)
         objs = pictures_in(pg, [4, y + .4, 92, h - .4], number + 1)
-        return [trace_grid(pg, 0, 'Count and trace the number.', f'Count the dots. Trace the number {number} in every box.'),
-                colour_objects(pg, 1, 'Colour the number and the objects.', f'Colour the number {number} and the {objects[0][0]}{"s" if number > 1 else ""}.',
-                               [(f'number {number}', MANY)] + objects, objects=objs)]
+        colouring = colour_objects(pg, 1, 'Colour the number and the objects.', f'Colour the number {number} and the {objects[0][0]}{"s" if number > 1 else ""}.',
+                                   [(f'number {number}', MANY)] + objects, objects=objs)
+        if number == 1:
+            colouring['crop']['h'] = round(colouring['crop']['h'] + 1.2, 2)
+        if number == 2:
+            colouring['parts'][0]['colours'] = ['#a818a0']
+            ball_seeds = [
+                [(44.15, 69.80), (50.23, 74.47), (57.08, 76.17)],
+                [(68.00, 74.47), (74.08, 79.14), (80.92, 80.84)],
+            ]
+            for ball, seeds in zip(colouring['parts'][1:], ball_seeds, strict=True):
+                ball['pieces'] = True
+                ball['colours'] = [C[name] for name in ('red', 'blue', 'green')]
+                ball['seeds'] = [{'x': x, 'y': y, 'colour': C[name]}
+                                 for (x, y), name in zip(seeds, ('green', 'red', 'blue'), strict=True)]
+            colouring['parts'][1:1] = [
+                {'part': 'ball cap', 'box': {'x': x, 'y': y, 'w': 2, 'h': 1.3}, 'colours': [C['yellow']], 'outline': 'ellipse'}
+                for x, y in [(54.77, 67.21), (78.62, 71.88)]
+            ]
+        return [trace_grid(pg, 0, 'Count and trace the number.', f'Count the dots. Trace the number {number} in every box.'), colouring]
 
 
 for n, (number, objects) in COUNT_TRACE.items():
@@ -990,6 +1007,7 @@ if __name__ == '__main__':
         # the page palettes of the Write / Colour pencil: black for writing, plus the colours of the page's colouring tasks
         path = root / 'books/colour-palettes.json'
         palettes = json.loads(path.read_text(encoding='utf-8'))
+        palettes['colours']['print purple'] = '#a818a0'
         name_of = {v.lower(): k for k, v in palettes['colours'].items()}
         pages = {}
         for n in range(1, len(pdf_pages) + 1):

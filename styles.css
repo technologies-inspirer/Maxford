@@ -659,6 +659,8 @@ img.ink { pointer-events: none; }
 .match-dot.done { background: #2a9d8f; box-shadow: 0 0 0 2px #2a9d8f; animation: none; cursor: default; }
 @keyframes dot-pulse { 50% { transform: scale(1.18); } }
 .game-said.question-alert { color: #92212c; background: #fff0f1; border: 2px solid #dc5260; border-radius: 12px; padding: 10px 14px; font-weight: 800; overflow-wrap: anywhere; }
+.game-said.colour-feedback { min-height: 48px; padding: 10px 14px; border: 2px solid transparent; }
+.game-said.colour-feedback.question-alert { border-color: #dc5260; }
 .choose-hit { position: absolute; border: 0; background: transparent; border-radius: 50%; cursor: pointer; padding: 0; z-index: 2; }
 .choose-hit.ringed { box-shadow: 0 0 0 4px #2a9d8f; background: #2a9d8f1a; }
 .choose-hit.wrong { box-shadow: 0 0 0 4px #e63946; animation: shake .4s; }

@@ -27,6 +27,15 @@ export function evenly(line, step) {
   return out;
 }
 
+export function advanceTraceCheckpoints(path, progress, [x, y], radius) {
+  while (progress < path.length) {
+    const [px, py] = path[progress];
+    if (Math.hypot(x - px, y - py) > radius) break;
+    progress++;
+  }
+  return progress;
+}
+
 // For each pixel, how far (in pixels, roughly) it is from the nearest pixel where `on` is true.
 // edgeOn: count the ground just outside the picture as `on` too (so ink that runs to the picture's edge
 // is measured as ending there, not as going on for ever).

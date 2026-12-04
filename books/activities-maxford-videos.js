@@ -1609,6 +1609,58 @@
      }
     ]
    }
+  ],
+  "126": [
+   {
+    "type": "videos",
+    "label": "Videos",
+    "icon": "▶️",
+    "title": "آسان اردو قدم دوسرا videos",
+    "button": {
+     "x": 9.6,
+     "y": 2.5
+    },
+    "videos": [
+     {
+      "title": "Introduction",
+      "src": "https://youtu.be/jMEt3xs8Ybw"
+     },
+     {
+      "title": "Teachers",
+      "src": "https://youtu.be/zrWiyfjA4Hc"
+     },
+     {
+      "title": "Parents",
+      "src": "https://youtu.be/zxlr3p7nuw8"
+     }
+    ]
+   }
+  ],
+  "127": [
+   {
+    "type": "videos",
+    "label": "Videos",
+    "icon": "▶️",
+    "title": "آسان اردو قدم دوسرا videos",
+    "button": {
+     "x": 9.6,
+     "y": 2.5
+    },
+    "videos": [
+     {
+      "title": "Joining Letters",
+      "src": "https://youtu.be/5RoaO97JmuY"
+     },
+     {
+      "title": "Teachers",
+      "src": "https://youtu.be/bgU6E9aj5Rk"
+     },
+     {
+      "title": "Parents",
+      "src": "https://youtu.be/Xo-UyLM6SWY"
+     }
+    ]
+   }
   ]
  },
  "maxford-global-qaida-5-urdu": {

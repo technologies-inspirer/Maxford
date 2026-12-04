@@ -469,7 +469,7 @@ window.BOOK_QUESTIONS['maxford-global-qaida-3-maths'] = {
     "x": 13.74,
     "y": 64.72,
     "w": 67.59,
-    "h": 20.98
+    "h": 22.18
    },
    "hint": {
     "x": 16.97,
@@ -1124,14 +1124,34 @@ window.BOOK_QUESTIONS['maxford-global-qaida-3-maths'] = {
       "h": 16.86
      },
      "colours": [
-      "#e63946",
-      "#f4a261",
-      "#f9c74f",
-      "#43aa8b",
-      "#4aa3df",
-      "#7b5ea7",
-      "#ff8fab"
+      "#a818a0"
      ]
+    },
+    {
+     "part": "ball cap",
+     "box": {
+      "x": 54.77,
+      "y": 67.21,
+      "w": 2,
+      "h": 1.3
+     },
+     "colours": [
+      "#f9c74f"
+     ],
+     "outline": "ellipse"
+    },
+    {
+     "part": "ball cap",
+     "box": {
+      "x": 78.62,
+      "y": 71.88,
+      "w": 2,
+      "h": 1.3
+     },
+     "colours": [
+      "#f9c74f"
+     ],
+     "outline": "ellipse"
     },
     {
      "part": "ball",
@@ -1144,8 +1164,25 @@ window.BOOK_QUESTIONS['maxford-global-qaida-3-maths'] = {
      "colours": [
       "#e63946",
       "#4aa3df",
-      "#43aa8b",
-      "#f9c74f"
+      "#43aa8b"
+     ],
+     "pieces": true,
+     "seeds": [
+      {
+       "x": 44.15,
+       "y": 69.8,
+       "colour": "#43aa8b"
+      },
+      {
+       "x": 50.23,
+       "y": 74.47,
+       "colour": "#e63946"
+      },
+      {
+       "x": 57.08,
+       "y": 76.17,
+       "colour": "#4aa3df"
+      }
      ]
     },
     {
@@ -1159,8 +1196,25 @@ window.BOOK_QUESTIONS['maxford-global-qaida-3-maths'] = {
      "colours": [
       "#e63946",
       "#4aa3df",
-      "#43aa8b",
-      "#f9c74f"
+      "#43aa8b"
+     ],
+     "pieces": true,
+     "seeds": [
+      {
+       "x": 68,
+       "y": 74.47,
+       "colour": "#43aa8b"
+      },
+      {
+       "x": 74.08,
+       "y": 79.14,
+       "colour": "#e63946"
+      },
+      {
+       "x": 80.92,
+       "y": 80.84,
+       "colour": "#4aa3df"
+      }
      ]
     }
    ]
