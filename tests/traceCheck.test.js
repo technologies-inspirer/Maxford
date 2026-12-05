@@ -1,6 +1,33 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { advanceTraceCheckpoints, evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes, strokeInk, strokeInkFinished } from '../src/traceCheck.js';
+import { dottedWorkbookMarks } from '../src/prewritingGuides.js';
+import { advanceTraceCheckpoints, traceReachedEnd, evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes, strokeInk, strokeInkFinished } from '../src/traceCheck.js';
+
+test('a complete number trace tolerates a small gap and still requires its final line', () => {
+  const traced = new Uint8Array(24).fill(1);
+  traced.fill(0, 6, 9);
+  assert.equal(traceReachedEnd(traced), true);
+  traced[23] = 0;
+  assert.equal(traceReachedEnd(traced), false);
+  traced[23] = 1;
+  traced.fill(0, 6, 12);
+  assert.equal(traceReachedEnd(traced), false);
+});
+
+test('the Step B dotted number 2 starts at the black marker below the top of its curve', () => {
+  const w = 120, h = 120, data = new Uint8Array(w * h * 4).fill(255);
+  const point = (x, y, value) => data.fill(value, (y * w + x) * 4, (y * w + x) * 4 + 3);
+  for (const [x, y] of [[38, 18], [44, 15], [50, 15], [56, 19], [57, 24],
+    [56, 30], [52, 36], [47, 43], [41, 50], [35, 57], [41, 57], [48, 57], [56, 57]]) {
+    point(x, y, 155);
+    point(x + 1, y, 155);
+  }
+  for (let y = 23; y <= 25; y++) for (let x = 31; x <= 33; x++) point(x, y, 35);
+  const { marks } = dottedWorkbookMarks({ w, h, data }, [{ x: 15, y: 8, w: 45, h: 49 }], undefined,
+    'Trace and write the number 2.', { kind: 'digits', number: 2 });
+  assert.equal(marks.length, 1);
+  assert.deepEqual(marks[0].start, [32 / w * 100, 24 / h * 100]);
+});
 
 test('one pass along the Urdu letter curve finishes its stroke despite small finger offsets', () => {
   const curve = [[234, 314], [225, 325], [211, 331], [191, 336], [165, 336], [152, 333], [148, 326], [149, 314]];

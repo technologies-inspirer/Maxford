@@ -59,5 +59,56 @@ questions[84] = [writing(
   ]
 )];
 
+const outline = (...points) => [...points, points[0]];
+const ellipse = (x, y, rx, ry, from = -Math.PI / 2, to = from + Math.PI * 2) =>
+  Array.from({ length: 41 }, (_, i) => {
+    const angle = from + (to - from) * i / 40;
+    return [x + rx * Math.cos(angle), y + ry * Math.sin(angle)];
+  });
+const prism = (x, y, w, h, dx, dy) => [
+  outline([x, y], [x + w, y], [x + w, y + h], [x, y + h]),
+  outline([x + dx, y - dy], [x + w + dx, y - dy], [x + w + dx, y + h - dy], [x + dx, y + h - dy]),
+  ...[[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => [[a, b], [a + dx, b - dy]])
+];
+const shapes = {
+  18: [
+    [ellipse(191, 132, 48, 48)],
+    [outline([147, 214], [238, 214], [238, 307], [147, 307])],
+    [outline([196, 339], [142, 433], [251, 433])]
+  ],
+  40: [
+    [outline([130, 90], [264, 90], [264, 172], [130, 172])],
+    [Array.from({ length: 49 }, (_, i) => {
+      const angle = -Math.PI / 2 + i * 2 * Math.PI / 48;
+      return [199.5 + (38 + 8 * Math.sin(angle)) * Math.cos(angle), 260 + 49 * Math.sin(angle)];
+    })],
+    [outline([199, 337], [236, 375], [199, 438], [163, 375]), [[199, 337], [199, 438]], [[163, 375], [236, 375]]]
+  ],
+  66: [
+    prism(36, 220, 88, 88, 44, 23),
+    [ellipse(297, 253, 60, 60), ellipse(297, 252, 60, 24)]
+  ],
+  72: [
+    [ellipse(101, 206, 44, 14), [[57, 206], [102, 313], [145, 206]]],
+    prism(228, 244, 118, 52, 24, 20)
+  ],
+  81: [
+    [ellipse(102, 210, 41, 16), [[61, 210], [61, 295]], [[143, 210], [143, 295]], ellipse(102, 295, 41, 16, Math.PI, 0)],
+    [outline([234, 288], [289, 313], [356, 292], [301, 270]),
+      ...[[234, 288], [289, 313], [356, 292], [301, 270]].map(point => [[299, 190], point])]
+  ]
+};
+for (const [page, groups] of Object.entries(shapes)) {
+  const flat = groups.length === 3;
+  const lines = flat
+    ? [16, 41.2, 66.5].map(y => box(69.2, y, 23.5, 17.6))
+    : [box(11, 64.5, 29, 21.5), box(59, 64.5, 30, 21.5)];
+  const exercise = writing('Trace the shapes and write their names.',
+    'Start at each red dot. Follow the dotted edges, then write each shape’s name on its lines.',
+    { x: 51, y: 8.4 }, flat ? box(29.5, 15, 64, 73) : box(6.5, 37, 85, 50), lines);
+  exercise.workbookGuide = { paths: groups.flatMap((strokes, group) => strokes.map(points => ({ points, group }))) };
+  questions[page] = [exercise];
+}
+
 window.BOOK_QUESTIONS = window.BOOK_QUESTIONS || {};
 window.BOOK_QUESTIONS['maxford-global-qaida-5-maths'] = questions;

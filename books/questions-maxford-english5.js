@@ -29,6 +29,21 @@ const makeSentences = write(
 );
 
 const questions = {
+  9: [{
+    type: 'question', kind: 'write',
+    title: 'Trace the sky, grass and root letters.',
+    say: 'Trace sky letters in blue, grass letters in green and root letters in brown.',
+    button: { x: 66, y: 6.8 },
+    crop: box(9, 17, 84, 73),
+    lines: [18, 29.7, 41.4, 53.2, 65, 76.8].flatMap((y, row) =>
+      (row < 4 ? [14.5, 29.6, 44.7, 59.8, 74.9] : row === 4 ? [21, 37, 53, 69] : [34, 55])
+        .map(x => box(x, y, 12.1, 10.3))),
+    workbookGuide: {
+      kind: 'words',
+      colours: [...'abcdefghijklmnopqrstuvwxyz'].map(letter =>
+        'bdfhklt'.includes(letter) ? '#4aa3df' : 'gjpqy'.includes(letter) ? '#8d5524' : '#43aa8b')
+    }
+  }],
   12: beginningSounds,
   13: beginningSounds,
   14: beginningSounds,

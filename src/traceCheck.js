@@ -36,6 +36,16 @@ export function advanceTraceCheckpoints(path, progress, [x, y], radius) {
   return progress;
 }
 
+export function traceReachedEnd(seen) {
+  if (!seen.length || !seen[0] || !seen.at(-1)) return false;
+  let covered = 0, gap = 0, longest = 0;
+  for (const visited of seen) {
+    if (visited) { covered++; gap = 0; }
+    else { gap++; longest = Math.max(longest, gap); }
+  }
+  return covered >= seen.length * .8 && longest <= Math.max(2, Math.floor(seen.length * .15));
+}
+
 // For each pixel, how far (in pixels, roughly) it is from the nearest pixel where `on` is true.
 // edgeOn: count the ground just outside the picture as `on` too (so ink that runs to the picture's edge
 // is measured as ending there, not as going on for ever).

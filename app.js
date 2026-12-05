@@ -2,10 +2,10 @@ import { books } from './src/data/books.js';
 import { series, seriesOf } from './src/data/series.js';
 import { createLoadingScope } from './src/loading/loadingState.js';
 import { setDrawingCursor } from './src/drawingCursors.js';
-import { dottedPatternMarks, dottedWorkbookExercise, dottedWorkbookMarks, prewritingMarks } from './src/prewritingGuides.js';
+import { dottedPatternMarks, dottedWorkbookExercise, dottedWorkbookMarks, hasPrewritingGuide, prewritingMarks } from './src/prewritingGuides.js';
 import { raisedUrduFills, raisedUrduMarks, urduLetterWorkbookMarks, urduPatternMarks, urduTracingExercise, urduWorkbookMarks } from './src/urduTracing.js';
 import { advancedUrduExercise, advancedUrduMarks } from './src/urduWorkbook.js';
-import { advanceTraceCheckpoints, evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes, strokeInk, strokeInkFinished } from './src/traceCheck.js';
+import { advanceTraceCheckpoints, traceReachedEnd, evenly, inkShape, inkDistance, cover, finished, nearlyFinished, printedTraceStart, alignTraceStart, orderedInkStrokes, strokeInk, strokeInkFinished } from './src/traceCheck.js';
 import { regionFrom, spread, partColour, colourRegionAt, componentColourRegion, restrictColourRegion, closestColour, requiredSwatch, colourName, hexOf, pageColours } from './src/colourFill.js';
 import bookColourRegions from './books/colour-regions.json';
 import reviewedPagePalettes from './books/colour-palettes.json';
@@ -763,7 +763,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         const installDotted = () => {
           const pixels = fullPixelsOf(pic);
           if (!pixels) return;
-          const { marks, blanks } = dottedWorkbookMarks(pixels, q.lines, c, q.title);
+          const { marks, blanks } = workbookGuide(pixels, q, c);
           if (!marks.length) return;
           const freeBoxes = blanks.map(({ x, y, w, h }) => [(x - c.x) / c.w * 100, (y - c.y) / c.h * 100, w / c.w * 100, h / c.h * 100]);
           scene.querySelectorAll('.q-line').forEach(line => line.remove());
@@ -1244,6 +1244,11 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     return out;
   }
 
+  function workbookGuide(pixels, question, crop) {
+    return dottedWorkbookMarks(pixels, question.lines, crop, question.title, question.workbookGuide || question.stepBGuide,
+      digit => glyphStrokes(QUESTION_PENS[digit] || GLYPHS[digit]));
+  }
+
   function makeMark(m, layer) {
     if (m.ring || m.line) {
       // drawn on a page-sized sheet so circles and lines keep their shape
@@ -1389,7 +1394,8 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       return hex;
     };
     const regions = fillAct?.colourRegions || bookColourRegions[book.id]?.[idx + 1] || [];
-    const canvasFor = () => inkCanvas(book, { w: 100, h: 100 }, key, checker, { img, palette, regions, wrong: wrongColour, add: addColour, reviewedOnly: fillAct?.drawingMode === 'regions' });
+    let writingBoxes = [];
+    const canvasFor = () => inkCanvas(book, { w: 100, h: 100 }, key, checker, { img, palette, regions, writingBoxes, wrong: wrongColour, add: addColour, reviewedOnly: fillAct?.drawingMode === 'regions' });
     sheet.prepend(img, canvasFor());
     const urduRows = raisedUrdu.length ? [] : urduQuestions.flatMap(q => q.lines);
     if (dottedQuestions.length || patternQuestions.length || urduRows.length || advancedQuestions.length) {
@@ -1397,20 +1403,24 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         const pixels = fullPixelsOf(img);
         if (!pixels) return;
         const advancedGuides = advancedQuestions.map(q => advancedUrduMarks(book.id, idx + 1, pixels, q));
+        const workbooks = dottedQuestions.map(q => workbookGuide(pixels, q));
         const marks = [
-          ...dottedQuestions.flatMap(q => dottedWorkbookMarks(pixels, q.lines, undefined, q.title).marks),
+          ...workbooks.flatMap(guide => guide.marks),
           ...(urduPatterns.length ? urduPatterns : patternQuestions.flatMap(q => dottedPatternMarks(pixels, q.lines, q.crop, ratio, true))),
           ...(workbookLetterMarks.length ? workbookLetterMarks : urduWorkbookMarks(pixels, urduRows)),
           ...advancedGuides.flatMap(guide => guide.marks)
         ];
         if (!marks.length) return;
-        const traceBoxes = dottedQuestions.flatMap(q => q.lines.map(({ x, y, w, h }) => [x, y, w, h]));
+        const asRect = ({ x, y, w, h }) => [x, y, w, h];
+        const traceBoxes = dottedQuestions.flatMap((q, i) => q.lines
+          .filter(line => !(q.stepBGuide || q.workbookGuide) || !workbooks[i].blanks.includes(line)).map(asRect));
+        writingBoxes = dottedQuestions.flatMap((q, i) => q.stepBGuide || q.workbookGuide ? workbooks[i].blanks.map(asRect) : []);
         traceBoxes.push(...advancedGuides.flatMap(guide => guide.traceBoxes));
         traceBoxes.push(...workbookLetterMarks.flatMap(mark => mark.fill ? [mark.fill.box] : []));
         for (const { x, y, w, h } of urduRows) {
           if (marks.some(({ start: [sx, sy] }) => sx >= x && sx <= x + w && sy >= y && sy <= y + h)) traceBoxes.push([x, y, w, h]);
         }
-        checker = traceChecker(book, { steps: [{ marks }], traceBoxes, traceOnly: patternQuestions.length > 0 }, sheet, score, key);
+        checker = traceChecker(book, { steps: [{ marks }], traceBoxes, freeBoxes: writingBoxes, traceOnly: patternQuestions.length > 0 }, sheet, score, key);
         sheet.querySelector('canvas.ink').replaceWith(canvasFor());
       };
       if (img.complete) installDotted();
@@ -1653,7 +1663,18 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         if (hit.allowed?.length && !hit.allowed.some(colour => colour.toLowerCase() === brush.color.toLowerCase())) { page.wrongAll?.(hit.allowed, hit.name); return; }
         page.correctColour?.();
         area = { mask: hit.mask };
-      } else area = mode === 'free' && !brush.erase && page?.img ? colourArea(page.img, cx0 + p[0] / c.width * cw, cy0 + p[1] / c.height * ch, page.regions, page.reviewedOnly) : null;
+      } else if (mode === 'free' && !brush.erase && page?.img) {
+        const fx = cx0 + p[0] / c.width * cw, fy = cy0 + p[1] / c.height * ch;
+        const writing = page.writingBoxes?.find(([x, y, w, h]) =>
+          fx * 100 >= x && fx * 100 <= x + w && fy * 100 >= y && fy * 100 <= y + h);
+        if (writing) {
+          const [x, y, w, h] = writing;
+          const mask = document.createElement('canvas');
+          mask.width = c.width; mask.height = c.height;
+          mask.getContext('2d').fillRect(x / 100 * c.width, y / 100 * c.height, w / 100 * c.width, h / 100 * c.height);
+          area = { mask };
+        } else area = colourArea(page.img, fx, fy, page.regions, page.reviewedOnly);
+      }
       // the paper round the pictures is not coloured (nor anything while the page picture is still loading)
       if (mode === 'free' && !brush.erase && page?.img && !page.pick && (!area || area.paper)) return;
       // the colour the book shows for this part: one on offer, or else it is offered now
@@ -1747,7 +1768,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     sheet.append(letters, layer);
     const said = el('div');                 // the voice speaks without the caption bar covering the page
     const finishedHere = traced[key] || (traced[key] = new Set());   // letters already done on this page
-    let active = null, painting = null, hintTimer = null, hand = null, cheered = false;
+    let active = null, painting = null, hintTimer = null, hand = null, cheered = false, dotDrag = null;
     const canvas = () => sheet.querySelector('canvas.ink');
 
     // the ink box (the letter box plus 25% each side) in canvas pixels, and the letter inside it
@@ -1838,17 +1859,28 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         }, null)?.o || t;
         if (near.done) return;
         if (!keep) pick(near);
+        if (near.m.strictEnd && !keep) near.progress = 0;
         circle.setPointerCapture?.(e.pointerId);
         begin(near, p, c);
+        dotDrag?.abort();
+        const drag = dotDrag = new AbortController();
+        const options = { capture: true, signal: drag.signal };
+        const pointer = e.pointerId;
+        document.addEventListener('pointermove', event => {
+          if (event.pointerId !== pointer) return;
+          if (!sheet.isConnected) { drag.abort(); return; }
+          tracePointer(event, c);
+        }, options);
+        const finishDot = event => {
+          if (event.pointerId !== pointer) return;
+          drag.abort();
+          if (!sheet.isConnected) return;
+          if (event.type === 'pointerup') tracePointer(event, c);
+          up(c);
+        };
+        document.addEventListener('pointerup', finishDot, options);
+        document.addEventListener('pointercancel', finishDot, options);
       });
-      circle.addEventListener('pointermove', e => { const c = canvas(); if (c) tracePointer(e, c); });
-      circle.addEventListener('pointerup', e => {
-        const c = canvas();
-        if (!c) return;
-        tracePointer(e, c);
-        up(c);
-      });
-      circle.addEventListener('pointercancel', () => { const c = canvas(); if (c) up(c); });
       t.circle = circle;
       layer.append(circle);
     }
@@ -1885,7 +1917,8 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         const checkpoints = evenly(path, c.width * .006);
         checkpoints.push(path.at(-1));
         painting.checkpoints = checkpoints;
-        painting.radius = c.width * (t.m.strictEnd ? .0065 : t.m.letterGroup == null ? .013 : .021);
+        painting.radius = c.width * (t.m.traceTolerance ?? (t.m.strictEnd ? .0065 : t.m.letterGroup == null ? .013 : .021));
+        if (t.m.allowTraceGaps) painting.seen = new Uint8Array(checkpoints.length);
         checkRaisedStroke(painting, p);
       }
       paintAt(t, p, c);
@@ -1902,8 +1935,9 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       }
     }
 
-    function checkRaisedStroke({ t, checkpoints, radius }, point) {
+    function checkRaisedStroke({ t, checkpoints, radius, seen }, point) {
       t.progress = advanceTraceCheckpoints(checkpoints, t.progress, point, radius);
+      if (seen) cover({ middle: checkpoints }, seen, point, radius * 1.25);
       const [x, y] = checkpoints.at(-1);
       if (!t.m.strictEnd && t.m.letterGroup != null && t.progress >= checkpoints.length * .8 && Math.hypot(point[0] - x, point[1] - y) <= radius) {
         t.progress = checkpoints.length;
@@ -2003,11 +2037,16 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
 
     function up(c) {
       if (!painting) return;
-      const { t, strokes, checkpoints } = painting;
+      const { t, strokes, checkpoints, seen } = painting;
       painting = null;
       // on lifting the finger the test is easier: a letter mostly written is finished and its gaps filled in
       if (checkpoints) {
-        if (t.progress >= checkpoints.length) complete(t, c);
+        if (t.progress >= checkpoints.length || (seen && traceReachedEnd(seen))) complete(t, c);
+        else if (t.m.strictEnd && active === t) {
+          active = null;
+          t.circle?.classList.remove('on');
+          layer.classList.remove('busy');
+        }
       } else if (strokes.length > 1) finishStroke(t, strokes, c, true);
       else if (nearlyFinished(t.shape, t.covered)) complete(t, c);
       saveLetters();
@@ -2016,7 +2055,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
 
     function tracePointer(e, c) {
       const samples = e.getCoalescedEvents?.();
-      for (const sample of samples?.length ? samples : [e]) {
+      for (const sample of [...(samples || []), e]) {
         if (!painting) break;
         paintTo(toCanvas(sample, c), c);
       }
@@ -2240,6 +2279,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       move: tracePointer,
       up,
       reset() {
+        dotDrag?.abort();
         clearHint();
         painting = null; active = null; cheered = false;
         finishedHere.clear();
@@ -2412,12 +2452,25 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     // An Urdu book reads from the right, so its first half is on the right.
     const half = Math.ceil(lessons.length / 2), railOf = list => list.length && rail(list, `${list[0].big} – ${list[list.length - 1].big}`);
     const [firstRail, secondRail] = rtl ? [railOf(lessons.slice(half)), railOf(lessons.slice(0, half))] : [railOf(lessons.slice(0, half)), railOf(lessons.slice(half))];
+    const openTracing = () => {
+      const spread = R.spread;
+      const visible = [L(spread), Rt(spread)];
+      const workbook = visible.filter(idx => pageOf(book, idx)?.acts.some(q => q.stepBGuide || q.workbookGuide));
+      const page = visible.find(idx => hasPrewritingGuide(book.id, idx + 1))
+        ?? workbook.find(idx => idx + 1 === currentLesson.tracePage) ?? workbook[0];
+      if (page != null) {
+        openFocus(book, page, (page === L(spread) ? left : right).querySelector('.page'), true);
+        return;
+      }
+      selectLesson(currentLesson);
+      openFocus(book, currentLesson.tracePage - 1, right.querySelector('.page'), true);
+    };
     const englishLayout = lessons.length && el('div', { class: 'english-reader-layout' }, firstRail,
       el('div', { class: 'english-reader-center' }, stage, lessonView,
         el('div', { class: 'english-reader-dock', role: 'toolbar', 'aria-label': urduDock ? 'حروف کی سرگرمیاں' : 'Letter activities', dir: urduDock ? 'rtl' : null, lang: urduDock ? 'ur' : null },
           el('button', { onclick: () => selectLesson(currentLesson), html: I.speaker + `<span>${urduDock ? 'حرف کا سبق' : `${kindOf(lessons[0] || {})} lesson`}</span>` }),
           el('button', { onclick: () => watchLesson(currentLesson), html: I.play + `<span>${urduDock ? 'کہانی' : 'Story'}</span>` }),
-          el('button', { onclick: () => { selectLesson(currentLesson); openFocus(book, currentLesson.tracePage - 1, right.querySelector('.page'), true); }, html: I.pen + `<span>${urduDock ? 'لکھائی اور رنگ' : 'Trace & colour'}</span>` }),
+          el('button', { onclick: openTracing, html: I.pen + `<span>${urduDock ? 'لکھائی اور رنگ' : 'Trace & colour'}</span>` }),
           el('button', { onclick: () => openDrawing(currentLesson), html: I.pen + `<span>${urduDock ? 'تصویر بنائیں' : 'Drawing pad'}</span>` }),
           rhymes.length > 0 && el('button', { type: 'button', class: 'reader-rhymes-button', lang: 'en', dir: 'ltr', 'aria-haspopup': 'dialog', onclick: openRhymes }, el('span', { 'aria-hidden': 'true' }, '♫'), el('span', {}, 'Rhymes')))),
       secondRail);
