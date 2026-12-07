@@ -638,6 +638,10 @@ img.ink { pointer-events: none; }
   animation: bob 2.4s ease-in-out infinite;
 }
 .game-btn b { font-size: 3.6cqw; }
+.game-btn, .game-hit { touch-action: manipulation; }
+@media (pointer: coarse) {
+  .game-btn { animation: none; }
+}
 @keyframes bob { 50% { transform: translateY(-.8cqw); } }
 .game { position: fixed; inset: 0; z-index: 42; background: rgba(6, 12, 22, .9); display: grid; place-items: center; padding: 16px; animation: fade .2s; }
 .game-card { position: relative; width: min(900px, 100%); background: #fff8e8; color: #23324a; border-radius: 22px; padding: 18px 20px 20px; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }

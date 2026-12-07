@@ -1059,8 +1059,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       style: `position:absolute;background:#fff;left:${(h.x - c.x) / c.w * 100}%;top:${(h.y - c.y) / c.h * 100}%;width:${h.w / c.w * 100}%;height:${h.h / c.h * 100}%` })));
     const hitButtons = [];
     g.targets.forEach(t => {
-      const b = el('button', { class: 'game-hit', 'aria-label': t.name,
-        style: `left:${(t.x - c.x) / c.w * 100}%;top:${(t.y - c.y) / c.h * 100}%;width:${t.w / c.w * 100}%;height:${t.h / c.h * 100}%` });
+      const b = el('button', { type: 'button', class: 'game-hit', 'aria-label': t.name });
       b.addEventListener('click', () => pick(t, b));
       hitButtons.push([t, b]);
       scene.append(b);
@@ -1083,8 +1082,13 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       scene.style.aspectRatio = aspect;
       pic.style.cssText = `width:${100 / c.w * 100}%;left:${-c.x / c.w * 100}%;top:${-c.y / c.h * 100}%`;
       for (const [item, button] of hitButtons) {
-        button.hidden = item.x < c.x || item.y < c.y || item.x + item.w > c.x + c.w + .01 || item.y + item.h > c.y + c.h + .01;
-        button.style.cssText = `left:${(item.x-c.x)/c.w*100}%;top:${(item.y-c.y)/c.h*100}%;width:${item.w/c.w*100}%;height:${item.h/c.h*100}%`;
+        // A picture can cross the crop edge by a few pixels. Its visible part should still respond to a tap.
+        const left = Math.max(c.x, item.x), top = Math.max(c.y, item.y);
+        const right = Math.min(c.x + c.w, item.x + item.w);
+        const bottom = Math.min(c.y + c.h, item.y + item.h);
+        button.hidden = right <= left || bottom <= top;
+        if (button.hidden) continue;
+        button.style.cssText = `left:${(left - c.x) / c.w * 100}%;top:${(top - c.y) / c.h * 100}%;width:${(right - left) / c.w * 100}%;height:${(bottom - top) / c.h * 100}%`;
       }
       prompt.innerHTML = g.ur ? `سوال <bdi dir="ltr">${round + 1} / ${order.length}</bdi>: <b>${t.name}</b> کہاں ہے؟ اس پر ٹیپ کریں!` : `Question ${round + 1} of ${order.length}: Can you find the <b>${t.name}</b>? Tap it!`;
       speak(g.title, g.ur ? `${t.name} کہاں ہے؟ اس پر ٹیپ کریں!` : `Can you find the ${t.name}? Tap it!`, null, said);
@@ -1699,7 +1703,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     c.addEventListener('pointerdown', e => {
       if (editMode) return;
       e.preventDefault();
-      const p = pos(e), mode = watch ? watch.down(p, c, brush.erase) : 'free';
+      const p = pos(e), mode = watch ? watch.down(p, c, brush.erase, e.pointerType === 'touch') : 'free';
       if (mode === 'block') return;
       // (page.loose: a stroke begun off the letter being traced still goes on; only its part on the letter shows)
       if (mode !== 'own' && page?.limit && !brush.erase && !limitAt(p)) { page.outside?.(p); if (!page.loose) return; }
@@ -1898,7 +1902,9 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         if (!c) return;
         // Small letters sit close together, so a circle can cover the edge of the letter being written
         // (the top of H's right stem lies under h's circle). There, keep writing that letter.
-        const p = toCanvas(e, c), keep = active && !active.done && active !== t && letterAt(p, c) === active;
+        const p = toCanvas(e, c);
+        const touch = e.pointerType === 'touch';
+        const keep = !touch && active && !active.done && active !== t && letterAt(p, c) === active;
         // Circles can overlap too (the top of the 1 in "17" lies under the 7's circle): start the letter
         // whose start point is nearest the finger, not whichever circle happens to be on top.
         const near = keep ? active : targets.filter(o => o.circle && !o.done).reduce((best, o) => {
@@ -1909,7 +1915,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         if (!keep) pick(near);
         if (near.m.strictEnd && !keep) near.progress = 0;
         circle.setPointerCapture?.(e.pointerId);
-        begin(near, p, c);
+        begin(near, p, c, touch, !keep);
         dotDrag?.abort();
         const drag = dotDrag = new AbortController();
         const options = { capture: true, signal: drag.signal };
@@ -1952,7 +1958,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       if (talk) speak('', SAY[lang].tap, null, said);
     }
 
-    function begin(t, p, c) {
+    function begin(t, p, c, touch = false, fromStart = false) {
       const colour = t.m.traceColour || brush.color;
       if (!t.tint || t.tint.colour !== colour) { t.tint = tinted(t, colour); t.tint.colour = colour; }
       const strokes = pathOf(t);
@@ -1966,7 +1972,15 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         checkpoints.push(path.at(-1));
         painting.checkpoints = checkpoints;
         painting.radius = c.width * (t.m.traceTolerance ?? (t.m.strictEnd ? .0065 : t.m.letterGroup == null ? .013 : .021));
+        // Keep checkpoint hit-testing usable when a tablet scales the worksheet down.
+        const displayedWidth = touch ? c.getBoundingClientRect().width : 0;
+        const [, , markWidth, markHeight] = inkRect(t, c);
+        painting.hitRadius = displayedWidth
+          ? Math.max(painting.radius, Math.min(8 * c.width / displayedWidth, Math.max(markWidth, markHeight) / 4))
+          : painting.radius;
         if (t.m.allowTraceGaps) painting.seen = new Uint8Array(checkpoints.length);
+        // A touch inside the start button is a valid start even if the finger covers the dot off-centre.
+        if (touch && fromStart) checkRaisedStroke(painting, checkpoints[0]);
         checkRaisedStroke(painting, p);
       }
       paintAt(t, p, c);
@@ -1983,7 +1997,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       }
     }
 
-    function checkRaisedStroke({ t, checkpoints, radius, seen }, point) {
+    function checkRaisedStroke({ t, checkpoints, hitRadius: radius, seen }, point) {
       t.progress = advanceTraceCheckpoints(checkpoints, t.progress, point, radius);
       if (seen) cover({ middle: checkpoints }, seen, point, radius * 1.25);
       const [x, y] = checkpoints.at(-1);
@@ -2307,13 +2321,13 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       },
       // The canvas asks what to do with a touch: 'own' (the letter being traced takes it), 'block' (nothing
       // is drawn) or 'free' (ordinary drawing, like colouring the picture).
-      down(p, c, erasing) {
+      down(p, c, erasing, touch) {
         clearHint();
         const t = letterAt(p, c);
         if (erasing) return t ? 'block' : 'free';
         if (active) {
           // on the letter, or just beside it (the colour still only lands on the letter)
-          if (t === active || rectGap(p, letterRect(active, c)) < inkRect(active, c)[3] * .25) { begin(active, p, c); return 'own'; }
+          if (t === active || rectGap(p, letterRect(active, c)) < inkRect(active, c)[3] * .25) { begin(active, p, c, touch); return 'own'; }
           nudge(active, false);
           scheduleHint();
           return 'block';
