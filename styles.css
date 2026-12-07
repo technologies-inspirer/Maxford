@@ -258,7 +258,6 @@ button { cursor: pointer; }
 .rbar .btn { padding: 8px 14px; font-size: 14px; }
 .rbar b { font: 800 18px/1.1 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .rbar .grow { flex: 1; }
-.rbar .reader-rotate { display: none; }
 .r-pages { color: var(--muted); font-weight: 600; white-space: nowrap; font-size: 14px; }
 .rstage { flex: 1; min-height: 0; display: flex; align-items: center; gap: 10px; padding: 18px 14px; }
 /* perspective has to sit on the book's direct parent, or page turns look flat */
@@ -811,36 +810,8 @@ img.ink { pointer-events: none; }
   body:has(.reader) .story-card .modal-x { top: -8px; right: -8px; }
   body:has(.reader) .game-card .modal-x { top: -8px; right: -8px; }
 }
-/* Give the rotated reader a landscape-sized layout before turning it. */
-@media (orientation: portrait) {
-  .reader .rbar .reader-rotate { display: inline-flex; }
-  .reader.reader-rotated {
-    position: fixed;
-    inset: 0 auto auto 0;
-    z-index: 30;
-    width: 100dvh;
-    height: 100dvw;
-    transform-origin: top left;
-    transform: translateX(100dvw) rotate(90deg);
-  }
-  .reader.reader-rotated .rstage { container-type: size; min-height: 0; }
-  .reader.reader-rotated .rstage .book-wrap {
-    position: static;
-    width: auto;
-    height: auto;
-    transform: none;
-  }
-  .reader.reader-rotated .rstage .book {
-    width: min(100%, calc((100cqh - 24px) * var(--ratio) * 2));
-  }
-  .reader.reader-rotated .english-reader-layout { flex-wrap: nowrap; }
-  .reader.reader-rotated .english-reader-center { flex: 1; min-height: 0; order: 0; }
-  .reader.reader-rotated .english-letter-rail {
-    width: clamp(42px, 7dvh, 91px);
-    max-height: none;
-    flex-direction: column;
-    overflow: hidden auto;
-  }
+@media (orientation: landscape) {
+  .reader .rbar .btn.reader-fullscreen { display: inline-flex; }
 }
 /* a phone held sideways: thin bars, so the book gets the whole height */
 @media (orientation: landscape) and (max-height: 520px) {

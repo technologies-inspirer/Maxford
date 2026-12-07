@@ -1655,7 +1655,10 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     // pencil starts or goes outside (the lines a question is written on).
     const crop = page?.crop, cx0 = crop ? crop.x / 100 : 0, cy0 = crop ? crop.y / 100 : 0, cw = crop ? crop.w / 100 : 1, ch = crop ? crop.h / 100 : 1;
     const limitAt = p => { const l = page?.limit; if (!l) return true; const d = l.getContext('2d').getImageData(Math.floor(p[0]), Math.floor(p[1]), 1, 1).data; return d[3] > 0; };
-    const pos = e => readerPoint(e, c).map((value, axis) => value * (axis ? c.height : c.width));
+    const pos = e => {
+      const r = c.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width * c.width, (e.clientY - r.top) / r.height * c.height];
+    };
     const line = (x, a, b) => {
       x.strokeStyle = brush.color;
       x.lineWidth = brush.size * (brush.erase ? 2.5 : 1);
@@ -2495,13 +2498,18 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     const bookWrap = el('div', { class: 'book-wrap' }, bookEl);
     const stage = el('div', { class: 'rstage' }, prev, bookWrap, next);
     const bookIsSideways = () => {
-      if (isReaderRotated(root)) return true;
       const transform = getComputedStyle(bookWrap).transform;
       return transform !== 'none' && Math.abs(new DOMMatrixReadOnly(transform).b) > .5;
     };
-    const rotateBtn = el('button', { type: 'button', class: 'btn ghost reader-rotate', title: 'Rotate reader view', 'aria-pressed': 'false', onclick: () => {
-      rotateBtn.setAttribute('aria-pressed', String(root.classList.toggle('reader-rotated')));
-    } }, 'Rotate');
+    const fullscreenBtn = el('button', { type: 'button', class: 'btn ghost hide-sm reader-fullscreen', onclick: async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (document.fullscreenEnabled) await document.documentElement.requestFullscreen();
+        else toast('Full screen is unavailable in this browser.');
+      } catch {
+        toast('Could not change full screen mode.');
+      }
+    } }, 'Full screen');
     // Two side rails split the lessons in half, each titled with its first and last (A – M, N – Z, 1 – 10 ...).
     // An Urdu book reads from the right, so its first half is on the right.
     const half = Math.ceil(lessons.length / 2), railOf = list => list.length && rail(list, `${list[0].big} – ${list[list.length - 1].big}`);
@@ -2535,8 +2543,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         el('button', { class: 'btn ghost hide-sm', onclick: closeBook }, 'Close book'),
         el('b', {}, book.title),
         el('span', { class: 'grow' }),
-        label, !readerBook && editBtn, rotateBtn,
-        el('button', { class: 'btn ghost hide-sm', onclick: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.() }, 'Full screen')),
+        label, !readerBook && editBtn, fullscreenBtn),
       englishLayout || stage,
       mobileActions,
       el('div', { class: 'rfoot' }, slider, tools));
@@ -3100,23 +3107,13 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     return book.text ||= fetch(`${book.dir}/text.json`).then(r => r.ok ? r.json() : []).catch(() => []);
   }
 
-  function isReaderRotated(reader) {
-    return !!reader?.classList.contains('reader-rotated') && matchMedia('(orientation: portrait)').matches;
-  }
-
-  function readerPoint(event, element) {
-    const rect = element.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    return isReaderRotated(element.closest('.reader')) ? [y, 1 - x] : [x, y];
-  }
-
   // Publisher mode: drag an empty part of the page to mark a new area.
   function bindZoneDrawing(node, book, idx) {
     node.addEventListener('pointerdown', e => {
       if (!editMode || e.target.closest('.zone')) return;
       e.preventDefault();
-      const pt = ev => readerPoint(ev, node).map(value => clamp(value * 100, 0, 100));
+      const r = node.getBoundingClientRect();
+      const pt = ev => [clamp((ev.clientX - r.left) / r.width * 100, 0, 100), clamp((ev.clientY - r.top) / r.height * 100, 0, 100)];
       const a = pt(e);
       let rect = null;
       const ghost = el('div', { class: 'zone ghost' });
