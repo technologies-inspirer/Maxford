@@ -29,8 +29,8 @@ function exerciseColourParts(bookId, page, parts) {
       box: guide.extendBottom ? { ...part.box, h: h + guide.extendBottom } : part.box,
       colours: guide.colours.map(name => swatches[name]),
       ...(guide.clip ? { clip: guide.clip } : {}),
-      ...(guide.seeds ? { pieces: true, seeds: guide.seeds.map(([u, v, name]) =>
-        ({ x: x + u * w, y: y + v * h, colour: swatches[name] })) } : {})
+      ...(guide.seeds ? { pieces: true, seeds: guide.seeds.map(([u, v, name, label]) =>
+        ({ x: x + u * w, y: y + v * h, colour: swatches[name], label })) } : {})
     };
   });
 }
@@ -662,7 +662,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
             const k = shape.at(x, y), piece = flood(shape.b, [k], WALL);
             if (!piece.some(v => v)) return null;
             const seed = (p.seeds || []).find(sd => { const j = shape.at(sd.x, sd.y); return j >= 0 && piece[j]; });
-            return { mask: maskOf(shape.hp, shape.b, piece), allowed: seed ? [seed.colour] : p.colours, name: seed ? `${p.part} stripe` : p.part };
+            return { mask: maskOf(shape.hp, shape.b, piece), allowed: seed ? [seed.colour] : p.colours, name: seed?.label || (seed ? `${p.part} stripe` : p.part) };
           }
           return { mask: shape.canvas, allowed: p.colours, name: p.part };
         }
@@ -839,6 +839,39 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
               el('img', { src: sp.img, alt: '', style: `width:${100 / sc.w * 100}%;left:${-sc.x / sc.w * 100}%;top:${-sc.y / sc.h * 100}%` })),
             el('figcaption', { dir: ur ? 'rtl' : null }, sc.word || T.like));
         })));
+      }
+      if (!write && colourExerciseGuides[book.id]?.[idx + 1]?.showExamples) {
+        const examples = el('div', { class: 'q-samples q-colour-examples', role: 'group', 'aria-label': 'Colour examples' });
+        const renderExamples = () => {
+          const pixels = fullPixelsOf(pic);
+          if (!pixels) return;
+          for (const part of partsOf) {
+            const { x, y, w, h } = part.box;
+            const left = Math.floor(x * pixels.w / 100), top = Math.floor(y * pixels.h / 100);
+            const width = Math.ceil(w * pixels.w / 100), height = Math.ceil(h * pixels.h / 100);
+            const sample = el('canvas', { width, height, role: 'img', 'aria-label': `Coloured ${part.part} example` });
+            const cx = sample.getContext('2d');
+            cx.drawImage(pic, left, top, width, height, 0, 0, width, height);
+            const layer = el('canvas', { width, height });
+            const lx = layer.getContext('2d');
+            for (const seed of part.seeds || []) {
+              const piece = pick(seed.x, seed.y);
+              if (!piece) continue;
+              lx.clearRect(0, 0, width, height);
+              lx.globalCompositeOperation = 'source-over';
+              lx.drawImage(piece.mask, left, top, width, height, 0, 0, width, height);
+              lx.globalCompositeOperation = 'source-in';
+              lx.fillStyle = seed.colour;
+              lx.fillRect(0, 0, width, height);
+              cx.globalCompositeOperation = 'multiply';
+              cx.drawImage(layer, 0, 0);
+            }
+            examples.append(el('figure', { class: 'q-sample' }, sample, el('figcaption', {}, part.part)));
+          }
+        };
+        parts.splice(1, 0, examples);
+        if (pic.complete) renderExamples();
+        else pic.addEventListener('load', renderExamples, { once: true });
       }
       if (guideScore) parts.push(guideScore);
       parts.push(said, tools);

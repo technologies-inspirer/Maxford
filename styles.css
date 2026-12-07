@@ -677,6 +677,9 @@ img.ink { pointer-events: none; }
 .q-swatches { position: absolute; z-index: 2; display: flex; gap: 3px; padding: 3px; border-radius: 99px; background: #fffc; box-shadow: 0 1px 4px #0003; pointer-events: none; }
 .q-swatches .q-swatch { position: static; margin: 0; width: 18px; height: 18px; border-width: 2px; }
 .q-samples { display: flex; gap: 8px; flex: none; }
+.q-colour-examples { justify-content: center; gap: clamp(12px, 4vw, 54px); margin-bottom: 12px; }
+.q-colour-examples .q-sample { margin: 0; width: min(22vw, 104px); text-transform: capitalize; }
+.q-colour-examples canvas { display: block; width: 100%; height: 68px; object-fit: contain; margin-bottom: 4px; }
 .q-swatch { position: absolute; z-index: 2; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--c);
   border: 3px solid #fff; box-shadow: 0 0 0 2px var(--c), 0 2px 6px #0004; pointer-events: none; }
 .q-line { position: absolute; border: 2px dashed #4aa3df99; border-radius: 8px; pointer-events: none; }

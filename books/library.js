@@ -198,7 +198,7 @@ window.PDF_BOOKS = [
      84.6,
      10.7,
      6.4,
-     5.0
+     5
     ],
     "videos": [
      {
@@ -230,7 +230,7 @@ window.PDF_BOOKS = [
      85.6,
      12.1,
      6.3,
-     5.0
+     5
     ],
     "videos": [
      {
@@ -2199,8 +2199,8 @@ window.PDF_BOOKS = [
     ],
     "title": "15"
    },
-   "55": {
-    "url": "https://o2o.to/i/DNVZLSJHY10T",
+   "53": {
+    "url": "https://o2o.to/i/5L1WCDGQJB6V",
     "box": [
      9.6,
      10.5,
@@ -2217,12 +2217,23 @@ window.PDF_BOOKS = [
       "title": "Urdu Letter Rray (ڑ) Words for Kids | Learn Urdu"
      },
      {
-      "id": "bJ2cHBQPkvc",
-      "title": "Urdu Letter Zay (ز) Writing Practice for Kids"
-     },
-     {
       "id": "AZuJtT9Wi0w",
       "title": "Urdu Letter Rray (ڑ) | Teaching Guide for Teachers"
+     }
+    ]
+   },
+   "55": {
+    "url": "https://o2o.to/i/DNVZLSJHY10T",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "bJ2cHBQPkvc",
+      "title": "Urdu Letter Zay (ز) Writing Practice for Kids"
      },
      {
       "id": "5CeOn0K0cWc",
@@ -2799,6 +2810,11 @@ window.PDF_BOOKS = [
      {
       "id": "u3i90cJ1Zcg",
       "title": "Urdu Qaida Hay (ہ) | Parent's Guide for Kids"
+     },
+     {
+      "id": "wLFAcFy4YTY",
+      "title": "Urdu Qaida Hay (ہ) | Urdu Letter Writing Practice",
+      "label": "لکھائی حرف ہ سے"
      }
     ],
     "title": "35"

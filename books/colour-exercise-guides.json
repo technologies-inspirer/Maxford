@@ -1,4 +1,129 @@
 {
+  "maxford-global-qaida-3-english": {
+    "27": {
+      "showExamples": true,
+      "apple": {
+        "colours": [
+          "red",
+          "green",
+          "brown"
+        ],
+        "extendBottom": 1,
+        "seeds": [
+          [
+            0.4666,
+            0.5586,
+            "red",
+            "apple"
+          ],
+          [
+            0.3431,
+            0.1167,
+            "green",
+            "apple leaf"
+          ],
+          [
+            0.5789,
+            0.0704,
+            "brown",
+            "apple stem"
+          ]
+        ]
+      },
+      "ball": {
+        "colours": [
+          "yellow",
+          "red",
+          "blue"
+        ],
+        "extendBottom": 1,
+        "seeds": [
+          [
+            0.5003,
+            0.0427,
+            "yellow",
+            "top ball stripe"
+          ],
+          [
+            0.2797,
+            0.2601,
+            "red",
+            "left ball stripe"
+          ],
+          [
+            0.4734,
+            0.5175,
+            "blue",
+            "middle ball stripe"
+          ],
+          [
+            0.6509,
+            0.7864,
+            "yellow",
+            "bottom ball stripe"
+          ],
+          [
+            0.8876,
+            0.363,
+            "red",
+            "right ball stripe"
+          ],
+          [
+            0.8123,
+            0.1743,
+            "blue",
+            "upper right ball stripe"
+          ],
+          [
+            0.737,
+            0.2486,
+            "yellow",
+            "ball centre"
+          ]
+        ]
+      },
+      "cap": {
+        "colours": [
+          "yellow",
+          "blue",
+          "red"
+        ],
+        "extendBottom": 1,
+        "seeds": [
+          [
+            0.0992,
+            0.4479,
+            "yellow",
+            "left cap panel"
+          ],
+          [
+            0.386,
+            0.4213,
+            "blue",
+            "middle cap panel"
+          ],
+          [
+            0.6591,
+            0.4612,
+            "yellow",
+            "right cap panel"
+          ],
+          [
+            0.4452,
+            0.8344,
+            "red",
+            "cap brim"
+          ],
+          [
+            0.9049,
+            0.9077,
+            "blue",
+            "underside of the cap brim"
+          ]
+        ]
+      }
+    }
+  },
   "maxford-global-qaida-3-maths": {
     "10": {
       "number 1": {
