@@ -258,6 +258,7 @@ button { cursor: pointer; }
 .rbar .btn { padding: 8px 14px; font-size: 14px; }
 .rbar b { font: 800 18px/1.1 var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .rbar .grow { flex: 1; }
+.rbar .reader-rotate { display: none; }
 .r-pages { color: var(--muted); font-weight: 600; white-space: nowrap; font-size: 14px; }
 .rstage { flex: 1; min-height: 0; display: flex; align-items: center; gap: 10px; padding: 18px 14px; }
 /* perspective has to sit on the book's direct parent, or page turns look flat */
@@ -809,6 +810,34 @@ img.ink { pointer-events: none; }
   body:has(.reader) .story-text { font-size: 15px; min-height: 0; margin: 6px 2px 4px; }
   body:has(.reader) .story-card .modal-x { top: -8px; right: -8px; }
   body:has(.reader) .game-card .modal-x { top: -8px; right: -8px; }
+}
+/* Rotate only the book. Keep the reader controls upright and within reach. */
+@media (orientation: portrait) {
+  .reader:not(.english-lesson-open) .rbar .reader-rotate { display: inline-flex; }
+  .reader .rstage.book-sideways {
+    position: relative;
+    container-type: size;
+    justify-content: space-between;
+  }
+  .reader .rstage.book-sideways .book-wrap {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: calc(100cqh - 28px);
+    height: calc(100cqw - 28px);
+    margin: 0;
+    align-items: center;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .reader .rstage.book-sideways .book {
+    width: min(100%, calc((100cqw - 28px) * var(--ratio) * 2));
+  }
+  .reader .rstage.book-sideways .nav { position: relative; z-index: 1; }
+  .reader .rstage.book-upright .book-wrap {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
 }
 /* a phone held sideways: thin bars, so the book gets the whole height */
 @media (orientation: landscape) and (max-height: 520px) {

@@ -2495,7 +2495,17 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       if (editMode) toast('Publisher mode: drag a box on a page to add a section. Click a box to edit it.', 5000);
     });
 
-    const stage = el('div', { class: 'rstage' }, prev, el('div', { class: 'book-wrap' }, bookEl), next);
+    const bookWrap = el('div', { class: 'book-wrap' }, bookEl);
+    const stage = el('div', { class: 'rstage' }, prev, bookWrap, next);
+    const bookIsSideways = () => {
+      const transform = getComputedStyle(bookWrap).transform;
+      return transform !== 'none' && Math.abs(new DOMMatrixReadOnly(transform).b) > .5;
+    };
+    const rotateBtn = el('button', { type: 'button', class: 'btn ghost reader-rotate', title: 'Rotate book view', onclick: () => {
+      const sideways = bookIsSideways();
+      stage.classList.toggle('book-sideways', !sideways);
+      stage.classList.toggle('book-upright', sideways);
+    } }, 'Rotate');
     // Two side rails split the lessons in half, each titled with its first and last (A – M, N – Z, 1 – 10 ...).
     // An Urdu book reads from the right, so its first half is on the right.
     const half = Math.ceil(lessons.length / 2), railOf = list => list.length && rail(list, `${list[0].big} – ${list[list.length - 1].big}`);
@@ -2529,7 +2539,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         el('button', { class: 'btn ghost hide-sm', onclick: closeBook }, 'Close book'),
         el('b', {}, book.title),
         el('span', { class: 'grow' }),
-        label, !readerBook && editBtn,
+        label, !readerBook && editBtn, rotateBtn,
         el('button', { class: 'btn ghost hide-sm', onclick: () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.() }, 'Full screen')),
       englishLayout || stage,
       mobileActions,
@@ -2614,8 +2624,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       const end = Array.from(e.changedTouches).find(t => t.identifier === start.identifier);
       if (!end) return;
       const dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
-      const transform = getComputedStyle(bookEl.closest('.book-wrap')).transform;
-      const sideways = transform !== 'none' && Math.abs(new DOMMatrixReadOnly(transform).b) > .5;
+      const sideways = bookIsSideways();
       const along = sideways ? dy : dx, across = sideways ? dx : dy;
       if (Math.abs(along) < 40 || Math.abs(along) < Math.abs(across) * 1.2) return;
       if (e.cancelable) e.preventDefault();
