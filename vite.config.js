@@ -1,4 +1,4 @@
-import { cpSync, existsSync, renameSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, renameSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { defineConfig } from 'vite';
@@ -36,6 +36,7 @@ export default defineConfig({
         const outputDir = resolve(projectRoot, 'dist');
         const html = resolve(outputDir, 'app.html');
         if (existsSync(html)) renameSync(html, resolve(outputDir, 'index.html'));
+        copyFileSync(resolve(projectRoot, 'book-lock-sw.js'), resolve(outputDir, 'book-lock-sw.js'));
         // Keep the original paths, including optional locally supplied lesson videos.
         for (const directory of ['assets', 'books', 'sounds', 'videos']) {
           const source = resolve(projectRoot, directory);

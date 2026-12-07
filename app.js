@@ -245,6 +245,8 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       if (ink) node.append(el('img', { class: 'ink', src: ink, alt: '' }));
       if (traced) node.append(el('img', { class: 'ink-letters', src: traced, alt: '' }));
       if (pg.qr) node.append(videoButton(book, idx, live));
+      // Touch and hear (English 3+ for now): touching a picture says its name (books/say-words-maxford.js)
+      if (live) (window.BOOK_SAY_WORDS?.[book.id]?.[idx + 1] || []).forEach(t => node.append(sayButton(t)));
       (pg.acts || []).forEach(a => {
         if (a.type === 'game') node.append(gameButton(book, idx, a, live));
         if (a.type === 'story' || a.type === 'videos') node.append(storyButton(book, idx, a, live));
@@ -252,7 +254,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       });
       if (live) {
         node.classList.add('zoomable');
-        node.addEventListener('click', e => { if (!editMode && !e.target.closest('.zone, .vid-hot, .watch-btn, .game-btn, .story-btn, .draft-reader-page-tools')) openFocus(book, idx, node); });
+        node.addEventListener('click', e => { if (!editMode && !e.target.closest('.zone, .vid-hot, .watch-btn, .game-btn, .story-btn, .say-hot, .draft-reader-page-tools')) openFocus(book, idx, node); });
       }
     }
     if (live) bindZoneDrawing(node, book, idx);
@@ -270,6 +272,19 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     frag.append(hot, btn);
     if (live) [hot, btn].forEach(b => b.addEventListener('click', e => { e.stopPropagation(); if (!editMode) playVideo(book, idx, { id: 'page' }); }));
     return frag;
+  }
+
+  // A picture on the page that says its name when touched (an invisible button over it, glowing when touched).
+  function sayButton(t) {
+    const name = t.name[0].toUpperCase() + t.name.slice(1);
+    const hot = el('button', { class: 'say-hot', style: `left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%`, 'aria-label': `Say ${name}` });
+    hot.addEventListener('click', e => {
+      e.stopPropagation();
+      if (editMode) return;
+      hot.classList.remove('said'); void hot.offsetWidth; hot.classList.add('said');
+      speak('', name + '.', null, el('div'));
+    });
+    return hot;
   }
 
   function storyButton(book, idx, a, live) {

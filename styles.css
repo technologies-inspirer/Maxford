@@ -700,6 +700,12 @@ img.ink { pointer-events: none; }
 .game-stars { font-size: 30px; min-height: 40px; margin-top: 10px; letter-spacing: 4px; }
 .game-card .fx-btn { margin: 4px auto 0; }
 
+/* touch and hear: an invisible button over a picture; touched, a soft yellow glow while its name is said */
+.say-hot { position: absolute; z-index: 2; padding: 0; border: 0; border-radius: 2cqw; background: transparent; cursor: pointer; }
+.say-hot.said { animation: sayGlow .9s ease-out; }
+@keyframes sayGlow { 0% { box-shadow: 0 0 0 .4cqw rgba(255, 209, 102, .95); background: rgba(255, 230, 150, .28); } 100% { box-shadow: 0 0 0 1.6cqw rgba(255, 209, 102, 0); background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .say-hot.said { animation: none; box-shadow: 0 0 0 .4cqw #ffd166; } }
+
 /* ---------- story animation ---------- */
 .story-btn {
   position: absolute; z-index: 3; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: .8cqw;
