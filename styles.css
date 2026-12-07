@@ -811,32 +811,35 @@ img.ink { pointer-events: none; }
   body:has(.reader) .story-card .modal-x { top: -8px; right: -8px; }
   body:has(.reader) .game-card .modal-x { top: -8px; right: -8px; }
 }
-/* Rotate only the book. Keep the reader controls upright and within reach. */
+/* Give the rotated reader a landscape-sized layout before turning it. */
 @media (orientation: portrait) {
-  .reader:not(.english-lesson-open) .rbar .reader-rotate { display: inline-flex; }
-  .reader .rstage.book-sideways {
-    position: relative;
-    container-type: size;
-    justify-content: space-between;
+  .reader .rbar .reader-rotate { display: inline-flex; }
+  .reader.reader-rotated {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 30;
+    width: 100dvh;
+    height: 100dvw;
+    transform-origin: top left;
+    transform: translateX(100dvw) rotate(90deg);
   }
-  .reader .rstage.book-sideways .book-wrap {
-    position: absolute;
-    inset: 50% auto auto 50%;
-    width: calc(100cqh - 28px);
-    height: calc(100cqw - 28px);
-    margin: 0;
-    align-items: center;
-    transform: translate(-50%, -50%) rotate(90deg);
-  }
-  .reader .rstage.book-sideways .book {
-    width: min(100%, calc((100cqw - 28px) * var(--ratio) * 2));
-  }
-  .reader .rstage.book-sideways .nav { position: relative; z-index: 1; }
-  .reader .rstage.book-upright .book-wrap {
+  .reader.reader-rotated .rstage { container-type: size; min-height: 0; }
+  .reader.reader-rotated .rstage .book-wrap {
     position: static;
     width: auto;
     height: auto;
     transform: none;
+  }
+  .reader.reader-rotated .rstage .book {
+    width: min(100%, calc((100cqh - 24px) * var(--ratio) * 2));
+  }
+  .reader.reader-rotated .english-reader-layout { flex-wrap: nowrap; }
+  .reader.reader-rotated .english-reader-center { flex: 1; min-height: 0; order: 0; }
+  .reader.reader-rotated .english-letter-rail {
+    width: clamp(42px, 7dvh, 91px);
+    max-height: none;
+    flex-direction: column;
+    overflow: hidden auto;
   }
 }
 /* a phone held sideways: thin bars, so the book gets the whole height */
