@@ -10,6 +10,11 @@ Poem, Vocabulary (then the others), 4.5% of the page apart; and the letter's For
 but "How to write a" in its writing page's Write/Colour, beside Show me how (the fill activity's `video`). The
 Maths and Urdu writing pages have no Write/Colour activity, so their Formation video stays in the column. The QR's
 "Watch this" stays as it is.
+
+As in Stemford, a letter's page keeps only its own few buttons, one for each kind of video (two videos of a kind are
+two tabs of one button), Teachers and Parents together as one "Guides" button; the Formation video goes to the
+writing page that follows, and a video for another page of the book (a Review, the Animal and Bird Names, a
+letter's Activities) goes to that page, on its top band beside the page's title.
 """
 import json
 import os
@@ -31,11 +36,12 @@ KINDS = [
     (r"vocabulary|words", 'words', 'Vocabulary', 'الفاظ', '🔤'),
     (r"objects", 'objects', 'Objects', 'چیزیں', '🍎'),
     (r"comparison|compare", 'compare', 'Compare', 'موازنہ', '⚖️'),
-    (r"review", 'review', 'Review', 'دہرائی', '🔁'),
+    (r"review", 'review', 'Review', 'دہرائی', '▶️'),         # the "Watch this" icon
     (r"activit", 'activity', 'Activities', 'سرگرمی', '🎨'),
     (r"lesson", 'lesson', 'Lesson', 'سبق', '📚'),
 ]
-ORDER = ['story', 'poem', 'words', 'objects', 'compare', 'lesson', 'activity', 'animals', 'review', 'formation', 'teachers', 'parents']
+ORDER = ['story', 'poem', 'words', 'objects', 'compare', 'lesson', 'activity', 'animals', 'review', 'formation', 'guides']
+GUIDES = ('Guides', 'رہنمائی', '👪')          # Teachers and Parents, one button with two tabs
 STEP = 4.5          # between buttons, % of the page height (as in Stemford English 3+)
 # the column's top corner on each page's big picture: (x, y, side); 'left' = x is the column's left edge,
 # 'right' = x is its right edge (the Urdu book reads from the right, its picture is on the left of the letter)
@@ -47,6 +53,22 @@ COLUMN = {
 }
 # books whose writing page has a Write/Colour activity: the Formation video goes there as "How to write ..."
 FILL_FORMATION = {'maxford-global-qaida-3-english'}
+# where a video goes when it belongs to another page: kind -> the pages, from the letter's page number
+ELSEWHERE = {
+    'maxford-global-qaida-3-english': {
+        'activity': lambda p: [p + 3],              # the letter's Activities page (e on 31 -> 34, f on 35 -> 38)
+        'review': lambda p: [p + 4, p + 5],         # the two Review pages after the letter's Activities (d -> 27, 28)
+        'animals': lambda p: {23: [29]}.get(p, []),  # "Animal and Bird Names"
+    },
+    'maxford-global-qaida-3-maths': {'formation': lambda p: [p + 1]},   # the number's writing page
+    'maxford-global-qaida-3-urdu': {'formation': lambda p: [p + 1]},    # the letter's writing page
+}
+# a button on another page's top band, beside its title: (x, y, side) as in COLUMN; more buttons go on outward
+TOP = {
+    'maxford-global-qaida-3-english': (3, 1.5, 'left'),      # the band's left end (its middle holds the exercise buttons)
+    'maxford-global-qaida-3-maths': (72, 1.2, 'right'),
+    'maxford-global-qaida-3-urdu': (33, 1.2, 'left'),        # right of the title on the left
+}
 
 def library():
     text = open(os.path.join(ROOT, 'books', 'library.js'), encoding='utf-8').read()
@@ -75,33 +97,52 @@ def main(show):
     for book, columns in COLUMN.items():
         b = books[book]
         urdu = bool(b.get('rtl'))
+        moved = {}          # page -> buttons that belong there, from other pages
         for page, item in sorted(b.get('qr', {}).items(), key=lambda kv: int(kv[0])):
             vids = item.get('videos', [])
             if not vids:
                 continue
-            found = []
+            groups = {}     # kind -> (name, icon, [(title, id)])
             for v in vids:
                 title = v.get('label') or v['title']
                 kind, en, ur, icon = kind_of(title)
-                found.append((ORDER.index(kind), kind, ur if urdu else en, icon, title, v['id']))
-            found.sort(key=lambda f: f[0])
+                if kind in ('teachers', 'parents'):
+                    tab = ur if urdu else en
+                    kind, en, ur, icon = 'guides', *GUIDES
+                else:
+                    tab = None
+                groups.setdefault(kind, (ur if urdu else en, icon, []))[2].append((title, v['id'], tab))
             x0, y, side = columns.get(page, columns[None])
-            acts, seen = [], {}
-            for _, kind, name, icon, title, vid in found:
-                src = 'https://youtu.be/' + vid
+            acts, away = [], []
+            for kind in sorted(groups, key=ORDER.index):
+                name, icon, items = groups[kind]
                 if kind == 'formation' and book in FILL_FORMATION:
                     letter = LETTERS[ENGLISH_PAGES.index(int(page))] if int(page) in ENGLISH_PAGES else ''
-                    fills.setdefault(book, {})[str(int(page) + 1)] = {'title': f'How to write {letter}'.strip(), 'src': src}
+                    fills.setdefault(book, {})[str(int(page) + 1)] = {'title': f'How to write {letter}'.strip(), 'src': 'https://youtu.be/' + items[0][1]}
                     continue
-                seen[name] = seen.get(name, 0) + 1
-                label = f'{name} {seen[name]}' if seen[name] > 1 else name
-                w = width(label)
-                x = x0 if side == 'left' else x0 - w
-                acts.append({'type': 'videos', 'label': label, 'icon': icon, 'title': title, 'button': {'x': round(x, 1), 'y': round(y, 1)},
-                             'videos': [{'title': label, 'src': src}], '_w': w})
+                tabs = [{'title': tab or (f'{name} {k + 1}' if len(items) > 1 else name), 'src': 'https://youtu.be/' + vid}
+                        for k, (title, vid, tab) in enumerate(items)]
+                button = {'type': 'videos', 'label': name, 'icon': icon, 'title': items[0][0] if len(items) == 1 else name,
+                          'videos': tabs, '_w': width(name)}
+                there = ELSEWHERE.get(book, {}).get(kind, lambda p: [])(int(page))
+                if there:
+                    for target in there:
+                        moved.setdefault(str(target), []).append(dict(button))
+                    away.append(f'{name} -> p{",".join(map(str, there))}')
+                    continue
+                button['button'] = {'x': round(x0 if side == 'left' else x0 - button['_w'], 1), 'y': round(y, 1)}
+                acts.append(button)
                 y += STEP
             out.setdefault(book, {})[page] = acts
-            notes.append(f'{book} p{page}: {len(acts)} buttons' + (f' + How to write on p{int(page) + 1}' if book in fills and str(int(page) + 1) in fills[book] else ''))
+            notes.append(f'{book} p{page}: {len(acts)} buttons' + (f'; {"; ".join(away)}' if away else '')
+                         + (f' + How to write on p{int(page) + 1}' if book in fills and str(int(page) + 1) in fills[book] else ''))
+        for page, buttons in moved.items():
+            x, y, side = TOP[book]
+            for button in buttons:
+                w = button['_w']
+                button['button'] = {'x': round(x - w if side == 'right' else x, 1), 'y': y}
+                x = x - w - 1 if side == 'right' else x + w + 1
+            out.setdefault(book, {}).setdefault(page, []).extend(buttons)
     if show:
         folder = os.path.join(ROOT, 'tools', '_video_buttons')
         os.makedirs(folder, exist_ok=True)
