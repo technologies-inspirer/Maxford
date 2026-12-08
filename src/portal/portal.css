@@ -1630,6 +1630,12 @@ a.mx-card:hover .mx-card-button { transform: translateY(-2px); box-shadow: 0 6px
 .user-workspace:has(.learning-world-scenery):not(:has(.library-open-selection)) .user-footer { background: #fffaf2d9; backdrop-filter: blur(4px); }
 .learning-world-scenery .mx-ground .dashboard-artwork { width: 100%; height: 100%; mask-image: linear-gradient(to bottom, transparent, #000 35%); }
 .mx-world .mx-cards { margin-bottom: clamp(14px, 4dvh, 40px); }
+/* tall screens with the five cards in one row (a large tablet, 1366 x 1024): the cards keep their own height
+   instead of stretching to the bottom, which left their top half empty and their pictures low */
+@media (min-width: 1101px) and (max-aspect-ratio: 3/2) {
+  .mx-world .mx-cards { flex: 0 0 auto; align-items: start; }
+  .mx-world .mx-card-art { flex: 0 0 auto; height: clamp(120px, 17dvh, 190px); }
+}
 .mx-world .mx-cards:has(+ .continue-reading), .mx-world .continue-reading { margin-block: 0; }
 
 @keyframes mx-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }

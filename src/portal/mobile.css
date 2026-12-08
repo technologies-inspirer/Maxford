@@ -275,6 +275,69 @@
   .portal .mobile-card-table td[data-label] { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .learning-library .library-progress small { display: none; }
 }
+
+/* Fit sign-in to compact viewports without trapping keyboard or zoom overflow. */
+@media (width <= 1100px), (1100px < width <= 1400px) and (pointer: coarse), (height <= 700px) {
+  .portal.login-screen {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    overflow: clip;
+  }
+  .login-screen .login-top {
+    width: 100%;
+    margin: 0 auto;
+    padding: max(8px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) 4px;
+  }
+  .login-screen .login-layout {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(14px, 3vw, 40px);
+    min-height: 0;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 8px clamp(16px, 4vw, 48px) max(12px, env(safe-area-inset-bottom));
+  }
+  .login-screen .login-story { order: 0; text-align: start; }
+  .login-screen .login-story h1 {
+    margin-block: clamp(4px, 1.5dvh, 14px);
+    font-size: clamp(1.8rem, min(4.6vw, 6dvh), 3.7rem);
+  }
+  .login-screen .login-artwork { margin-block: 8px 4px; }
+  .login-screen .login-shelf { height: clamp(90px, min(24dvh, 24vw), 220px); }
+  .login-screen .login-caption { margin: 0; }
+  .login-screen .login-panel { padding: clamp(12px, 2.4dvh, 24px) clamp(12px, 2.6vw, 32px); }
+  .login-screen .login-panel h2 { margin: 6px 0 2px; font-size: clamp(1.45rem, 3dvh, 2rem); }
+  .login-screen .login-panel .portal-muted { margin-bottom: 6px; }
+  .login-screen .login-panel .portal-field { gap: 4px; margin-block: 8px; }
+  .login-screen .login-panel input { min-height: 44px; padding-block: 8px; }
+  .login-screen .login-panel .portal-primary { min-height: 44px; }
+  .login-screen .login-help { margin: 10px 0 8px; }
+  .login-screen .credential-row { flex-wrap: wrap; overflow-wrap: anywhere; }
+}
+@media (width < 600px) {
+  .login-screen .login-top { justify-content: center; }
+  .login-screen .login-layout {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    max-width: 440px;
+  }
+  .login-screen .login-panel-wrap { order: -1; }
+  .login-screen .login-story { text-align: center; }
+  .login-screen .login-story :is(.portal-eyebrow, h1, .login-description, .login-caption) { display: none; }
+}
+@media (width < 600px) and (height <= 700px) {
+  .login-screen .login-story { display: none; }
+}
+@media (height <= 470px) {
+  .login-screen .login-panel { padding-block: 10px; }
+  .login-screen .login-panel > .portal-pill { display: none; }
+  .login-screen .login-panel .portal-field { margin-block: 4px; }
+  .login-screen .login-help { margin-block: 6px 4px; }
+  .login-screen .demo-credentials { font-size: .78rem; line-height: 1.3; }
+}
 @media (hover: none) and (pointer: coarse) {
   .portal :is(.portal-textlink, .school-actions-trigger, .assignment-edit) { min-height: 44px; display: inline-flex; align-items: center; }
 }
