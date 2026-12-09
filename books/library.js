@@ -198,7 +198,7 @@ window.PDF_BOOKS = [
      84.6,
      10.7,
      6.4,
-     5
+     5.0
     ],
     "videos": [
      {
@@ -230,7 +230,7 @@ window.PDF_BOOKS = [
      85.6,
      12.1,
      6.3,
-     5
+     5.0
     ],
     "videos": [
      {
@@ -1684,6 +1684,202 @@ window.PDF_BOOKS = [
      }
     ],
     "title": "Number 5"
+   },
+   "19": {
+    "url": "https://o2o.to/i/RP63ON1GTBE0",
+    "box": [
+     86.2,
+     10.4,
+     5.8,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "JqfQXrNcauo",
+      "title": "Story of Number 6",
+      "label": "Story"
+     },
+     {
+      "id": "qNHZXeIi42Q",
+      "title": "Six Objects | Learn Number 6",
+      "label": "Objects"
+     },
+     {
+      "id": "vKq9Ooayj5Q",
+      "title": "Number 6 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "mKJzu7NEkRM",
+      "title": "Number 6 Teacher's Guide",
+      "label": "Teacher's Guide"
+     }
+    ]
+   },
+   "21": {
+    "url": "https://o2o.to/i/516EB7JOR8QF",
+    "box": [
+     86.3,
+     10.4,
+     5.7,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "yRookY73YZA",
+      "title": "Story of Number 7",
+      "label": "Story"
+     },
+     {
+      "id": "GHPVgtsC7CU",
+      "title": "Seven Objects | Learn Number 7",
+      "label": "Objects"
+     },
+     {
+      "id": "lBZeKanAj1U",
+      "title": "Number 7 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "UtHkEtgK9GE",
+      "title": "Number 7 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "zrelm8LRIEg",
+      "title": "Number 7 Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "23": {
+    "url": "https://o2o.to/i/UIC6OLMBPHGJ",
+    "box": [
+     86.2,
+     10.3,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "uH9iqLUPabo",
+      "title": "Story of Number 8",
+      "label": "Story"
+     },
+     {
+      "id": "RAtbz1DHqq4",
+      "title": "Eight Objects | Learn Number 8",
+      "label": "Objects"
+     },
+     {
+      "id": "PKupcckOsTQ",
+      "title": "Number 8 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "o6MxpH9repg",
+      "title": "Number 8 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "b0DEjVIaX2s",
+      "title": "Number 8 Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "25": {
+    "url": "https://o2o.to/i/JTSUG07V42I8",
+    "box": [
+     86.2,
+     10.4,
+     5.8,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "cdIxEijVSoQ",
+      "title": "Story of Number 9",
+      "label": "Story"
+     },
+     {
+      "id": "pNu7HxQ8Ekc",
+      "title": "Number 9 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "4lcteVZ3Rz4",
+      "title": "Number 9 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "hmjbmt3AMHc",
+      "title": "Number 9 Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "27": {
+    "url": "https://o2o.to/i/L7YUWKT6RCV4",
+    "box": [
+     49.8,
+     9,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "Ru-vDyQoM68",
+      "title": "Story of Number 0",
+      "label": "Story"
+     },
+     {
+      "id": "3e0zk2FOxUY",
+      "title": "Zero Objects | Learn Number 0",
+      "label": "Objects"
+     },
+     {
+      "id": "LNyw8_YWyPg",
+      "title": "Number 0 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "mklr7RFmYXk",
+      "title": "Number 0 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "wXR9FkzfaoA",
+      "title": "Number 0 Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "28": {
+    "url": "https://o2o.to/i/EDM3NAI69K2Q",
+    "box": [
+     84.4,
+     11.6,
+     5.7,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "nOV-zAmEzdc",
+      "title": "Tall, Taller, Tallest",
+      "label": "Comparison of Heights"
+     },
+     {
+      "id": "gIn8q7q7xg0",
+      "title": "Tall, Taller, Tallest | Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "-AiAJLHfUcY",
+      "title": "Tall, Taller, Tallest | Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
    }
   }
  },
