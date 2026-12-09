@@ -55,7 +55,7 @@ export function UserDashboard() {
           <div>
             <p className="portal-eyebrow">Continue Reading</p>
             <h2>{continuedBook.title}</h2>
-            <p className="portal-muted">Page {position.page} of {continuedBook.pages.length} · This session</p>
+            <p className="portal-muted">Page {position.page} of {continuedBook.pages.length}</p>
           </div>
           <a className="portal-primary" href={`#/book/${encodeURIComponent(continuedBook.id)}/read/${position.page}`}>Continue reading →</a>
         </section>

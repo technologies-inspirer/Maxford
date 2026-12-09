@@ -1,141 +1,237 @@
-import { useState } from 'react';
-import { useDemo } from './DemoContext.jsx';
-import { Feedback, PasswordField } from './Shared.jsx';
-import { SCHOOL_MODULES } from './demoStore.js';
-import { getSubjectAssignments, learningClasses } from '../data/learningCatalog.js';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { del, get, post, put, timezoneOffsetOf, toLocalInput } from '../api/client.js';
+import { COUNTRIES, DEFAULT_COUNTRY, citiesOf, provincesOf } from '../data/locations.js';
+import { Field, PasswordField } from './Shared.jsx';
+import { notify, notifyError } from './Toasts.jsx';
 
-const editExpiry = account => account.expiresAt || (account.expires ? `${account.expires}T23:59` : '');
-const initialDetails = account => ({
-  name: account.schoolProfile?.name || account.name,
-  email: account.email,
-  description: account.schoolProfile?.description || '',
-  phone: account.schoolProfile?.phone || '',
-  address: account.schoolProfile?.address || '',
-  country: account.schoolProfile?.country || '',
-  state: account.schoolProfile?.state || '',
-  city: account.schoolProfile?.city || '',
-  expiry: editExpiry(account)
+export const SCHOOL_MODULES = ['Books', 'Resources', 'Paper Maker'];
+
+const emptyProfile = {
+  schoolName: '', description: '', address: '', country: DEFAULT_COUNTRY, province: '', city: '', phone: '',
+  contactName: '', contactEmail: '', contactPhone: '', email: '', enabled: true, expiresAt: '', deviceLimit: 'unlimited', modules: ['Books']
+};
+const profileOf = account => ({
+  schoolName: account.schoolName || '', description: account.description || '', address: account.address || '',
+  country: account.country || DEFAULT_COUNTRY, province: account.province || '', city: account.city || '', phone: account.phone || '',
+  contactName: account.contactName || '', contactEmail: account.contactEmail || '', contactPhone: account.contactPhone || '',
+  email: account.email, enabled: account.enabled, expiresAt: toLocalInput(account.expiresAt),
+  deviceLimit: account.deviceLimit == null ? 'unlimited' : String(account.deviceLimit), modules: account.modules || ['Books']
 });
-const emptyPrincipal = () => ({ name: '', email: '', phone: '', username: '' });
-const subjectKey = subject => `${subject.seriesId}/${subject.subjectId}`;
+const requestOf = values => ({
+  ...values,
+  deviceLimit: values.deviceLimit === 'unlimited' ? null : Number(values.deviceLimit),
+  expiresAt: values.expiresAt || null,
+  timezoneOffset: timezoneOffsetOf(values.expiresAt)
+});
+const contentOf = account => ({ allContent: !!account.allContent, keys: (account.content || []).map(item => `${item.seriesId}/${item.classId}/${item.subjectId}`) });
 
-function SchoolDetails({ account, creating = false }) {
-  const { store } = useDemo();
-  const [details, setDetails] = useState(() => initialDetails(account));
-  const [principal, setPrincipal] = useState(() => ({ ...emptyPrincipal(), ...account.principals?.[0] }));
-  const [modules, setModules] = useState(account.modules || ['Books']);
-  const [message, setMessage] = useState(null);
-  const [password, setPassword] = useState('');
-  const set = (field, value) => setDetails(current => ({ ...current, [field]: value }));
-  function save(event) {
-    event.preventDefault();
-    try {
-      const { expiry, ...profile } = details;
-      const hasPrincipal = Object.values(principal).some(value => value.trim());
-      const principals = hasPrincipal ? [principal, ...(account.principals || []).slice(1)] : (account.principals || []).slice(1);
-      if (creating) {
-        store.importSchools([{
-          name: details.name, email: details.email, schoolProfile: profile, principals, modules,
-          password, allBooks: true, bookIds: [], expires: expiry.slice(0, 10), expiresAt: expiry
-        }]);
-        setPassword('');
-        location.hash = '#/admin/schools';
-        return;
-      }
-      store.updateSchool(account.id, {
-        name: details.name, email: details.email, schoolProfile: profile, principals, modules,
-        access: { allBooks: account.allBooks, bookIds: account.bookIds, expires: expiry === editExpiry(account) ? account.expires : expiry.slice(0, 10), expiresAt: expiry === editExpiry(account) ? account.expiresAt || '' : expiry }
-      });
-      setMessage({ text: 'School and principal details updated for this session.' });
-    } catch (error) { setMessage({ error: true, text: error.message }); }
-  }
-  const field = (name, label, options = {}) => <label className="portal-field">{label}<input name={`edit-school-${name}`} placeholder={creating && name !== 'expiry' ? label : undefined} value={details[name]} onChange={event => set(name, event.target.value)} {...options} /></label>;
-  const principalPresent = Object.values(principal).some(value => value.trim());
-
-  return <form className="school-edit-details" onSubmit={save}>
-    <section className="school-edit-section" aria-labelledby="school-edit-title">
-      <h1 id="school-edit-title">School</h1>
+// The school's profile, principal/contact and account settings (email, status, expiry, devices, modules).
+function ProfileForm({ values, onChange, errors, creating, password, setPassword }) {
+  const set = patch => onChange({ ...values, ...patch });
+  const input = (name, props = {}) => <input id={`school-${name}`} name={name} value={values[name]} onChange={event => set({ [name]: event.target.value })} {...props} />;
+  const provinces = provincesOf(values.country), cities = citiesOf(values.country, values.province);
+  const limited = values.deviceLimit !== 'unlimited';
+  return <>
+    <section className="school-edit-section" aria-labelledby="school-profile-title">
+      <h2 id="school-profile-title">School</h2>
       <div className="school-edit-grid">
-        {field('name', 'School Name', { required: true, maxLength: 150 })}
-        {field('description', 'Description', { maxLength: 1000 })}
-        {field('email', 'Email', { type: 'email', required: true })}
-        {field('phone', 'Phone', { type: 'tel', maxLength: 50 })}
-        {field('address', 'Address', { maxLength: 1000 })}
-        <div>{field('expiry', 'Expiry Date & Time (optional)', { type: 'datetime-local', 'aria-describedby': 'school-edit-expiry-note' })}<p className="school-edit-hint" id="school-edit-expiry-note">Leave empty for no expiry. Access stops after this date and time, using your device's local time.</p></div>
+        <Field label="School Name *" error={errors.schoolName}>{input('schoolName', { maxLength: 150, required: true })}</Field>
+        <Field label="Phone *" error={errors.phone}>{input('phone', { type: 'tel', maxLength: 50, required: true, placeholder: '+92 300 1234567' })}</Field>
+        <Field label="Address *" error={errors.address} className="span-2">{input('address', { maxLength: 1000, required: true })}</Field>
+        <Field label="Country *" error={errors.country}><select id="school-country" value={values.country} onChange={event => set({ country: event.target.value, province: '', city: '' })}>{COUNTRIES.map(item => <option key={item}>{item}</option>)}</select></Field>
+        <Field label="Province / Region *" error={errors.province}><select id="school-province" value={values.province} onChange={event => set({ province: event.target.value, city: '' })}><option value="">Select province or region</option>{provinces.map(item => <option key={item}>{item}</option>)}</select></Field>
+        <Field label="City *" error={errors.city}><select id="school-city" value={values.city} disabled={!values.province} onChange={event => set({ city: event.target.value })}><option value="">{values.province ? 'Select city' : 'Select the province first'}</option>{cities.map(item => <option key={item}>{item}</option>)}</select></Field>
+        <Field label="Description" error={errors.description} className="span-2">{input('description', { maxLength: 1000 })}</Field>
       </div>
-      <div className="school-edit-location">
-        {field('country', 'Country', { maxLength: 100 })}
-        {field('state', 'State', { maxLength: 100 })}
-        {field('city', 'City', { maxLength: 100 })}
-      </div>
-      <fieldset className="school-edit-modules"><legend>School Modules</legend><div>{SCHOOL_MODULES.map(module => <label className={modules.includes(module) ? 'selected' : ''} key={module}><input type="checkbox" name="edit-school-module" value={module} checked={modules.includes(module)} onChange={event => setModules(event.target.checked ? [...modules, module] : modules.filter(item => item !== module))} />{module}<span aria-hidden="true">{modules.includes(module) ? '✓' : '+'}</span></label>)}</div></fieldset>
     </section>
-    <section className="school-edit-section" aria-labelledby="school-edit-principal-title">
-      <h2 id="school-edit-principal-title">Principal</h2>
-      <div className="school-edit-grid">{[['name', 'Name'], ['email', 'Email'], ['phone', 'Phone Number'], ['username', 'Username']].map(([key, label]) => <label key={key} className="portal-field">{label}<input name={`edit-principal-${key}`} placeholder={creating ? label : undefined} type={key === 'email' ? 'email' : key === 'phone' ? 'tel' : 'text'} maxLength={key === 'phone' ? 50 : 150} required={key === 'name' && principalPresent} value={principal[key]} onChange={event => setPrincipal({ ...principal, [key]: event.target.value })} /></label>)}
-        {creating && <PasswordField id="create-school-password" label="Password" value={password} onChange={setPassword} />}
+    <section className="school-edit-section" aria-labelledby="school-contact-title">
+      <h2 id="school-contact-title">Principal / Contact</h2>
+      <div className="school-edit-grid">
+        <Field label="Name *" error={errors.contactName}>{input('contactName', { maxLength: 150, required: true })}</Field>
+        <Field label="Email" error={errors.contactEmail}>{input('contactEmail', { type: 'email', maxLength: 200 })}</Field>
+        <Field label="Phone" error={errors.contactPhone}>{input('contactPhone', { type: 'tel', maxLength: 50 })}</Field>
       </div>
-      <p className="school-edit-hint">{creating ? 'Use the school email and this password to sign in. Principal details are contact records. All current books are included initially; class and subject selections can be changed through Edit.' : 'Principal details are contact records. School sign-in uses the school email.'} {account.principals?.length > 1 && `${account.principals.length - 1} additional principal contact(s) are kept; manage them through the Principals action.`}</p>
-      <Feedback message={message} />
-      <div className="school-edit-actions"><a href="#/admin/schools" className="portal-secondary">Cancel</a><button className="portal-primary" type="submit">{creating ? 'Save' : 'Update'}</button></div>
     </section>
-  </form>;
+    <section className="school-edit-section" aria-labelledby="school-account-title">
+      <h2 id="school-account-title">Sign-in and access</h2>
+      <div className="school-edit-grid">
+        <Field label="Login Email *" error={errors.email} hint="The school signs in with this email.">{input('email', { type: 'email', maxLength: 200, required: true, autoComplete: 'off' })}</Field>
+        {creating && <div className={errors.password ? 'has-error' : ''}><PasswordField id="school-password" label="Password *" value={password} onChange={setPassword} />{errors.password && <small className="field-error">{errors.password}</small>}</div>}
+        <Field label="Expiry date and time (optional)" error={errors.expiresAt} hint="Leave empty for no expiry. Uses this device’s local time.">{input('expiresAt', { type: 'datetime-local' })}</Field>
+        <fieldset className={`school-device-limit${errors.deviceLimit ? ' has-error' : ''}`}><legend>Device limit</legend>
+          <label className="check-inline"><input type="radio" name="device-limit" checked={!limited} onChange={() => set({ deviceLimit: 'unlimited' })} />Unlimited</label>
+          <label className="check-inline"><input type="radio" name="device-limit" checked={limited} onChange={() => set({ deviceLimit: limited ? values.deviceLimit : '1' })} />Limit to
+            <input id="school-deviceLimit" type="number" min="1" max="1000" step="1" disabled={!limited} value={limited ? values.deviceLimit : ''} aria-label="Number of devices" aria-invalid={errors.deviceLimit ? true : undefined} onChange={event => set({ deviceLimit: event.target.value })} />devices</label>
+          {errors.deviceLimit && <small className="field-error">{errors.deviceLimit}</small>}
+          <small className="field-hint">Counts browsers signed in at the same time (sessions), not physical devices: a new browser, or private window, counts as one more.</small>
+        </fieldset>
+        <label className="check-inline school-enabled"><input type="checkbox" checked={values.enabled} onChange={event => set({ enabled: event.target.checked })} />Account enabled</label>
+      </div>
+      <fieldset className="school-edit-modules"><legend>School Modules</legend><div>{SCHOOL_MODULES.map(module => <label className={values.modules.includes(module) ? 'selected' : ''} key={module}><input type="checkbox" checked={values.modules.includes(module)} onChange={event => set({ modules: event.target.checked ? [...values.modules, module] : values.modules.filter(item => item !== module) })} />{module}<span aria-hidden="true">{values.modules.includes(module) ? '✓' : '+'}</span></label>)}</div></fieldset>
+    </section>
+  </>;
 }
 
-function schoolClassDraft(account, rows) {
-  return learningClasses.map(item => {
-    const saved = account.schoolAssignments?.find(row => row.classId === item.id);
-    const choices = rows.filter(row => row.classIds.includes(item.id));
-    return { classId: item.id, selected: !Array.isArray(account.schoolAssignments) || !!saved, keys: saved ? saved.subjects.map(subjectKey) : !Array.isArray(account.schoolAssignments) ? choices.map(subjectKey) : [] };
-  });
+// Allowed content: every class with the subjects (and their series) the school may open. Saved on its own.
+function ContentForm({ structure, value, onChange }) {
+  const [seriesFilter, setSeriesFilter] = useState('');
+  const seriesName = new Map(structure.series.map(item => [item.id, item.name]));
+  const subjectName = new Map(structure.subjects.map(item => [item.id, item.name]));
+  const rows = structure.classes.map(cls => ({
+    ...cls,
+    options: structure.seriesClassSubjects.filter(row => row.classId === cls.id && (!seriesFilter || row.seriesId === seriesFilter))
+      .map(row => ({ ...row, key: `${row.seriesId}/${row.classId}/${row.subjectId}` }))
+  })).filter(row => row.options.length);
+  const allKeys = rows.flatMap(row => row.options.map(option => option.key));
+  const toggle = (keys, on) => onChange({ ...value, keys: on ? [...new Set([...value.keys, ...keys])] : value.keys.filter(key => !keys.includes(key)) });
+  return <div className="school-content">
+    <label className="check-inline school-all-content"><input type="checkbox" checked={value.allContent} onChange={event => onChange({ ...value, allContent: event.target.checked })} /><span><b>All content</b> — every published book, including series and classes added later</span></label>
+    <fieldset disabled={value.allContent} className="school-content-table">
+      <div className="school-content-tools">
+        <label className="portal-field">Filter by series<select value={seriesFilter} onChange={event => setSeriesFilter(event.target.value)}><option value="">All series</option>{structure.series.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+        <button type="button" className="portal-secondary" onClick={() => toggle(allKeys, true)}>Select all shown</button>
+        <button type="button" className="portal-secondary" onClick={() => toggle(allKeys, false)}>Clear shown</button>
+      </div>
+      {rows.length ? <table><thead><tr><th scope="col">Class</th><th scope="col">Subjects (series)</th></tr></thead><tbody>{rows.map(row => {
+        const keys = row.options.map(option => option.key);
+        const all = keys.every(key => value.keys.includes(key)), some = !all && keys.some(key => value.keys.includes(key));
+        return <tr key={row.id}><th scope="row"><label><input type="checkbox" checked={all} ref={node => { if (node) node.indeterminate = some; }} onChange={event => toggle(keys, event.target.checked)} />{row.name}</label></th>
+          <td><div className="school-edit-subjects">{row.options.map(option => {
+            const on = value.keys.includes(option.key);
+            return <label key={option.key} className={on ? 'selected' : ''}><input type="checkbox" checked={on} onChange={event => toggle([option.key], event.target.checked)} /><span><bdi>{subjectName.get(option.subjectId)}</bdi> <span className="series-badge">{seriesName.get(option.seriesId)}</span></span></label>;
+          })}</div></td></tr>;
+      })}</tbody></table> : <p className="portal-muted">No subjects are assigned to classes yet. Use Assign Classes and Assign Subjects first.</p>}
+    </fieldset>
+  </div>;
 }
+const itemsOf = keys => keys.map(key => { const [seriesId, classId, subjectId] = key.split('/'); return { seriesId, classId, subjectId }; });
 
-function SchoolClasses({ account }) {
-  const { store, series, customSubjects, subjectAssignments } = useDemo();
-  const rows = getSubjectAssignments(customSubjects, subjectAssignments);
-  const [draft, setDraft] = useState(() => schoolClassDraft(account, rows));
-  const [message, setMessage] = useState(null);
-  const names = new Map(series.map(item => [item.id, item.name]));
-  const patch = (classId, values) => setDraft(current => current.map(row => row.classId === classId ? { ...row, ...values } : row));
-  function save(event) {
+export function PasswordReset({ id, onDone }) {
+  const [password, setPassword] = useState(''), [error, setError] = useState(''), [busy, setBusy] = useState(false);
+  async function save(event) {
     event.preventDefault();
-    try {
-      store.updateSchoolAssignments(account.id, draft.filter(row => row.selected).map(row => ({
-        classId: row.classId,
-        subjects: rows.filter(subject => subject.classIds.includes(row.classId) && row.keys.includes(subjectKey(subject))).map(({ seriesId, subjectId }) => ({ seriesId, subjectId }))
-      })));
-      setMessage({ text: 'Classes and subjects updated. This school’s library now uses these selections.' });
-    } catch (error) { setMessage({ error: true, text: error.message }); }
+    setBusy(true); setError('');
+    try { await put(`/admin/accounts/${id}/password`, { password }); setPassword(''); notify('Password updated. The school’s devices were signed out.'); onDone?.(); }
+    catch (failure) { setError(failure.fields?.password || failure.message); }
+    finally { setBusy(false); }
   }
-  return <form className="school-edit-section school-edit-classes" onSubmit={save}>
-    <h2>Classes</h2>
-    <div className="school-edit-class-table" role="region" aria-label="School classes and subjects" tabIndex="0"><table><thead><tr><th scope="col">Class</th><th scope="col">Subjects</th><th scope="col"><span className="sr-only">Remove class</span></th></tr></thead><tbody>{draft.map(row => {
-      const item = learningClasses.find(item => item.id === row.classId);
-      const choices = rows.filter(subject => subject.classIds.includes(row.classId));
-      return <tr key={row.classId}><th scope="row"><label><input type="checkbox" aria-label={`Enable ${item.name}`} checked={row.selected} onChange={event => patch(row.classId, { selected: event.target.checked, keys: event.target.checked && !row.keys.length ? choices.map(subjectKey) : row.keys })} />{item.name}</label></th><td><div className="school-edit-subjects">{choices.map(subject => {
-        const key = subjectKey(subject), selected = row.selected && row.keys.includes(key);
-        return <label key={key} className={selected ? 'selected' : ''}><input type="checkbox" aria-label={`${subject.name}, ${names.get(subject.seriesId)}, ${item.name}`} checked={selected} disabled={!row.selected} onChange={event => patch(row.classId, { keys: event.target.checked ? [...row.keys, key] : row.keys.filter(value => value !== key) })} /><span><bdi>{subject.name}</bdi> (Maxford Global, {names.get(subject.seriesId) || subject.seriesId})</span></label>;
-      })}{!choices.length && <span className="school-edit-hint">No subjects assigned to this class yet.</span>}</div></td><td><button type="button" className="school-edit-remove" disabled={!row.selected && !row.keys.length} aria-label={`Remove ${item.name}`} title={`Remove ${item.name}`} onClick={() => patch(row.classId, { selected: false, keys: [] })}>×</button></td></tr>;
-    })}</tbody></table></div>
-    <p className="school-edit-hint">Choose this school’s classes and subjects. Only existing assigned books are included; selections do not create or copy books. Module labels do not add new software.</p>
-    <Feedback message={message} />
-    <div className="school-edit-actions"><button type="button" className="portal-secondary" onClick={() => { setDraft(schoolClassDraft(account, rows)); setMessage({ text: 'Unsaved class selections cancelled.' }); }}>Cancel</button><button className="portal-primary">Update</button></div>
+  return <form onSubmit={save} className="school-password-form" noValidate>
+    <div className={error ? 'has-error' : ''}><PasswordField id={`reset-password-${id}`} label="New password" value={password} onChange={value => { setPassword(value); setError(''); }} />{error && <small className="field-error">{error}</small>}</div>
+    <p className="portal-muted small">At least 8 characters. Every device signed in with this account is signed out.</p>
+    <div className="portal-actions"><button type="button" className="portal-secondary" onClick={() => { setPassword(''); setError(''); onDone?.(); }}>Cancel</button><button className="portal-primary" disabled={busy || !password}>{busy ? 'Saving…' : 'Save Password'}</button></div>
   </form>;
+}
+
+function Sessions({ id, limit }) {
+  const [data, setData] = useState(null), [busy, setBusy] = useState(false);
+  const load = useCallback(() => get(`/admin/accounts/${id}/sessions`).then(setData, notifyError), [id]);
+  useEffect(() => { load(); }, [load]);
+  async function signOutAll() {
+    if (!confirm('Sign this school out on every device? They can sign in again with the password.')) return;
+    setBusy(true);
+    try { const result = await del(`/admin/accounts/${id}/sessions`); notify(`${result.signedOut} ${result.signedOut === 1 ? 'device' : 'devices'} signed out.`); await load(); }
+    catch (error) { notifyError(error); }
+    finally { setBusy(false); }
+  }
+  return <section className="school-edit-section school-sessions" aria-labelledby="school-sessions-title">
+    <h2 id="school-sessions-title">Signed-in devices</h2>
+    <p><b>{data ? data.active : '…'}</b> signed in now · limit {limit == null ? 'Unlimited' : limit}</p>
+    {data?.sessions?.length ? <ul className="school-session-list">{data.sessions.map(item => <li key={item.id}><span>{item.userAgent ? item.userAgent.replace(/\s*\(.*?\)\s*/g, ' ').slice(0, 80) : 'Browser'}</span><small>Signed in {new Date(item.createdAt).toLocaleString()} · last seen {new Date(item.lastSeenAt).toLocaleString()}</small></li>)}</ul> : null}
+    <p className="portal-muted small">Each browser that is signed in counts as one device (one session). The count is not of physical hardware: clearing cookies or using another browser on the same computer counts again. Lowering the limit does not sign anyone out; use Sign out all devices.</p>
+    <div className="portal-actions"><button type="button" className="portal-secondary" onClick={load}>Refresh</button><button type="button" className="portal-primary danger" disabled={busy || !data?.active} onClick={signOutAll}>Sign out all devices</button></div>
+  </section>;
+}
+
+function useAccountData(id) {
+  const [account, setAccount] = useState(null), [structure, setStructure] = useState(null), [missing, setMissing] = useState(false);
+  const load = useCallback(async () => {
+    try {
+      const [loaded, shape] = await Promise.all([id ? get(`/admin/accounts/${encodeURIComponent(id)}`) : null, get('/admin/structure')]);
+      setAccount(loaded); setStructure(shape);
+      return loaded;
+    } catch (error) { if (error.status === 404) setMissing(true); else notifyError(error); return null; }
+  }, [id]);
+  useEffect(() => { load(); }, [load]);
+  return { account, structure, missing, load };
 }
 
 export function SchoolEdit({ id }) {
-  const { accounts } = useDemo();
-  const account = accounts.find(item => item.id === id && item.role === 'user');
+  const { account, structure, missing, load } = useAccountData(id);
+  const savedProfile = useMemo(() => account && profileOf(account), [account]);
+  const savedContent = useMemo(() => account && contentOf(account), [account]);
+  const [profile, setProfile] = useState(null), [content, setContent] = useState(null);
+  const [errors, setErrors] = useState({}), [busy, setBusy] = useState('');
+  useEffect(() => { if (savedProfile) setProfile(savedProfile); }, [savedProfile]);
+  useEffect(() => { if (savedContent) setContent(savedContent); }, [savedContent]);
+  const [showPassword, setShowPassword] = useState(false);
+
+  if (missing) return <div className="school-edit-page"><a className="school-back" href="#/admin/schools" aria-label="Back to School Register">&#8592;</a><section className="portal-empty"><h1>School not found</h1><p>It may have been removed. Return to School Register.</p><a href="#/admin/schools" className="portal-primary">School Register</a></section></div>;
+  if (!account || !structure || !profile || !content) return <p className="portal-muted" role="status">Loading school…</p>;
+  const profileChanged = JSON.stringify(profile) !== JSON.stringify(savedProfile);
+  const contentChanged = content.allContent !== savedContent.allContent || content.keys.length !== savedContent.keys.length || content.keys.some(key => !savedContent.keys.includes(key));
+
+  async function saveProfile(event) {
+    event.preventDefault();
+    setBusy('profile'); setErrors({});
+    try { await put(`/admin/accounts/${account.id}/profile`, requestOf(profile)); notify('School profile saved.'); await load(); }
+    catch (error) { setErrors(error.fields || {}); notifyError(error); }
+    finally { setBusy(''); }
+  }
+  async function saveContent() {
+    setBusy('content');
+    try { await put(`/admin/accounts/${account.id}/content`, { allContent: content.allContent, items: itemsOf(content.keys) }); notify('Allowed content saved.'); await load(); }
+    catch (error) { notifyError(error); }
+    finally { setBusy(''); }
+  }
+
   return <div className="school-edit-page">
     <a className="school-back" href="#/admin/schools" aria-label="Back to School Register">&#8592;</a>
-    {account ? <><SchoolDetails key={`details/${id}`} account={account} /><SchoolClasses key={`classes/${id}`} account={account} /></> : <section className="portal-empty"><h1>School not found</h1><p>This school may belong to an earlier demo session. Return to School Register and select an existing school.</p><a href="#/admin/schools" className="portal-primary">School Register</a></section>}
+    <div className="portal-page-heading"><div><h1>{account.schoolName}</h1><p className="portal-muted">{account.email} · <span className={`status-badge${account.status !== 'active' ? ' inactive' : ''}`}>{account.status}</span></p></div><button type="button" className="portal-secondary" onClick={() => setShowPassword(!showPassword)}>Reset password</button></div>
+    {showPassword && <section className="school-edit-section"><h2>Reset password</h2><PasswordReset id={account.id} onDone={() => { setShowPassword(false); load(); }} /></section>}
+    <form className="school-edit-details" onSubmit={saveProfile} noValidate>
+      <ProfileForm values={profile} onChange={setProfile} errors={errors} />
+      <div className="school-edit-actions sticky-actions">
+        <button type="button" className="portal-secondary" disabled={!profileChanged || !!busy} onClick={() => { setProfile(savedProfile); setErrors({}); notify('Profile changes cancelled.', { type: 'info' }); }}>Cancel</button>
+        <button className="portal-primary" disabled={!profileChanged || !!busy}>{busy === 'profile' ? 'Saving…' : 'Save Profile'}</button>
+      </div>
+    </form>
+    <Sessions id={account.id} limit={account.deviceLimit} />
+    <section className="school-edit-section school-edit-classes" aria-labelledby="school-content-title">
+      <h2 id="school-content-title">Allowed content</h2>
+      <ContentForm structure={structure} value={content} onChange={setContent} />
+      <div className="school-edit-actions">
+        <button type="button" className="portal-secondary" disabled={!contentChanged || !!busy} onClick={() => { setContent(savedContent); notify('Content changes cancelled.', { type: 'info' }); }}>Cancel</button>
+        <button type="button" className="portal-primary" disabled={!contentChanged || !!busy} onClick={saveContent}>{busy === 'content' ? 'Saving…' : 'Save Content'}</button>
+      </div>
+    </section>
   </div>;
 }
 
-const emptySchool = { name: '', email: '', allBooks: true, bookIds: [], expires: '', schoolProfile: {}, principals: [], modules: ['Books'] };
 export function SchoolCreate() {
+  const { structure } = useAccountData(null);
+  const [profile, setProfile] = useState(emptyProfile), [password, setPassword] = useState('');
+  const [content, setContent] = useState({ allContent: true, keys: [] });
+  const [errors, setErrors] = useState({}), [busy, setBusy] = useState(false);
+  async function save(event) {
+    event.preventDefault();
+    setBusy(true); setErrors({});
+    try {
+      const created = await post('/admin/accounts', { ...requestOf(profile), password, allContent: content.allContent, content: itemsOf(content.keys) });
+      notify(`${profile.schoolName} saved.`);
+      location.hash = `#/admin/schools/edit/${created.id}`;
+    } catch (error) {
+      setErrors(error.fields || {});
+      notifyError(error);
+      document.querySelector('.school-create-page [aria-invalid="true"]')?.focus();
+    } finally { setBusy(false); }
+  }
   return <div className="school-edit-page school-create-page">
     <a className="school-back" href="#/admin/schools" aria-label="Back to School Register">&#8592;</a>
-    <SchoolDetails account={emptySchool} creating />
+    <div className="portal-page-heading"><div><h1>Add School</h1><p className="portal-muted">Fields with * are required</p></div></div>
+    <form className="school-edit-details" onSubmit={save} noValidate>
+      <ProfileForm values={profile} onChange={setProfile} errors={errors} creating password={password} setPassword={value => { setPassword(value); setErrors(current => ({ ...current, password: '' })); }} />
+      <section className="school-edit-section school-edit-classes"><h2>Allowed content</h2>{structure ? <ContentForm structure={structure} value={content} onChange={setContent} /> : <p role="status">Loading…</p>}</section>
+      <div className="school-edit-actions sticky-actions"><a href="#/admin/schools" className="portal-secondary">Cancel</a><button className="portal-primary" disabled={busy}>{busy ? 'Saving…' : 'Save School'}</button></div>
+    </form>
   </div>;
 }

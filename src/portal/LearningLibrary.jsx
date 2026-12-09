@@ -16,8 +16,6 @@ import mathsSelectionNursery from '../../assets/subject-maths-two-hands-nursery.
 import mathsSelectionPrep from '../../assets/subject-maths-two-hands-prep.png';
 import computerBookCover from '../../assets/subject-computer-book-behind-laptop.png';
 
-// Classes shown on the "Select Class" step, in order.
-const libraryClassIds = ['play-group', 'nursery', 'prep'];
 
 // The books drawn on the subject cards carry the class's age: Play Group 3, Nursery 4, Prep 5.
 const subjectArtByClass = {
@@ -27,12 +25,14 @@ const subjectArtByClass = {
 const subjectsWithArt = ['english', 'maths', 'urdu', 'computer', 'social-studies', 'science', 'islamiat'];
 
 export function LearningLibrary({ segments = [], onBookOpen }) {
-  const { account, assignedBooks, series, customSubjects, subjectAssignments } = useDemo();
-  const classes = learningClasses.filter(item => libraryClassIds.includes(item.id) && schoolAllowsSelection(account, { classId: item.id }));
+  const { account, assignedBooks, series: allSeries, customSubjects, subjectAssignments, libraryCards } = useDemo();
+  // the classes, series and subjects this account may open (the server sends only those)
+  const classes = learningClasses.filter(item => customSubjects.some(row => row.classId === item.id) && schoolAllowsSelection(account, { classId: item.id }));
   const titleRef = useRef(null);
   const selectedClass = classes.find(item => item.id === segments[0]);
   const classBooks = selectedClass ? getLearningBooks(assignedBooks, { classId: selectedClass.id }) : [];
-  const selectedSeries = series.find(item => item.id === segments[1]) || series.find(item => classBooks.some(item.of)) || series[0];
+  const series = selectedClass ? allSeries.filter(item => customSubjects.some(row => row.classId === selectedClass.id && row.seriesId === item.id)) : allSeries;
+  const selectedSeries = series.find(item => item.id === segments[1]) || series.find(item => classBooks.some(item.of)) || series[0] || allSeries[0] || { id: '', name: '' };
   const selection = { classId: selectedClass?.id, seriesId: selectedSeries.id };
   const subjectOptions = selectedClass ? getLearningSubjects(classBooks, customSubjects, selection, subjectAssignments).filter(subject => schoolAllowsSelection(account, { ...selection, subjectId: subject.id })) : [];
   const selectedSubject = subjectOptions.find(item => item.id === segments[2]);
@@ -78,7 +78,8 @@ export function LearningLibrary({ segments = [], onBookOpen }) {
         <section aria-label="Select your class" className="library-choice-grid library-class-grid">
           {classes.map(item => {
             const count = getLearningBooks(assignedBooks, { classId: item.id }).length;
-            return <a key={item.id} className={`library-choice-card library-class-card class-${item.id}`} href={libraryLink(item.id)}><span className="library-class-art" aria-hidden="true" /><h2>{item.name}</h2><p>{count ? `${count} book${count === 1 ? '' : 's'} available` : 'No books available'}</p></a>;
+            const picture = libraryCards[`class:${item.id}`];
+            return <a key={item.id} className={`library-choice-card library-class-card class-${item.id}${picture ? ' has-card-picture' : ''}`} href={libraryLink(item.id)}><span className="library-class-art" aria-hidden="true" style={picture ? { backgroundImage: `url("${picture}")` } : undefined} /><h2>{item.name}</h2><p>{count ? `${count} book${count === 1 ? '' : 's'} available` : 'No books available'}</p></a>;
           })}
         </section>
       ) : (
@@ -92,20 +93,21 @@ export function LearningLibrary({ segments = [], onBookOpen }) {
           {step === 1 ? (
             subjectOptions.length ? <section className="library-choice-grid library-subject-grid" aria-label="Select your subject">
               {subjectOptions.map(subject => {
-                const hasArtwork = subjectsWithArt.includes(subject.id);
+                const picture = libraryCards[`subject:${selectedClass.id}/${subject.id}`];
+                const hasArtwork = subjectsWithArt.includes(subject.id) && !picture;
                 const hasHeldBook = selectedSeries.id === 'maxford' && ['english', 'maths', 'urdu'].includes(subject.id);
                 const cover = hasHeldBook && getLearningBooks(classBooks, { ...selection, subjectId: subject.id })[0]?.cover;
                 return (
                   <a className={`library-choice-card library-subject-card library-class-card subject-${subject.id}`} key={subject.id} href={libraryLink(selectedClass.id, selectedSeries.id, subject.id)}>
-                    <span className={hasArtwork ? 'library-subject-art' : 'library-subject-fallback'} aria-hidden="true">
-                      {!hasArtwork && <LibraryBookIcon />}
+                    <span className={picture ? 'library-subject-art library-card-picture' : hasArtwork ? 'library-subject-art' : 'library-subject-fallback'} aria-hidden="true" style={picture ? { backgroundImage: `url("${picture}")` } : undefined}>
+                      {!hasArtwork && !picture && <LibraryBookIcon />}
                       {cover && <img className="library-held-book-cover" src={cover} alt="" />}
                     </span>
-                    <h2>{subject.name}</h2>
+                    <h2><bdi>{subject.name}</bdi></h2>
                   </a>
                 );
               })}
-            </section> : <EmptyState title={assignedBooks.length ? 'No books available for this selection' : 'No books assigned'}>{assignedBooks.length ? `There are no assigned ${selectedSeries.name} books for ${selectedClass.name}. Choose another series or class.` : 'Contact your administrator to assign books to your demo library.'}</EmptyState>
+            </section> : <EmptyState title={assignedBooks.length ? 'No books available for this selection' : 'No books assigned'}>{assignedBooks.length ? `There are no assigned ${selectedSeries.name} books for ${selectedClass.name}. Choose another series or class.` : 'Contact your administrator to add books to your library.'}</EmptyState>
           ) : (
             <section className="library-results" aria-label={`${selectedSubject.name} books`}>
               <div className="portal-page-heading"><h2>{selectedSubject.name} books</h2><span className="portal-pill">{selectedBooks.length} available</span></div>

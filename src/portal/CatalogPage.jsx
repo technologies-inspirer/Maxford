@@ -25,7 +25,6 @@ export function CatalogPage({ title, description, fields, columns, rows, matches
       {!shown.length && <tr><td colSpan={columns.length} className="assignment-no-results">{emptyText}</td></tr>}
     </tbody></table></ResponsiveTable>
     <div className="assignment-pagination"><div><button type="button" className="portal-secondary" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>Previous</button><span aria-live="polite">Page {currentPage} of {pages}</span><button type="button" className="portal-secondary" disabled={currentPage === pages} onClick={() => setPage(currentPage + 1)}>Next</button></div><label>Show<select aria-label="Rows per page" value={pageSize} onChange={event => { setPageSize(Number(event.target.value)); setPage(1); }}>{[10, 20, 50].map(size => <option key={size} value={size}>{size}</option>)}</select><span>{filtered.length} result{filtered.length === 1 ? '' : 's'}</span></label></div>
-    <p className="portal-muted small">Added series and subjects are saved in this browser when local storage is available.</p>
     {children}
   </div>;
 }

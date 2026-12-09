@@ -4,43 +4,37 @@ import { BookReader } from './components/BookReader.jsx';
 import { SeriesPage } from './components/SeriesPage.jsx';
 import { books } from './data/books.js';
 import { series } from './data/series.js';
+import { learningBookMetadata, libraryLink } from './data/learningCatalog.js';
 import { DemoProvider, useDemo } from './portal/DemoContext.jsx';
-import { isExpired } from './portal/demoStore.js';
 import { LoginPage } from './portal/LoginPage.jsx';
 import { AdminPortal } from './portal/AdminPortal.jsx';
 import { UserPortal } from './portal/UserPortal.jsx';
 import { SignOut } from './portal/Shared.jsx';
 import { SiteHeader } from './components/SiteHeader.jsx';
-import { GlobalLoader } from './loading/LoadingScreen.jsx';
-import { BookUnlock } from './portal/BookUnlock.jsx';
-import { isBookUnlocked, unlockBooksAutomatically } from './bookLock.js';
+import { GlobalLoader, LoadingScreen } from './loading/LoadingScreen.jsx';
+import { Toasts } from './portal/Toasts.jsx';
 import './portal/portal.css';
 import './portal/mobile.css';
+import './portal/backend-ui.css';
 
 export function App() {
-  return <DemoProvider><AppRoutes /><GlobalLoader /></DemoProvider>;
+  return <DemoProvider><AppRoutes /><Toasts /><GlobalLoader /></DemoProvider>;
 }
 
 function AppRoutes() {
-  const { account, assignedBooks } = useDemo();
+  const { account, assignedBooks, catalog, version, blocked } = useDemo();
   const [route, setRoute] = useState(readRoute);
   const [introNext, setIntroNext] = useState(false);
   const cameFromReader = useRef(false);
   const lastLibraryRoute = useRef('#/user/library');
-  // the book pages are locked on the site; the site opens them by itself with the key from Cloudflare
-  // (src/bookLock.js), and asks for the book password only when that cannot be reached
-  const [unlocked, setUnlocked] = useState(null);
-  useEffect(() => {
-    isBookUnlocked()
-      .then(open => open || unlockBooksAutomatically())
-      .then(setUnlocked, () => setUnlocked(false));
-  }, []);
 
   useEffect(() => {
     const updateRoute = () => setRoute(readRoute());
     window.addEventListener('hashchange', updateRoute);
     return () => window.removeEventListener('hashchange', updateRoute);
   }, []);
+  // the catalog arrives after sign-in: read the route again so a book link opens once its book is known
+  useEffect(() => { setRoute(readRoute()); }, [version]);
 
   useEffect(() => {
     if (route.type === 'user' && route.page === 'library') lastLibraryRoute.current = location.hash;
@@ -60,14 +54,11 @@ function AppRoutes() {
     }
   }, [route, account?.id]);
 
+  if (account === undefined) return <LoadingScreen label="Opening your library..." />;
   if (!account || route.type === 'login') {
-    return <LoginPage />;
+    return <LoginPage blocked={blocked} />;
   }
-  if (account && (!account.enabled || isExpired(account))) {
-    return <div className="portal"><SiteHeader /><main className="user-main"><section className="portal-panel"><h1>Access unavailable</h1><p>This account is disabled or its access has expired. Please contact your administrator.</p><SignOut /></section></main></div>;
-  }
-  if (unlocked === null) return null;
-  if (!unlocked) return <BookUnlock onUnlocked={() => setUnlocked(true)} />;
+  if (!catalog) return <LoadingScreen label="Opening your library..." />;
   if (route.type === 'admin' || route.type === 'user') {
     if (account.role !== (route.type === 'admin' ? 'admin' : 'user')) {
       return <div className="portal"><main className="user-main"><section className="portal-panel"><h1>Choose your workspace</h1><p>This page belongs to a different account type.</p><a className="portal-primary" href={`#/${account.role === 'admin' ? 'admin' : 'user'}`}>Open my workspace</a> <SignOut /></section></main></div>;
@@ -76,8 +67,8 @@ function AppRoutes() {
       ? <AdminPortal page={route.page} segments={route.segments} onBookOpen={() => setIntroNext(true)} />
       : <UserPortal page={route.page} libraryRoute={route.segments} onBookOpen={() => setIntroNext(true)} />;
   }
-  if (account?.role === 'user' && route.book && !assignedBooks.some(book => book.id === route.book.id)) {
-    return <div className="portal"><SiteHeader /><main className="user-main"><section className="portal-panel"><h1>This book isn’t in your library yet</h1><p>Ask your administrator to add it to your library.</p><a className="portal-primary" href="#/user">Back to My Books</a></section></main></div>;
+  if (parts().book && !route.book) {
+    return <div className="portal"><SiteHeader /><main className="user-main"><section className="portal-panel"><h1>This book isn’t in your library yet</h1><p>Ask your administrator to add it to your library.</p><a className="portal-primary" href={account.role === 'admin' ? '#/admin' : '#/user'}>Back to My Books</a></section></main></div>;
   }
 
   if (route.type === 'reader') {
@@ -85,7 +76,7 @@ function AppRoutes() {
       <BookReader
         key={route.book.id}
         intro={introNext}
-        libraryHref={account.role === 'user' ? lastLibraryRoute.current : undefined}
+        libraryHref={account.role === 'user' ? bookLibraryHref(route.book.id) || lastLibraryRoute.current : sessionStorage.getItem('mg.admin-return') || '#/admin/books'}
         onIntroConsumed={() => setIntroNext(false)}
       />
     );
@@ -107,6 +98,18 @@ function AppRoutes() {
   return account.role === 'user'
     ? <UserPortal onBookOpen={() => setIntroNext(true)} />
     : <AdminPortal onBookOpen={() => setIntroNext(true)} />;
+}
+
+// "Back to Library" from a book: its own class, series and subject in Explore Books
+function bookLibraryHref(bookId) {
+  const place = learningBookMetadata[bookId];
+  return place && libraryLink(place.classId, place.seriesId, place.subjectId);
+}
+
+// the book named in the address, even when it is not in this account's library
+function parts() {
+  const value = location.hash.replace(/^#\/?/, '').split('/');
+  return { book: value[0] === 'book' && value[1] };
 }
 
 function readRoute() {

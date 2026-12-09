@@ -9,7 +9,12 @@ const projectRoot = dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   base: '/Maxford/',
   publicDir: false,
-  server: { watch: { ignored: [resolve(projectRoot, 'index.html').replace(/\\/g, '/'), '**/site-assets/**'] } },
+  // The backend (backend/, npm run dev there) answers /api on port 4000; the dev site runs on 5175 (APP_ORIGINS).
+  server: {
+    port: 5175, strictPort: true, host: '127.0.0.1',
+    proxy: { '/api': { target: 'http://127.0.0.1:4000', changeOrigin: false } },
+    watch: { ignored: [resolve(projectRoot, 'index.html').replace(/\\/g, '/'), '**/site-assets/**', '**/backend/**'] }
+  },
   optimizeDeps: { entries: ['app.html'], include: ['react', 'react-dom', 'react-dom/client', 'jszip', 'pdfjs-dist'] },
   plugins: [
     react(),
@@ -17,8 +22,10 @@ export default defineConfig({
       name: 'development-html-entry',
       configureServer(server) {
         // main/index.html is the published build. Development uses the source HTML.
-        server.middlewares.use((request, _response, next) => {
+        server.middlewares.use((request, response, next) => {
           const [path, query] = (request.url || '/').split('?');
+          // book pages only through /api/files, which checks the account's access
+          if (/\/books\/[^/]+\/p\d{3}\.jpg(\.enc)?$/i.test(path)) { response.statusCode = 404; response.end(); return; }
           if (['/', '/index.html', '/Maxford/', '/Maxford/index.html'].includes(path)) {
             request.url = `${path.startsWith('/Maxford/') ? '/Maxford' : ''}/app.html${query ? `?${query}` : ''}`;
           }
@@ -44,7 +51,8 @@ export default defineConfig({
           cpSync(source, resolve(outputDir, directory), {
             recursive: true,
             // Imported books use page JPEGs; keep large original PDFs local.
-            filter: path => directory !== 'books' || !/\.pdf$/i.test(path)
+            // and book pages, which the server sends through /api/files to accounts allowed to read them
+            filter: path => directory !== 'books' || !/(\.pdf|[\\/]p\d{3}\.jpg(\.enc)?)$/i.test(path)
           });
           }
         }
