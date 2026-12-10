@@ -4,10 +4,17 @@ import { createPool } from './db.js';
 
 const config = loadConfig();
 const pool = createPool(config.databaseUrl);
-await pool.query('SELECT 1').catch(error => {
-  console.error(`Cannot reach PostgreSQL (${error.message}). Start it with "npm run db:start" and run "npm run db:setup".`);
-  process.exit(1);
-});
+// Wait up to a minute for PostgreSQL: right after "npm run db:start" it accepts connections a few seconds late.
+for (let attempt = 1; ; attempt++) {
+  try { await pool.query('SELECT 1'); break; } catch (error) {
+    if (attempt >= 30) {
+      console.error(`Cannot reach PostgreSQL (${error.message}). Start it with "npm run db:start" and run "npm run db:setup".`);
+      process.exit(1);
+    }
+    if (attempt === 1) console.log('Waiting for PostgreSQL to start...');
+    await new Promise(resolve => setTimeout(resolve, 2000));
+  }
+}
 const { rows: [{ exists }] } = await pool.query("SELECT to_regclass('public.users') IS NOT NULL AS exists");
 if (!exists) {
   console.error('The database has no tables yet. Run "npm run db:setup" in backend/.');
