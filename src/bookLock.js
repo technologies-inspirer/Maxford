@@ -6,6 +6,21 @@ const DB = 'maxford-book-lock', STORE = 'keys';
 const base = import.meta.env.BASE_URL;
 const fromB64 = text => Uint8Array.from(atob(text), c => c.charCodeAt(0));
 
+// false: the plain pages (books/<id>/pNNN.jpg) are published, so the site opens them directly with no password and
+// no service worker. Set true (and run tools/lock_books.py, ignore pNNN.jpg again) to lock the books once more.
+export const BOOKS_LOCKED = false;
+
+// With the books unlocked: remove the page opener a browser kept from the locked site, so it stops answering for the
+// pages. Resolves true when this page was still controlled by it (the caller reloads once).
+export async function stopBookLock() {
+  if (!('serviceWorker' in navigator)) return false;
+  const registrations = await navigator.serviceWorker.getRegistrations();
+  const old = registrations.filter(registration => [registration.active, registration.waiting, registration.installing]
+    .some(worker => worker?.scriptURL.endsWith('/book-lock-sw.js')));
+  await Promise.all(old.map(registration => registration.unregister()));
+  return Boolean(navigator.serviceWorker.controller?.scriptURL.endsWith('/book-lock-sw.js'));
+}
+
 const db = () => new Promise((resolve, reject) => {
   const open = indexedDB.open(DB, 1);
   open.onupgradeneeded = () => open.result.createObjectStore(STORE);

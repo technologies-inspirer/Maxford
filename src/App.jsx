@@ -13,7 +13,7 @@ import { SignOut } from './portal/Shared.jsx';
 import { SiteHeader } from './components/SiteHeader.jsx';
 import { GlobalLoader } from './loading/LoadingScreen.jsx';
 import { BookUnlock } from './portal/BookUnlock.jsx';
-import { isBookUnlocked, unlockBooksAutomatically } from './bookLock.js';
+import { BOOKS_LOCKED, isBookUnlocked, unlockBooksAutomatically } from './bookLock.js';
 import './portal/portal.css';
 import './portal/mobile.css';
 
@@ -27,10 +27,11 @@ function AppRoutes() {
   const [introNext, setIntroNext] = useState(false);
   const cameFromReader = useRef(false);
   const lastLibraryRoute = useRef('#/user/library');
-  // the book pages are locked on the site; the site opens them by itself with the key from Cloudflare
-  // (src/bookLock.js), and asks for the book password only when that cannot be reached
-  const [unlocked, setUnlocked] = useState(null);
+  // When the book pages are locked (BOOKS_LOCKED in src/bookLock.js), the site opens them by itself with the key from
+  // Cloudflare, and asks for the book password only when that cannot be reached. Unlocked pages need neither.
+  const [unlocked, setUnlocked] = useState(BOOKS_LOCKED ? null : true);
   useEffect(() => {
+    if (!BOOKS_LOCKED) return;
     isBookUnlocked()
       .then(open => open || unlockBooksAutomatically())
       .then(setUnlocked, () => setUnlocked(false));
