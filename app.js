@@ -3093,7 +3093,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       frame,
       el('div', { class: 'video-cap' }, title, picks,
         el('small', {}, asFile
-          ? 'Opened as a file, so the video plays on YouTube. Open the site with start.bat to watch it here.'
+          ? 'Opened as a file, so the video plays on YouTube. Open the site with start-local.bat to watch it here.'
           : `Press ✕ to go back to page ${idx + 1}`)));
     // Closing puts the address back on the page, so the reader is exactly where they left.
     modal(card, () => { if (!readerBook) history.replaceState(null, '', link(r.book, R ? R.spread * 2 + 1 : r.page)); });
