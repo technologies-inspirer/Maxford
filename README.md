@@ -10,20 +10,18 @@ same activities as the earlier Play Group, Nursery and Prep books; their generat
 
 ## Run locally
 
-Install Node.js 22.13 or newer, then from this folder:
+The site needs the API and database in `backend/`. First-time setup (database, admin account) is in
+`backend/README.md`. After that, on Windows double-click `start-local.bat`: it starts the database, the API and
+the site, then opens http://127.0.0.1:5175/Maxford/app.html. Or run them by hand:
 
 ```sh
-npm install
-npm run dev
+cd backend && npm run db:start   # terminal 1
+cd backend && npm run dev        # terminal 2
+npm run dev                      # terminal 3, this folder
 ```
 
-Open http://localhost:5173/Maxford/ (the URL Vite prints). On Windows you can double-click `start.bat`.
+Sign in with the administrator made by `npm run admin:create`; schools are created in the admin portal.
 If PowerShell blocks `npm.ps1`, use `npm.cmd`.
-
-Demo sign in:
-
-- Admin: `admin@maxford.example` / `AdminDemo!2026`
-- Reader: `reader@maxford.example` / `ReaderDemo!2026`
 
 ## Check and build
 

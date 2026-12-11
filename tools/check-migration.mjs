@@ -29,6 +29,8 @@ const checkAsset = path => {
     return;
   }
   assert.ok(existsSync(resolve(root, relative)), `Missing source asset: ${relative}`);
+  // book pages (books/<id>/pNNN.jpg) stay out of the build: the API sends them through /api/files
+  if (/^books\/[^/]+\/p\d{3}\.jpg$/i.test(relative)) return;
   assert.ok(existsSync(resolve(root, 'dist', relative)), `Missing build asset: ${relative}`);
 };
 const inspect = value => {

@@ -1,25 +1,93 @@
-import { createContext, useContext, useEffect, useState, useSyncExternalStore } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { books } from '../data/books.js';
-import { availableBooks, createDemoStore } from './demoStore.js';
-import { series as originalSeries } from '../data/series.js';
+import { series } from '../data/series.js';
+import { get, onSessionLost, post, put, setCsrfToken } from '../api/client.js';
+import { applyCatalog, structureSubjects } from '../api/catalog.js';
+import { notify } from './Toasts.jsx';
 
-const DemoContext = createContext(null);
+// The signed-in account and its library, from the backend (backend/src). The name stays from the prototype so
+// every screen keeps reading it through useDemo().
+const AppContext = createContext(null);
+
 export function DemoProvider({ children }) {
+  const [user, setUser] = useState(undefined);          // undefined: still asking the server
+  const [blocked, setBlocked] = useState('');
+  const [catalog, setCatalog] = useState(null);
+  const [version, setVersion] = useState(0);
   const [bookDraft, setBookDraft] = useState(null);
   const [savedBookDraft, setSavedBookDraft] = useState(null);
-  const [store] = useState(() => {
-    let storage;
-    try { storage = window.localStorage; } catch { /* Browser storage may be disabled. */ }
-    return createDemoStore(books.map(book => book.id), storage);
-  });
-  const state = useSyncExternalStore(store.subscribe, store.snapshot);
-  const [, updateClock] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => updateClock(value => value + 1), 60000);
-    return () => clearInterval(timer);
+  const progressTimer = useRef(null);
+
+  const loadCatalog = useCallback(async () => {
+    const data = await get('/catalog');
+    applyCatalog(data);
+    setCatalog(data);
+    setVersion(value => value + 1);
+    return data;
   }, []);
-  const account = state.accounts.find(value => value.id === state.currentId) || null;
-  const series = [...originalSeries, ...state.customSeries.map(item => ({ ...item, of: () => false }))];
-  return <DemoContext.Provider value={{ ...state, series, store, account, bookDraft, setBookDraft, savedBookDraft, setSavedBookDraft, assignedBooks: availableBooks(account, books) }}>{children}</DemoContext.Provider>;
+
+  const startSession = useCallback(async session => {
+    setCsrfToken(session.csrfToken);
+    setUser(session.user);
+    setBlocked('');
+    try { await loadCatalog(); } catch (error) { notify(error.message, { type: 'error' }); }
+  }, [loadCatalog]);
+
+  useEffect(() => {
+    get('/auth/session').then(session => {
+      if (session.user) return startSession(session);
+      setBlocked(session.blocked || '');
+      setUser(null);
+    }).catch(() => setUser(null));
+    return onSessionLost(error => {
+      setUser(null);
+      setCatalog(null);
+      setBlocked(['ACCOUNT_DISABLED', 'ACCOUNT_EXPIRED'].includes(error.code) ? error.code : '');
+      notify(error.code === 'ACCOUNT_EXPIRED' ? 'This account’s access has expired.' : error.code === 'ACCOUNT_DISABLED' ? 'This account was disabled.' : 'You were signed out. Please sign in again.', { type: 'info' });
+    });
+  }, [startSession]);
+
+  const signIn = useCallback(async (email, password) => {
+    const session = await post('/auth/login', { email, password });
+    await startSession(session);
+    return session.user.role;
+  }, [startSession]);
+
+  const signOut = useCallback(async () => {
+    try { await post('/auth/logout', {}); } catch { /* already signed out */ }
+    setCsrfToken('');
+    setUser(null);
+    setCatalog(null);
+  }, []);
+
+  // The reading position, saved a moment after the page stops changing.
+  const rememberPosition = useCallback((bookId, page) => {
+    clearTimeout(progressTimer.current);
+    progressTimer.current = setTimeout(() => {
+      put('/progress', { bookId, page }).then(() => setCatalog(current => current && {
+        ...current, progress: [{ bookId, page, updatedAt: new Date().toISOString() }, ...current.progress.filter(item => item.bookId !== bookId)]
+      })).catch(() => {});
+    }, 800);
+  }, []);
+
+  const value = useMemo(() => {
+    const progress = {};
+    if (user && catalog?.progress?.[0]) progress[user.id] = catalog.progress[0];
+    return {
+      user, account: user || null, blocked, catalog, version, loadCatalog, signIn, signOut,
+      store: { signOut, rememberPosition },
+      series: [...series],
+      assignedBooks: catalog ? [...books] : [],
+      customSubjects: catalog ? structureSubjects(catalog) : [],
+      subjectAssignments: [],
+      libraryCards: catalog?.libraryCards || {},
+      progress,
+      bookDraft, setBookDraft, savedBookDraft, setSavedBookDraft
+    };
+  }, [user, blocked, catalog, version, bookDraft, savedBookDraft]);
+
+  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
-export const useDemo = () => useContext(DemoContext);
+
+export const useDemo = () => useContext(AppContext);
+export const useApp = useDemo;

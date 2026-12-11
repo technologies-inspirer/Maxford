@@ -1,0 +1,79 @@
+/* Parts of the portal added with the database: messages, form errors, checkbox lists, picture uploads and the
+   assignment pages. */
+
+/* messages in the top-right corner, each with a bar showing how long it stays */
+.toast-stack { position: fixed; top: 16px; right: 16px; z-index: 10000; display: grid; gap: 10px; width: min(380px, calc(100vw - 32px)); font-family: var(--ui, system-ui, sans-serif); pointer-events: none; }
+.toast-item { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: 10px; padding: 12px 12px 16px; border-radius: 12px; background: #fff; color: #17323a; border: 1px solid #d6e4de; box-shadow: 0 12px 30px rgba(10, 40, 40, .18); pointer-events: auto; animation: toast-in .25s ease-out; }
+.toast-item p { margin: 0; font-size: .9rem; line-height: 1.45; }
+.toast-item button { border: 0; background: none; font-size: 1.2rem; line-height: 1; cursor: pointer; color: inherit; padding: 2px 4px; }
+.toast-icon { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; font-weight: 900; font-size: .8rem; color: #fff; background: #2e8b6f; }
+.toast-item.error { border-color: #f1b8b0; } .toast-item.error .toast-icon { background: #c8402e; }
+.toast-item.info .toast-icon { background: #3a77b8; }
+.toast-progress { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: #2e8b6f; transform-origin: left; animation-name: toast-time; animation-timing-function: linear; animation-fill-mode: forwards; }
+.toast-item.error .toast-progress { background: #c8402e; } .toast-item.info .toast-progress { background: #3a77b8; }
+@keyframes toast-time { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-8px); } }
+
+/* fields marked with their error */
+.portal .field-error { display: block; color: #b3261e; font-size: .8rem; font-weight: 700; margin-top: 4px; }
+.portal .field-hint { display: block; color: var(--portal-muted); font-size: .78rem; margin-top: 4px; font-weight: 500; }
+.portal .has-error input, .portal .has-error select, .portal .has-error textarea, .portal [aria-invalid="true"] { border-color: #c8402e !important; box-shadow: 0 0 0 3px rgba(200, 64, 46, .14); }
+.portal .check-inline { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; margin: 6px 0; }
+.portal .check-inline input[type="number"] { width: 90px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--portal-border); }
+.portal .span-2 { grid-column: span 2; }
+.portal .danger { color: #b3261e; border-color: #e6b3ad; }
+.portal .portal-primary.danger { background: #c8402e; color: #fff; border-color: #c8402e; }
+.portal .portal-primary:disabled, .portal .portal-secondary:disabled { opacity: .5; cursor: not-allowed; }
+.portal .sticky-actions { position: sticky; bottom: 0; background: var(--portal-panel, #fff); padding: 12px 0; z-index: 2; }
+
+/* checkbox lists, one item under the other */
+.portal .check-list { border: 1px solid var(--portal-border); border-radius: 12px; padding: 10px 14px; margin: 12px 0; display: grid; gap: 2px; }
+.portal .check-list legend { font-weight: 800; padding: 0 6px; }
+.portal .check-list label { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 8px; cursor: pointer; }
+.portal .check-list label:hover { background: #f1f7f4; }
+.portal .check-list label.selected { background: #e8f5ef; }
+.portal .check-list label small { margin-left: auto; color: var(--portal-muted); font-size: .76rem; }
+.portal .check-list .check-list-all { border-bottom: 1px solid var(--portal-border); border-radius: 0; font-weight: 800; margin-bottom: 4px; }
+.portal .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.portal .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: #e8f5ef; border: 1px solid #b9dccd; font-size: .8rem; font-weight: 700; }
+.portal .chip small { background: #fff; border-radius: 999px; padding: 0 6px; font-size: .7rem; }
+.portal .series-badge { display: inline-block; padding: 0 6px; border-radius: 6px; background: #eef3fb; color: #2b4f7e; font-size: .72rem; font-weight: 700; }
+
+.portal .assign-layout { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(260px, 1fr); gap: 18px; align-items: start; }
+.portal .assign-panel, .portal .assign-saved { padding: 18px; }
+.portal .assign-saved-row { padding: 10px 0; border-bottom: 1px solid var(--portal-border); display: grid; gap: 6px; }
+.portal .assign-saved-row.current b { color: var(--portal-accent-text); }
+.portal .assign-new-subject { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--portal-border); display: grid; gap: 6px; }
+.portal .series-books-series { padding: 18px; margin-bottom: 18px; }
+.portal .series-books-class { padding: 12px 0; border-top: 1px solid var(--portal-border); }
+.portal .series-books-class h3 { margin: 0 0 8px; }
+.portal .series-books-subjects { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.portal .series-books-filter { max-width: 360px; }
+
+/* picture uploads */
+.portal .image-upload { position: relative; display: grid; justify-items: center; gap: 10px; padding: 14px; border: 1px dashed var(--portal-border); border-radius: 12px; background: #fbfdfc; }
+.portal .image-upload-preview { max-width: 100%; max-height: 220px; object-fit: contain; border-radius: 8px; }
+.portal .image-upload-empty { color: var(--portal-muted); font-size: .86rem; padding: 28px 0; }
+.portal .upload-progress, .upload-status .upload-progress { display: block; width: 100%; height: 8px; border-radius: 999px; background: #e3ece8; overflow: hidden; }
+.portal .upload-progress > span { display: block; height: 100%; background: #2e8b6f; transition: width .2s; }
+.portal .library-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
+.portal .library-card-item h3 { font-size: .95rem; margin-bottom: 6px; }
+.library-card-picture, .has-card-picture .library-class-art { background-size: cover !important; background-position: center !important; }
+
+/* school edit */
+.portal .school-device-limit { border: 1px solid var(--portal-border); border-radius: 12px; padding: 10px 14px; display: grid; gap: 4px; }
+.portal .school-content-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-bottom: 10px; }
+.portal .school-content-table { border: 0; padding: 0; margin: 0; }
+.portal .school-content-table:disabled { opacity: .5; }
+.portal .school-content-table table { width: 100%; border-collapse: collapse; }
+.portal .school-content-table th, .portal .school-content-table td { text-align: left; vertical-align: top; padding: 10px 8px; border-top: 1px solid var(--portal-border); }
+.portal .school-content-table th label { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
+.portal .school-all-content { padding: 10px 12px; border-radius: 10px; background: #f1f7f4; }
+.portal .school-session-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.portal .school-session-list li { display: grid; padding: 8px 10px; border-radius: 8px; background: #f6f9f8; font-size: .84rem; }
+.portal .school-session-list small { color: var(--portal-muted); }
+
+@media (max-width: 860px) {
+  .portal .assign-layout { grid-template-columns: 1fr; }
+  .portal .span-2 { grid-column: auto; }
+}

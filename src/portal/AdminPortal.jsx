@@ -1,44 +1,29 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useMobileLayout, usePortalDrawer } from './usePortalDrawer.js';
-import { books } from '../data/books.js';
-import { BookCollection } from './BookCollection.jsx';
 import { DemoNotice, Logo, Resources, SignOut } from './Shared.jsx';
 import { SchoolRegister } from './SchoolRegister.jsx';
 import { SchoolCreate, SchoolEdit } from './SchoolEdit.jsx';
 import { OrganizationProfile } from './OrganizationProfile.jsx';
 import { AdminDashboard } from './AdminDashboard.jsx';
 import { AddSeries } from './AddSeries.jsx';
-import { AddSubject } from './AddSubject.jsx';
-import { AssignSubjects } from './AssignSubjects.jsx';
-import { ClassesSubjects } from './ClassesSubjects.jsx';
+import { AssignClasses, AssignSubjects, SeriesBooks } from './AssignSubjects.jsx';
+import { LibraryCards } from './LibraryCards.jsx';
 import { LoadingScreen } from '../loading/LoadingScreen.jsx';
-const PdfAuthoring = lazy(() => import('../authoring/PdfAuthoring.jsx'));
+const BookManager = lazy(() => import('../authoring/BookManager.jsx'));
 
-const existingLinks = [['overview', 'Dashboard', '◫'], ['schools', 'School Register', '♙'], ['books', 'Series & Books', '▤'], ['pdf-activities', 'PDF & Activities', '▤'], ['resources', 'Resources', '◇'], ['profile', 'My Profile', '○']];
-const placeholderLinks = [
-  ['series', 'Add New Series', '▤'],
-  ['subjects-books', 'Add New Subject', '▤'],
-  ['assign-subject-to-classes', 'Assign Subject to Classes', '▧'],
-  ['smart-board-data', 'Smart Board Data', '□'],
-  ['tutorial-management', 'Tutorial Management', '▷'],
-  ['settings', 'Settings', '⚙'],
-  ['resource-materials', 'Resource Materials', '◇'],
-  ['course-tutorials', 'Course Tutorials', '▷'],
-  ['data-clone', 'Data Clone', '▣']
-];
-const linksById = new Map([...existingLinks, ...placeholderLinks].map(link => [link[0], link]));
-linksById.set('classes-subjects', ['classes-subjects', 'Classes & Subjects', '▦']);
 const links = [
-  'overview',
-  'classes-subjects',
-  'schools',
-  'books',
-  'series',
-  'subjects-books',
-  'assign-subject-to-classes',
-  'pdf-activities',
-  'profile'
-].map(id => linksById.get(id));
+  ['overview', 'Dashboard', '◫'],
+  ['schools', 'School Register', '♙'],
+  ['series', 'Add Series', '▤'],
+  ['assign-classes', 'Assign Classes', '▦'],
+  ['assign-subjects', 'Assign Subjects', '▧'],
+  ['books', 'Series & Books', '▤'],
+  ['pdf-activities', 'PDF & Activities', '✎'],
+  ['library-cards', 'Library Cards', '▣'],
+  ['profile', 'My Profile', '○']
+];
+// older addresses still open their page
+const ALIASES = { dashboard: 'overview', users: 'schools', 'classes-subjects': 'books', 'subjects-books': 'assign-subjects', 'assign-subject-to-classes': 'assign-subjects' };
 
 export function AdminPortal({ page = 'overview', segments = [], onBookOpen }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -47,9 +32,11 @@ export function AdminPortal({ page = 'overview', segments = [], onBookOpen }) {
   const closeMenu = useCallback(() => setMenuOpen(false), []);
   usePortalDrawer({ open: menuOpen, mobile, sidebarRef, closeRef, toggleRef, onClose: closeMenu });
   useEffect(closeMenu, [page, segments.join('/'), closeMenu]);
-  const currentPage = page === 'dashboard' ? 'overview' : page === 'users' ? 'schools' : page;
+  const currentPage = ALIASES[page] || page;
   const selected = links.some(([id]) => id === currentPage) ? currentPage : 'overview';
-  const isPlaceholder = !['series', 'subjects-books', 'assign-subject-to-classes'].includes(selected) && placeholderLinks.some(([id]) => id === selected);
+  const isPlaceholder = false;
+  // "Back to Library" from a book opened here returns to this page
+  useEffect(() => { if (['books', 'pdf-activities'].includes(selected)) sessionStorage.setItem('mg.admin-return', location.hash); }, [selected, segments.join('/')]);
 
   return (
     <div className="portal admin-shell">
@@ -73,7 +60,7 @@ export function AdminPortal({ page = 'overview', segments = [], onBookOpen }) {
           <SignOut />
         </nav>
         <div className="sidebar-foot">
-          <span className="portal-pill">Frontend prototype</span>
+          <span className="portal-pill">Publisher workspace</span>
           <p>Small steps.<br />Wonderful discoveries.</p>
           <a href="#/admin/books">Book collection &#8599;</a>
         </div>
@@ -89,28 +76,18 @@ export function AdminPortal({ page = 'overview', segments = [], onBookOpen }) {
           {isPlaceholder ? <span>Maxford Global</span> : (
             <>
               <span>Maxford Global <span aria-hidden="true">/</span> {links.find(([id]) => id === selected)[1]}</span>
-              <span className="portal-pill">Sample workspace</span>
             </>
           )}
         </div>
         <main className="admin-main" id="admin-main" tabIndex="-1" key={selected}>
           {selected === 'overview' && <AdminDashboard />}
-          {selected === 'classes-subjects' && <ClassesSubjects />}
           {selected === 'schools' && (segments[0] === 'add' ? <SchoolCreate /> : segments[0] === 'edit' ? <SchoolEdit id={segments[1]} /> : <SchoolRegister />)}
           {selected === 'series' && <AddSeries />}
-          {selected === 'subjects-books' && <AddSubject />}
-          {selected === 'assign-subject-to-classes' && <AssignSubjects />}
-          {selected === 'pdf-activities' && <Suspense fallback={<LoadingScreen label="Opening PDF editor..." />}><PdfAuthoring /></Suspense>}
-          {selected === 'books' && (
-            <>
-              <div className="portal-page-heading">
-                <div><p className="portal-eyebrow">The original collection</p><h1>Series &amp; Books</h1></div>
-                <span className="portal-pill">{books.length} existing books</span>
-              </div>
-              <p className="portal-muted">Explore the publisher&rsquo;s collection. Book files and activity data stay unchanged.</p>
-              <BookCollection books={books} onBookOpen={onBookOpen} dropdownNavigation />
-            </>
-          )}
+          {selected === 'assign-classes' && <AssignClasses />}
+          {selected === 'assign-subjects' && <AssignSubjects />}
+          {selected === 'pdf-activities' && <Suspense fallback={<LoadingScreen label="Opening PDF & Activities..." />}><BookManager segments={segments} onBookOpen={onBookOpen} /></Suspense>}
+          {selected === 'books' && <SeriesBooks onBookOpen={onBookOpen} />}
+          {selected === 'library-cards' && <LibraryCards />}
           {selected === 'resources' && <Resources />}
           {selected === 'profile' && <OrganizationProfile />}
         </main>

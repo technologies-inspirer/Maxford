@@ -245,8 +245,10 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       if (ink) node.append(el('img', { class: 'ink', src: ink, alt: '' }));
       if (traced) node.append(el('img', { class: 'ink-letters', src: traced, alt: '' }));
       if (pg.qr) node.append(videoButton(book, idx, live));
-      // Touch and hear (English 3+ for now): touching a picture says its name (books/say-words-maxford.js)
-      if (live) (window.BOOK_SAY_WORDS?.[book.id]?.[idx + 1] || []).forEach(t => node.append(sayButton(t)));
+      // QR codes the admin marked in the Edit workspace: each opens its own list of videos
+      (pg.qrRegions || []).forEach(q => node.append(qrRegionButton(q, live)));
+      // Touch and hear: touching a picture says its name (books/say-words-maxford.js, and the admin's audio areas)
+      if (live) [...(window.BOOK_SAY_WORDS?.[book.id]?.[idx + 1] || []), ...(pg.say || [])].forEach(t => node.append(sayButton(t)));
       (pg.acts || []).forEach(a => {
         if (a.type === 'game') node.append(gameButton(book, idx, a, live));
         if (a.type === 'story' || a.type === 'videos') node.append(storyButton(book, idx, a, live));
@@ -275,21 +277,44 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
   }
 
   // A picture on the page that says its name when touched (an invisible button over it, glowing when touched).
+  // t: { name, x, y, w, h, lang?, audio? }; with audio (an uploaded recording) the recording plays instead of the voice
+  let sayClip = null;
   function sayButton(t) {
-    const name = t.name[0].toUpperCase() + t.name.slice(1);
+    const words = String(t.name || '');
+    const name = words ? words[0].toUpperCase() + words.slice(1) : 'Listen';
     const hot = el('button', { class: 'say-hot', style: `left:${t.x}%;top:${t.y}%;width:${t.w}%;height:${t.h}%`, 'aria-label': `Say ${name}` });
     hot.addEventListener('click', e => {
       e.stopPropagation();
       if (editMode) return;
       hot.classList.remove('said'); void hot.offsetWidth; hot.classList.add('said');
-      speak('', name + '.', null, el('div'));
+      if (t.audio) {
+        stopSpeak();
+        sayClip?.pause();
+        sayClip = new Audio(t.audio);
+        sayClip.play().catch(() => toast('This recording could not be played.'));
+        return;
+      }
+      if (words) speak('', /[.!?۔؟]$/.test(name) ? name : name + (t.lang === 'ur' ? '۔' : '.'), null, el('div'));
     });
     return hot;
   }
 
+  // A QR code printed on the page (marked by the admin): touching it, or its button, opens the videos.
+  function qrRegionButton(q, live) {
+    const [x, y, w, h] = q.box;
+    const hot = el('button', { class: 'vid-hot', style: `left:${x}%;top:${y}%;width:${w}%;height:${h}%`, title: q.title || 'Watch the video' });
+    const pos = x + w + 20 < 100 ? `left:${x + w + 1.2}%;top:${y + h / 2}%` : `left:${x + w / 2}%;top:${y + h + 2.4}%`;
+    const btn = el('button', { class: 'watch-btn' + (x + w + 20 < 100 ? '' : ' under'), style: pos, html: I.play + '<span>Watch this</span>' });
+    const frag = document.createDocumentFragment();
+    frag.append(hot, btn);
+    if (live) [hot, btn].forEach(b => b.addEventListener('click', e => { e.stopPropagation(); if (!editMode) openVideos(q.title || 'Watch this', q.videos); }));
+    return frag;
+  }
+
   function storyButton(book, idx, a, live) {
     // (the publisher's video buttons look like Stemford English 3+'s: the same .story-btn)
-    const btn = el('button', { class: 'story-btn', style: `left:${a.button.x}%;top:${a.button.y}%`,
+    const colours = a.colors && /^#[0-9a-f]{6}$/i.test(a.colors.bg || '') && /^#[0-9a-f]{6}$/i.test(a.colors.fg || '') ? `;background:${a.colors.bg};color:${a.colors.fg}` : '';
+    const btn = el('button', { class: 'story-btn', style: `left:${a.button.x}%;top:${a.button.y}%${colours}`,
       'aria-label': a.type === 'videos' ? `Watch: ${a.title || a.label}` : null, html: `<b>${a.icon || '📖'}</b><span>${a.label || 'Story time'}</span>` });
     if (live) btn.addEventListener('click', e => { e.stopPropagation(); if (!editMode) a.type === 'videos' ? openVideos(a.title, a.videos) : openStory(book, idx, a); });
     return btn;
@@ -3068,7 +3093,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       frame,
       el('div', { class: 'video-cap' }, title, picks,
         el('small', {}, asFile
-          ? 'Opened as a file, so the video plays on YouTube. Open the site with start.bat to watch it here.'
+          ? 'Opened as a file, so the video plays on YouTube. Open the site with start-local.bat to watch it here.'
           : `Press ✕ to go back to page ${idx + 1}`)));
     // Closing puts the address back on the page, so the reader is exactly where they left.
     modal(card, () => { if (!readerBook) history.replaceState(null, '', link(r.book, R ? R.spread * 2 + 1 : r.page)); });
