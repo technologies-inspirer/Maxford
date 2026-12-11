@@ -50,6 +50,8 @@ function Switch-To($folder) {
   Stop-Service MaxfordApp -ErrorAction SilentlyContinue
   if (Test-Path $current) { [IO.Directory]::Delete($current) }     # removes the junction only, never its target
   New-Item -ItemType Junction -Path $current -Target $folder | Out-Null
+  # the app runs as LocalService and must be able to read the junction itself, not only its target
+  icacls $current /grant '*S-1-5-19:(RX)' /L | Out-Null
   Start-Service MaxfordApp
 }
 
