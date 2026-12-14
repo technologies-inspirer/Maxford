@@ -115,9 +115,41 @@
   "19": [
    {
     "type": "videos",
+    "label": "Story",
+    "icon": "📖",
+    "title": "Story",
+    "videos": [
+     {
+      "title": "Story",
+      "src": "https://youtu.be/oOr756WMLv4"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 20.5
+    }
+   },
+   {
+    "type": "videos",
+    "label": "Phonic Poem",
+    "icon": "🎵",
+    "title": "Phonic Poem",
+    "videos": [
+     {
+      "title": "Phonic Poem",
+      "src": "https://youtu.be/kE1SAkRu2p8"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 25.0
+    }
+   },
+   {
+    "type": "videos",
     "label": "Vocabulary",
     "icon": "🔤",
-    "title": "Letter Cc Vocabulary for Kids | C Words | ABC Learning",
+    "title": "Vocabulary",
     "videos": [
      {
       "title": "Vocabulary",
@@ -126,7 +158,7 @@
     ],
     "button": {
      "x": 68,
-     "y": 20.5
+     "y": 29.5
     }
    }
   ],
@@ -183,9 +215,41 @@
   "31": [
    {
     "type": "videos",
+    "label": "Story",
+    "icon": "📖",
+    "title": "Story",
+    "videos": [
+     {
+      "title": "Story",
+      "src": "https://youtu.be/iODZeJuzN7U"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 20.5
+    }
+   },
+   {
+    "type": "videos",
+    "label": "Phonic Poem",
+    "icon": "🎵",
+    "title": "Phonic Poem",
+    "videos": [
+     {
+      "title": "Phonic Poem",
+      "src": "https://youtu.be/NRBjkiC76pk"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 25.0
+    }
+   },
+   {
+    "type": "videos",
     "label": "Vocabulary",
     "icon": "🔤",
-    "title": "Letter Ee Vocabulary for Kids | E Words | ABC Learning",
+    "title": "Vocabulary",
     "videos": [
      {
       "title": "Vocabulary",
@@ -194,16 +258,48 @@
     ],
     "button": {
      "x": 68,
-     "y": 20.5
+     "y": 29.5
     }
    }
   ],
   "35": [
    {
     "type": "videos",
+    "label": "Story",
+    "icon": "📖",
+    "title": "Story",
+    "videos": [
+     {
+      "title": "Story",
+      "src": "https://youtu.be/M0WKuiR3CUU"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 20.5
+    }
+   },
+   {
+    "type": "videos",
+    "label": "Phonic Poem",
+    "icon": "🎵",
+    "title": "Phonic Poem",
+    "videos": [
+     {
+      "title": "Phonic Poem",
+      "src": "https://youtu.be/ls-anJy9TF4"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 25.0
+    }
+   },
+   {
+    "type": "videos",
     "label": "Vocabulary",
     "icon": "🔤",
-    "title": "Letter Ff Vocabulary for Kids | F Words | ABC Learning",
+    "title": "Vocabulary",
     "videos": [
      {
       "title": "Vocabulary",
@@ -212,7 +308,175 @@
     ],
     "button": {
      "x": 68,
+     "y": 29.5
+    }
+   }
+  ],
+  "39": [
+   {
+    "type": "videos",
+    "label": "Story",
+    "icon": "📖",
+    "title": "Story",
+    "videos": [
+     {
+      "title": "Story",
+      "src": "https://youtu.be/zY9AQf7ERr4"
+     }
+    ],
+    "button": {
+     "x": 68,
      "y": 20.5
+    }
+   },
+   {
+    "type": "videos",
+    "label": "Phonic Poem",
+    "icon": "🎵",
+    "title": "Phonic Poem",
+    "videos": [
+     {
+      "title": "Phonic Poem",
+      "src": "https://youtu.be/gKNNzLpCyMs"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 25.0
+    }
+   },
+   {
+    "type": "videos",
+    "label": "Vocabulary",
+    "icon": "🔤",
+    "title": "Vocabulary",
+    "videos": [
+     {
+      "title": "Vocabulary",
+      "src": "https://youtu.be/gVi1HXAeOEE"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 29.5
+    }
+   }
+  ],
+  "43": [
+   {
+    "type": "videos",
+    "label": "Story",
+    "icon": "📖",
+    "title": "Story",
+    "videos": [
+     {
+      "title": "Story",
+      "src": "https://youtu.be/TlxoMbLEy5Y"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 20.5
+    }
+   },
+   {
+    "type": "videos",
+    "label": "Phonic Poem",
+    "icon": "🎵",
+    "title": "Phonic Poem",
+    "videos": [
+     {
+      "title": "Phonic Poem",
+      "src": "https://youtu.be/75jlks2bKyw"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 25.0
+    }
+   },
+   {
+    "type": "videos",
+    "label": "Vocabulary",
+    "icon": "🔤",
+    "title": "Vocabulary",
+    "videos": [
+     {
+      "title": "Vocabulary",
+      "src": "https://youtu.be/QMBD_ultREY"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 29.5
+    }
+   }
+  ],
+  "49": [
+   {
+    "type": "videos",
+    "label": "Story",
+    "icon": "📖",
+    "title": "Story",
+    "videos": [
+     {
+      "title": "Story",
+      "src": "https://youtu.be/yxa04D9xV-w"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 20.5
+    }
+   },
+   {
+    "type": "videos",
+    "label": "Phonic Poem",
+    "icon": "🎵",
+    "title": "Phonic Poem",
+    "videos": [
+     {
+      "title": "Phonic Poem",
+      "src": "https://youtu.be/WzjLC8kBGhk"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 25.0
+    }
+   },
+   {
+    "type": "videos",
+    "label": "Vocabulary",
+    "icon": "🔤",
+    "title": "Vocabulary",
+    "videos": [
+     {
+      "title": "Vocabulary",
+      "src": "https://youtu.be/2Np2TGUqrpU"
+     }
+    ],
+    "button": {
+     "x": 68,
+     "y": 29.5
+    }
+   }
+  ],
+  "22": [
+   {
+    "type": "videos",
+    "label": "Activities",
+    "icon": "🎨",
+    "title": "Activities",
+    "videos": [
+     {
+      "title": "Activities",
+      "src": "https://youtu.be/8NPAemhTFJ8"
+     }
+    ],
+    "button": {
+     "x": 3,
+     "y": 1.5
     }
    }
   ],
@@ -275,7 +539,7 @@
     "type": "videos",
     "label": "Activities",
     "icon": "🎨",
-    "title": "Letter Ee Activities for Kids | Fun ABC Learning",
+    "title": "Activities",
     "videos": [
      {
       "title": "Activities",
@@ -293,11 +557,65 @@
     "type": "videos",
     "label": "Activities",
     "icon": "🎨",
-    "title": "Letter Ff Activities for Kids | Fun ABC Learning",
+    "title": "Activities",
     "videos": [
      {
       "title": "Activities",
       "src": "https://youtu.be/Wy5iQaUzYTg"
+     }
+    ],
+    "button": {
+     "x": 3,
+     "y": 1.5
+    }
+   }
+  ],
+  "42": [
+   {
+    "type": "videos",
+    "label": "Activities",
+    "icon": "🎨",
+    "title": "Activities",
+    "videos": [
+     {
+      "title": "Activities",
+      "src": "https://youtu.be/HY4g2Ftmago"
+     }
+    ],
+    "button": {
+     "x": 3,
+     "y": 1.5
+    }
+   }
+  ],
+  "46": [
+   {
+    "type": "videos",
+    "label": "Activities",
+    "icon": "🎨",
+    "title": "Activities",
+    "videos": [
+     {
+      "title": "Activities",
+      "src": "https://youtu.be/IH9WBiJ3bFg"
+     }
+    ],
+    "button": {
+     "x": 3,
+     "y": 1.5
+    }
+   }
+  ],
+  "52": [
+   {
+    "type": "videos",
+    "label": "Activities",
+    "icon": "🎨",
+    "title": "Activities",
+    "videos": [
+     {
+      "title": "Activities",
+      "src": "https://youtu.be/piIWWmPSkmw"
      }
     ],
     "button": {
@@ -3248,6 +3566,18 @@
   "36": {
    "title": "How to write f",
    "src": "https://youtu.be/uU9D3_mcYd8"
+  },
+  "40": {
+   "title": "How to write g",
+   "src": "https://youtu.be/VylX6uQHmHY"
+  },
+  "44": {
+   "title": "How to write h",
+   "src": "https://youtu.be/CfFP-RogkPE"
+  },
+  "50": {
+   "title": "How to write i",
+   "src": "https://youtu.be/7p_icee_YG4"
   }
  }
 });

@@ -85,12 +85,29 @@ window.PDF_BOOKS = [
     ],
     "videos": [
      {
+      "id": "oOr756WMLv4",
+      "title": "Letter C Story",
+      "label": "Story"
+     },
+     {
       "id": "TVFrzvQfVyQ",
-      "title": "Letter Cc Vocabulary for Kids | C Words | ABC Learning"
+      "title": "Letter C Vocabulary",
+      "label": "Vocabulary"
+     },
+     {
+      "id": "kE1SAkRu2p8",
+      "title": "Letter C Phonic Poem",
+      "label": "Phonic Poem"
      },
      {
       "id": "YgMHpZ8qTrE",
-      "title": "Letter Cc Formation for Kids | Writing & Tracing Practice"
+      "title": "Letter C Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "8NPAemhTFJ8",
+      "title": "Letter C Activities",
+      "label": "Activities"
      }
     ],
     "title": "C (3 plus)"
@@ -141,16 +158,29 @@ window.PDF_BOOKS = [
     ],
     "videos": [
      {
+      "id": "iODZeJuzN7U",
+      "title": "Letter E Story",
+      "label": "Story"
+     },
+     {
       "id": "pGg_nI6EwhM",
-      "title": "Letter Ee Vocabulary for Kids | E Words | ABC Learning"
+      "title": "Letter E Vocabulary",
+      "label": "Vocabulary"
+     },
+     {
+      "id": "NRBjkiC76pk",
+      "title": "Letter E Phonic Poem",
+      "label": "Phonic Poem"
      },
      {
       "id": "lmdMBhfL9w0",
-      "title": "Letter Ee Formation for Kids | Writing & Tracing Practice"
+      "title": "Letter E Formation",
+      "label": "Formation"
      },
      {
       "id": "AVedaIp1SUI",
-      "title": "Letter Ee Activities for Kids | Fun ABC Learning"
+      "title": "Letter E Activities",
+      "label": "Activities"
      }
     ],
     "title": "E (3 plus)"
@@ -165,19 +195,143 @@ window.PDF_BOOKS = [
     ],
     "videos": [
      {
+      "id": "M0WKuiR3CUU",
+      "title": "Letter F Story",
+      "label": "Story"
+     },
+     {
       "id": "ubTDaEf2yvQ",
-      "title": "Letter Ff Vocabulary for Kids | F Words | ABC Learning"
+      "title": "Letter F Vocabulary",
+      "label": "Vocabulary"
+     },
+     {
+      "id": "ls-anJy9TF4",
+      "title": "Letter F Phonic Poem",
+      "label": "Phonic Poem"
      },
      {
       "id": "uU9D3_mcYd8",
-      "title": "Letter Ff Formation for Kids | Writing & Tracing Practice"
+      "title": "Letter F Formation",
+      "label": "Formation"
      },
      {
       "id": "Wy5iQaUzYTg",
-      "title": "Letter Ff Activities for Kids | Fun ABC Learning"
+      "title": "Letter F Activities",
+      "label": "Activities"
      }
     ],
     "title": "F (3 plus)"
+   },
+   "39": {
+    "url": "https://o2o.to/i/UC5EWPNM3OGK",
+    "box": [
+     86.1,
+     10.4,
+     5.7,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "zY9AQf7ERr4",
+      "title": "Letter G Story",
+      "label": "Story"
+     },
+     {
+      "id": "gVi1HXAeOEE",
+      "title": "Letter G Vocabulary",
+      "label": "Vocabulary"
+     },
+     {
+      "id": "gKNNzLpCyMs",
+      "title": "Letter G Phonic Poem",
+      "label": "Phonic Poem"
+     },
+     {
+      "id": "VylX6uQHmHY",
+      "title": "Letter G Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "HY4g2Ftmago",
+      "title": "Letter G Activities",
+      "label": "Activities"
+     }
+    ],
+    "title": ""
+   },
+   "43": {
+    "url": "https://o2o.to/i/O0JM7DL2YSQ4",
+    "box": [
+     86.1,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "TlxoMbLEy5Y",
+      "title": "Letter H Story",
+      "label": "Story"
+     },
+     {
+      "id": "QMBD_ultREY",
+      "title": "Letter H Vocabulary",
+      "label": "Vocabulary"
+     },
+     {
+      "id": "75jlks2bKyw",
+      "title": "Letter H Phonic Poem",
+      "label": "Phonic Poem"
+     },
+     {
+      "id": "CfFP-RogkPE",
+      "title": "Letter H Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "IH9WBiJ3bFg",
+      "title": "Letter H Activities",
+      "label": "Activities"
+     }
+    ],
+    "title": ""
+   },
+   "49": {
+    "url": "https://o2o.to/i/FGK2VA973PXJ",
+    "box": [
+     86.1,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "yxa04D9xV-w",
+      "title": "Letter I Story",
+      "label": "Story"
+     },
+     {
+      "id": "2Np2TGUqrpU",
+      "title": "Letter I Vocabulary",
+      "label": "Vocabulary"
+     },
+     {
+      "id": "WzjLC8kBGhk",
+      "title": "Letter I Phonic Poem",
+      "label": "Phonic Poem"
+     },
+     {
+      "id": "7p_icee_YG4",
+      "title": "Letter I Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "piIWWmPSkmw",
+      "title": "Letter I Activities",
+      "label": "Activities"
+     }
+    ],
+    "title": ""
    }
   }
  },
@@ -1713,6 +1867,11 @@ window.PDF_BOOKS = [
       "id": "mKJzu7NEkRM",
       "title": "Number 6 Teacher's Guide",
       "label": "Teacher's Guide"
+     },
+     {
+      "id": "l-FRZZeA0D0",
+      "title": "Number 6 Parent's Guide",
+      "label": "Parent's Guide"
      }
     ]
    },
@@ -1877,6 +2036,109 @@ window.PDF_BOOKS = [
      {
       "id": "-AiAJLHfUcY",
       "title": "Tall, Taller, Tallest | Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "29": {
+    "url": "https://o2o.to/i/DQMA2L1BYFEX",
+    "box": [
+     86.2,
+     10.3,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "ozeVdxxSzMY",
+      "title": "Number 10 Story",
+      "label": "Story"
+     },
+     {
+      "id": "PSLEy6e0dF0",
+      "title": "Number 10 Objects",
+      "label": "Objects"
+     },
+     {
+      "id": "TgjsmHK8uS4",
+      "title": "Number 10 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "M6BF0m_dUNc",
+      "title": "Number 10 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "-21Ery56uqs",
+      "title": "Number 10 Parent's Guide",
+      "label": "Parent's Guide"
+     },
+     {
+      "id": "V6m0pnevF_g",
+      "title": "Number 10 Review",
+      "label": "Review"
+     }
+    ]
+   },
+   "37": {
+    "url": "https://o2o.to/i/Y23LI5BR7UMV",
+    "box": [
+     84.4,
+     11.6,
+     5.7,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "np5IYhjYiVQ",
+      "title": "Before, After and Between Lesson",
+      "label": "Lesson"
+     },
+     {
+      "id": "-gHGYBZZ6fg",
+      "title": "Before, After and Between Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "5A9oHGpW2Z8",
+      "title": "Before, After and Between Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "45": {
+    "url": "https://o2o.to/i/J0UEO9WT2NC1",
+    "box": [
+     86.2,
+     10.3,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "W33_KVakoqg",
+      "title": "Number 11 Story",
+      "label": "Story"
+     },
+     {
+      "id": "Jjd4M9fHAec",
+      "title": "Number 11 Objects",
+      "label": "Objects"
+     },
+     {
+      "id": "gFSZ81YwN60",
+      "title": "Number 11 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "pV1yNnc_PUQ",
+      "title": "Number 11 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "S8jSlxHLF-M",
+      "title": "Number 11 Parent's Guide",
       "label": "Parent's Guide"
      }
     ]
