@@ -308,7 +308,7 @@ function outlinedStrokeFills({ w, h, data }, { x, y, width, height }, strokes, c
   }
   if (!region) return [];
   const { interior, radius } = region;
-  const filled = spread(interior, bw, bh, radius);
+  const filled = fillSmallHoles(spread(interior, bw, bh, radius), bw, bh);
   const owners = new Uint8Array(filled.length);
   if (strokes.length > 1) {
     for (let p = 0; p < filled.length; p++) {
@@ -332,8 +332,45 @@ function outlinedStrokeFills({ w, h, data }, { x, y, width, height }, strokes, c
     const context = canvas.getContext('2d'), rgba = context.createImageData(bw, bh);
     for (let p = 0; p < filled.length; p++) if (filled[p] && owners[p] === index) rgba.data[p * 4 + 3] = 255;
     context.putImageData(rgba, 0, 0);
-    return { box, src: canvas.toDataURL() };
+    return { box, src: softEdge(canvas) };
   });
+}
+
+// The printed arrows and numbered start circles sit inside the outline and are not part of the "inside": they
+// would stay as holes in the colour. Holes much smaller than a digit are filled; a digit's own counter
+// (the middle of 0, 6, 8, 9) is bigger than that and stays open.
+function fillSmallHoles(filled, bw, bh) {
+  const limit = bw * bh * .01, seen = new Uint8Array(filled.length), out = filled.slice();
+  for (let seed = 0; seed < filled.length; seed++) {
+    if (filled[seed] || seen[seed]) continue;
+    const points = [seed];
+    seen[seed] = 1;
+    let touchesEdge = false;
+    for (let j = 0; j < points.length; j++) {
+      const p = points[j], col = p % bw;
+      if (!col || col === bw - 1 || p < bw || p >= filled.length - bw) touchesEdge = true;
+      for (const k of [col ? p - 1 : -1, col + 1 < bw ? p + 1 : -1, p - bw, p + bw]) {
+        if (k < 0 || k >= filled.length || filled[k] || seen[k]) continue;
+        seen[k] = 1;
+        points.push(k);
+      }
+    }
+    if (!touchesEdge && points.length < limit) for (const p of points) out[p] = 1;
+  }
+  return out;
+}
+
+// The colour's edge, softened by a pixel so that a finger-traced digit looks smooth, not cut with scissors.
+function softEdge(canvas) {
+  const grown = document.createElement('canvas'), out = document.createElement('canvas');
+  grown.width = out.width = canvas.width; grown.height = out.height = canvas.height;
+  // grown by two pixels first: no pale halo along the printed line, and no hairline where two strokes meet
+  const g = grown.getContext('2d');
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1], [2, 0], [-2, 0], [0, 2], [0, -2], [0, 0]]) g.drawImage(canvas, dx, dy);
+  const context = out.getContext('2d');
+  context.filter = 'blur(.6px)';
+  context.drawImage(grown, 0, 0);
+  return out.toDataURL();
 }
 
 function enclosedStrokeRegion(border, bw, bh, strokes, left, top, radius) {

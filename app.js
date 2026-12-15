@@ -2184,6 +2184,8 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         const list = PRAISE[lang];
         speak('', list[Math.floor(Math.random() * list.length)], null, said);
       }
+      // the next stroke or letter gets its ring and its hint pencil (up() has nothing left to do: painting is over)
+      if (!cheered) scheduleHint(1500);
     }
 
     // The letter to do next (the picked one, or the first not done yet) has a ring round its dot.

@@ -21,7 +21,7 @@
     "videos": [
      {
       "title": "Story",
-      "src": "https://youtu.be/2QoinivfMZw"
+      "src": "https://youtu.be/bxvuYCjD6Yg"
      }
     ],
     "button": {
