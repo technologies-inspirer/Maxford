@@ -6,8 +6,12 @@ export const resourceLinks = [
   { id: 'school-management', title: 'School & Parent Portal', description: 'Sign in to manage your school.', action: 'Enter Portal', url: 'https://aims.inspirertechnologies.com/' }
 ];
 
+// Maxford's own folder (daily lesson plans, syllabus breakdowns and flashcards of 3+, 4+ and 5+): one shared
+// folder for every class, with a subfolder for each class inside it.
+const maxfordFolder = 'https://www.dropbox.com/scl/fo/xhgefb64av4ayym27733p/AP7Zmrx3L7c-VPunn8J9Q5Q?rlkey=eaegi4p3vy5szjg75ftegcekd&st=dts3euvg&dl=0';
+
 export const classResourceLinks = [
-  { id: 'play-group', title: 'Play Group', url: 'https://www.dropbox.com/scl/fo/62sfycvibp2t432er2110/AKaGPxV9ycEwohnOePhsWEs?rlkey=xex7azbbjeuqxqav3g7jvwmpt&st=u0ddkc79&dl=0' },
-  { id: 'nursery', title: 'Nursery', url: 'https://www.dropbox.com/scl/fo/lk6pr0kh69kqlk3ny1la4/AL71TuGhizQ0A35Tov4C7jM?rlkey=211gy1rqz4pq1bcnu2fd5txcf&st=ra208gxq&dl=0' },
-  { id: 'prep', title: 'Prep', url: 'https://www.dropbox.com/scl/fo/tpe4hxd2lnuhrgmwtihcm/AIPo0FgsRMND6nOIYMoH38Y?rlkey=97rij0cefn3lnpogmp3jt22et&st=yqbufcij&dl=0' }
+  { id: 'play-group', title: 'Play Group', url: maxfordFolder },
+  { id: 'nursery', title: 'Nursery', url: maxfordFolder },
+  { id: 'prep', title: 'Prep', url: maxfordFolder }
 ];
