@@ -4,7 +4,7 @@ import { FieldErrors, badRequest, conflict, notFound } from '../errors.js';
 import { hashPassword } from '../security/passwords.js';
 import { ACTIVE_SESSION, revokeUserSessions } from '../security/sessions.js';
 import { schoolProfileJson } from './catalog.js';
-import { EMAIL, UUID, checkPassword, parseDeviceLimit, parseExpiry, parseLimit, parseModules, parseSchoolProfile, requireBody, text } from '../validation.js';
+import { EMAIL, UUID, checkSchoolPassword, parseDeviceLimit, parseExpiry, parseLimit, parseModules, parseSchoolProfile, requireBody, text } from '../validation.js';
 import { COUNTRIES, provincesOf, citiesOf } from '../../../src/data/locations.js';
 
 const ACCOUNT_SELECT = `
@@ -109,7 +109,7 @@ export function adminAccountRoutes({ pool }) {
     const errors = new FieldErrors();
     const profile = parseSchoolProfile(body, errors);
     const account = parseAccountFields(body, errors);
-    checkPassword(errors, 'password', body.password);
+    checkSchoolPassword(errors, 'password', body.password);
     errors.throwIfAny();
     const passwordHash = await hashPassword(body.password);
     const id = await transaction(pool, async client => {
@@ -175,7 +175,7 @@ export function adminAccountRoutes({ pool }) {
   router.put('/accounts/:id/password', async (request, response) => {
     if (!UUID.test(request.params.id)) throw notFound('Account not found.');
     const errors = new FieldErrors();
-    checkPassword(errors, 'password', requireBody(request.body).password);
+    checkSchoolPassword(errors, 'password', requireBody(request.body).password);
     errors.throwIfAny();
     const hash = await hashPassword(request.body.password);
     await transaction(pool, async client => {
@@ -239,7 +239,7 @@ export function adminAccountRoutes({ pool }) {
       if (!name) throw badRequest(`Row ${row}: enter the school name.`);
       if (!EMAIL.test(email) || seen.has(email)) throw badRequest(`Row ${row}: the username must be a valid email used once.`);
       if (!province) throw badRequest(`Row ${row}: “${city}” is not a city in the list. Use a city name such as Lahore or Karachi.`);
-      if (typeof school.password !== 'string' || school.password.length < 8 || school.password.length > 200) throw badRequest(`Row ${row}: the password needs at least 8 characters.`);
+      if (typeof school.password !== 'string' || school.password.length < 4 || school.password.length > 200) throw badRequest(`Row ${row}: the password needs at least 4 characters.`);
       seen.add(email);
       prepared.push({ email, name, address, country, province, city: citiesOf(country, province).find(value => value.toLowerCase() === city.toLowerCase()), password: school.password });
     });

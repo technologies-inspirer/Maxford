@@ -32,6 +32,7 @@ export function ProfilePage() {
   }
   const fieldError = key => errors[key] && <small className="field-error">{errors[key]}</small>;
 
+  const minimum = account.role === 'admin' ? 8 : 4;
   return <><div className="portal-page-heading"><div><p className="portal-eyebrow">Your account</p><h1>My Profile</h1></div><span className="portal-pill">{account.role === 'admin' ? 'Administrator' : 'School account'}</span></div>
     <div className="profile-grid">
       <section className="portal-panel"><h2>Your details</h2>
@@ -44,8 +45,8 @@ export function ProfilePage() {
       <section className="portal-panel"><h2>Change password</h2><p className="portal-muted">Changing it signs out your other devices.</p>
         <form onSubmit={changePassword} noValidate>
           <div className={errors.currentPassword ? 'has-error' : ''}><PasswordField id="profile-current-password" label="Current password" value={current} onChange={setCurrent} autoComplete="current-password" minLength={1} />{fieldError('currentPassword')}</div>
-          <div className={errors.newPassword ? 'has-error' : ''}><PasswordField id="profile-new-password" label="New password (at least 8 characters)" value={next} onChange={setNext} />{fieldError('newPassword')}</div>
-          <div className={errors.confirm ? 'has-error' : ''}><PasswordField id="profile-confirm-password" label="Confirm new password" value={confirm} onChange={setConfirm} />{fieldError('confirm')}</div>
+          <div className={errors.newPassword ? 'has-error' : ''}><PasswordField id="profile-new-password" label={`New password (at least ${minimum} characters)`} value={next} onChange={setNext} minLength={minimum} />{fieldError('newPassword')}</div>
+          <div className={errors.confirm ? 'has-error' : ''}><PasswordField id="profile-confirm-password" label="Confirm new password" value={confirm} onChange={setConfirm} minLength={minimum} />{fieldError('confirm')}</div>
           <button className="portal-primary" disabled={!!busy || !current || !next}>{busy === 'password' ? 'Saving…' : 'Change password'}</button>
         </form>
       </section>

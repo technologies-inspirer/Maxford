@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { ApiError, FieldErrors, badRequest } from '../errors.js';
 import { decoyHash, hashPassword, verifyPassword } from '../security/passwords.js';
 import { COOKIE, accountBlocked, blockedError, cookieOptions, createSession, requireUser, revokeSession, revokeUserSessions } from '../security/sessions.js';
-import { EMAIL, checkPassword, requireBody, text } from '../validation.js';
+import { EMAIL, checkPassword, checkSchoolPassword, requireBody, text } from '../validation.js';
 
 // Failed sign-ins allowed in WINDOW: per email address and per IP address.
 const WINDOW_MINUTES = 15, PER_EMAIL = 5, PER_IP = 30;
@@ -62,7 +62,7 @@ export function authRoutes({ pool, config }) {
     const body = requireBody(request.body);
     const errors = new FieldErrors();
     if (typeof body.currentPassword !== 'string' || !body.currentPassword) errors.add('currentPassword', 'Enter your current password.');
-    checkPassword(errors, 'newPassword', body.newPassword);
+    (request.user.role === 'admin' ? checkPassword : checkSchoolPassword)(errors, 'newPassword', body.newPassword);
     errors.throwIfAny();
     const { rows: [user] } = await pool.query('SELECT password_hash FROM users WHERE id = $1', [request.user.id]);
     if (!user || !(await verifyPassword(body.currentPassword, user.password_hash))) throw badRequest('Your current password is incorrect.', { currentPassword: 'This is not your current password.' });

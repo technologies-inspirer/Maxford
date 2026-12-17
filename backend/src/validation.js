@@ -17,6 +17,12 @@ export function checkPassword(errors, field, value) {
   else if (value.length > 200) errors.add(field, 'Use at most 200 characters.');
 }
 
+// School accounts may use shorter passwords than administrators (8 characters, checkPassword).
+export function checkSchoolPassword(errors, field, value) {
+  if (typeof value !== 'string' || value.length < 4) errors.add(field, 'Use at least 4 characters.');
+  else if (value.length > 200) errors.add(field, 'Use at most 200 characters.');
+}
+
 // datetime-local text from the form ('2027-06-30T23:59') with the browser's offset in minutes, or an ISO time.
 export function parseExpiry(errors, value, offsetMinutes) {
   if (value === null || value === undefined || value === '') return null;

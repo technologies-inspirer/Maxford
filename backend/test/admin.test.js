@@ -64,7 +64,10 @@ test('a password reset by the admin signs the school out', async () => {
   const { data: { id } } = await newSchool({ email: 'reset@test.pk' });
   const a = t.client();
   await a.login('reset@test.pk', 'school-pass-1');
-  assert.equal((await admin.put(`/api/admin/accounts/${id}/password`, { password: 'short' })).status, 400);
+  assert.equal((await admin.put(`/api/admin/accounts/${id}/password`, { password: '123' })).status, 400);
+  assert.equal((await admin.put(`/api/admin/accounts/${id}/password`, { password: '1234' })).status, 200);
+  assert.equal((await t.client().login('reset@test.pk', '1234')).status, 200);
+  await a.login('reset@test.pk', '1234');
   assert.equal((await admin.put(`/api/admin/accounts/${id}/password`, { password: 'brand-new-pass' })).status, 200);
   assert.equal((await a.get('/api/auth/session')).data.user, null);
   assert.equal((await t.client().login('reset@test.pk', 'brand-new-pass')).status, 200);

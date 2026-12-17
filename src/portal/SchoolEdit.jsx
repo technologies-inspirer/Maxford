@@ -56,7 +56,7 @@ function ProfileForm({ values, onChange, errors, creating, password, setPassword
       <h2 id="school-account-title">Sign-in and access</h2>
       <div className="school-edit-grid">
         <Field label="Login Email *" error={errors.email} hint="The school signs in with this email.">{input('email', { type: 'email', maxLength: 200, required: true, autoComplete: 'off' })}</Field>
-        {creating && <div className={errors.password ? 'has-error' : ''}><PasswordField id="school-password" label="Password *" value={password} onChange={setPassword} />{errors.password && <small className="field-error">{errors.password}</small>}</div>}
+        {creating && <div className={errors.password ? 'has-error' : ''}><PasswordField id="school-password" label="Password *" value={password} onChange={setPassword} minLength={4} />{errors.password && <small className="field-error">{errors.password}</small>}</div>}
         <Field label="Expiry date and time (optional)" error={errors.expiresAt} hint="Leave empty for no expiry. Uses this device’s local time.">{input('expiresAt', { type: 'datetime-local' })}</Field>
         <fieldset className={`school-device-limit${errors.deviceLimit ? ' has-error' : ''}`}><legend>Device limit</legend>
           <label className="check-inline"><input type="radio" name="device-limit" checked={!limited} onChange={() => set({ deviceLimit: 'unlimited' })} />Unlimited</label>
@@ -116,8 +116,8 @@ export function PasswordReset({ id, onDone }) {
     finally { setBusy(false); }
   }
   return <form onSubmit={save} className="school-password-form" noValidate>
-    <div className={error ? 'has-error' : ''}><PasswordField id={`reset-password-${id}`} label="New password" value={password} onChange={value => { setPassword(value); setError(''); }} />{error && <small className="field-error">{error}</small>}</div>
-    <p className="portal-muted small">At least 8 characters. Every device signed in with this account is signed out.</p>
+    <div className={error ? 'has-error' : ''}><PasswordField id={`reset-password-${id}`} label="New password" value={password} onChange={value => { setPassword(value); setError(''); }} minLength={4} />{error && <small className="field-error">{error}</small>}</div>
+    <p className="portal-muted small">At least 4 characters. Every device signed in with this account is signed out.</p>
     <div className="portal-actions"><button type="button" className="portal-secondary" onClick={() => { setPassword(''); setError(''); onDone?.(); }}>Cancel</button><button className="portal-primary" disabled={busy || !password}>{busy ? 'Saving…' : 'Save Password'}</button></div>
   </form>;
 }
