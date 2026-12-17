@@ -1677,6 +1677,64 @@ window.PDF_BOOKS = [
      }
     ],
     "title": "Letter of Sound Bb"
+   },
+   "14": {
+    "url": "https://o2o.to/i/7YFVQ8DWJIM3",
+    "box": [
+     86.2,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "JKzMkhn4HP0",
+      "title": "Story of Letter Cc for Kids | Alphabet Learning"
+     },
+     {
+      "id": "Fg5C4xSP1jE",
+      "title": "Letter Cc Vocabulary for Kids | C Words & Phonics"
+     },
+     {
+      "id": "u5cs_BhsAnc",
+      "title": "Letter Cc Formation for Kids | Learn to Write Capital C & Small c"
+     },
+     {
+      "id": "cbqtqtyh660",
+      "title": "Animals for Kids | Learn Animal Names"
+     }
+    ]
+   },
+   "18": {
+    "url": "https://o2o.to/i/EXRLPDBUOI7Q",
+    "box": [
+     86.2,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "Gcda5NmSg48",
+      "title": "Story of Letter Dd for Kids | Alphabet Learning"
+     },
+     {
+      "id": "wQ6lTCL1SQU",
+      "title": "Letter Dd Vocabulary for Kids | D Words & Phonics"
+     },
+     {
+      "id": "t_ArnmdwfpI",
+      "title": "Phonics of Letters Cc & Dd for Kids | Learn C and D Sounds"
+     },
+     {
+      "id": "wq7WiFVuiAs",
+      "title": "Review of Letters Aa Bb Cc Dd"
+     },
+     {
+      "id": "lr9pb_BTrNU",
+      "title": "Opposite Words and Action Words"
+     }
+    ]
    }
   }
  },
