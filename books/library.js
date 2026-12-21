@@ -3387,8 +3387,14 @@ window.PDF_BOOKS = [
       "title": "Urdu Letter Suad (ص) | Teaching Guide for Teachers"
      },
      {
-      "id": "lLbbBqBfMYg",
-      "title": "Urdu Qaida | Suad (ص) Words & Writing Practice"
+      "id": "phgwjNiX8Y4",
+      "title": "Urdu Letter Suad (ص) Writing Practice for Kids",
+      "label": "لکھائی حرف ص سے"
+     },
+     {
+      "id": "-UkWGgtqYlM",
+      "title": "Urdu Letter Suad (ص) for Parents | Teach Urdu at Home",
+      "label": "حرف ص برائے والدین"
      }
     ],
     "title": "21"
@@ -3411,16 +3417,8 @@ window.PDF_BOOKS = [
       "title": "Urdu Letter Zuad (ض) Words for Kids | Learn Urdu"
      },
      {
-      "id": "phgwjNiX8Y4",
-      "title": "Urdu Qaida | Zuad (ض) Writing Practice for Kids"
-     },
-     {
       "id": "j7ngm0nKrlk",
       "title": "Urdu Letter Zuad (ض) | Teaching Guide for Teachers"
-     },
-     {
-      "id": "-UkWGgtqYlM",
-      "title": "Urdu Letter Suaad (ص) for Parents | Teach Urdu at Home"
      }
     ],
     "title": "22"
