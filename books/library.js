@@ -2506,6 +2506,207 @@ window.PDF_BOOKS = [
       "label": "Review"
      }
     ]
+   },
+   "57": {
+    "url": "https://o2o.to/i/YNHUG789EQ2Z",
+    "box": [
+     84.4,
+     11.6,
+     5.7,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "MgoHA6bMABc",
+      "title": "Comparison of Length Lesson",
+      "label": "Lesson"
+     },
+     {
+      "id": "bo0NMv6om90",
+      "title": "Comparison of Length Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "3jhJyZPROas",
+      "title": "Comparison of Length Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "59": {
+    "url": "https://o2o.to/i/TD20BQYP654X",
+    "box": [
+     86.2,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "ShXj6vgEBw4",
+      "title": "Number 16 Story",
+      "label": "Story"
+     },
+     {
+      "id": "toWP7jm-IaA",
+      "title": "Number 16 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "ctNjPJhS1-c",
+      "title": "Number 16 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "lI_7UgIpicY",
+      "title": "Number 16 Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "61": {
+    "url": "https://o2o.to/i/0OWZYG732PAM",
+    "box": [
+     86.1,
+     10.3,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "sBm8Ttqy4hw",
+      "title": "Number 17 Story",
+      "label": "Story"
+     },
+     {
+      "id": "bigj-lYNuZs",
+      "title": "Number 17 Objects",
+      "label": "Objects"
+     },
+     {
+      "id": "-u6wIUxGGso",
+      "title": "Number 17 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "IJ4gdlG_j2o",
+      "title": "Number 17 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "C4kV3A0kBTU",
+      "title": "Number 17 Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "63": {
+    "url": "https://o2o.to/i/14PGUNRID0Q8",
+    "box": [
+     86.1,
+     10.3,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "mGG9v2nWCK0",
+      "title": "Number 18 Story",
+      "label": "Story"
+     },
+     {
+      "id": "DvlNl5u4NFw",
+      "title": "Number 18 Objects",
+      "label": "Objects"
+     },
+     {
+      "id": "xA8D6kzRQZc",
+      "title": "Number 18 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "E9sbaY3j2ys",
+      "title": "Number 18 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "8y7QnkUmDh0",
+      "title": "Number 18 Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "65": {
+    "url": "https://o2o.to/i/EJW4P7NRLAKD",
+    "box": [
+     86.2,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "RY-CLFHnED0",
+      "title": "Number 19 Story",
+      "label": "Story"
+     },
+     {
+      "id": "2A2h1jFT3dw",
+      "title": "Number 19 Objects",
+      "label": "Objects"
+     },
+     {
+      "id": "09-159rfihs",
+      "title": "Number 19 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "5vsj7CpTsc8",
+      "title": "Number 19 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "iZMPbKQHkaI",
+      "title": "Number 19 Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "67": {
+    "url": "https://o2o.to/i/ANDEOJV7BPKW",
+    "box": [
+     86.2,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "YuT0EXmTjkE",
+      "title": "Number 20 Story",
+      "label": "Story"
+     },
+     {
+      "id": "7ow3CNBf13w",
+      "title": "Number 20 Objects",
+      "label": "Objects"
+     },
+     {
+      "id": "9sIbKTRVvLk",
+      "title": "Number 20 Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "SlED4QHFSCs",
+      "title": "Number 20 Teacher's Guide",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "smtvTq0jN3M",
+      "title": "Number 20 Parent's Guide",
+      "label": "Parent's Guide"
+     }
+    ]
    }
   }
  },
