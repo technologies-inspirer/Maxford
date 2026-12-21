@@ -12,7 +12,8 @@ export function serializeBook(book, pages = null) {
     rtl: book.rtl, ratio: book.ratio, cover: coverUrl(book), customCover: !!book.cover_asset_id,
     pageCount: pages ? pages.length : book.page_count ?? undefined,
     updatedAt: book.updated_at, publishedAt: book.published_at,
-    ...(pages ? { pages: pages.map(page => ({
+    demo: book.page_limit != null,
+    ...(pages ? { pages: pages.map(page => book.page_limit != null && page.position > book.page_limit ? { id: page.id, position: page.position, locked: true } : ({
       id: page.id, position: page.position, url: pageUrl(book.id, page), thumb: thumbUrl(book.id, page),
       width: page.width, height: page.height, text: page.text, overlays: page.overlays
     })) } : {})

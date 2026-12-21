@@ -12,10 +12,14 @@ const bundled = new Map(books.map(book => [book.id, book]));
 const COLOURS = [['#ffbf47', '#17323a'], ['#7cc6fe', '#123047'], ['#9be29b', '#173a1d'], ['#f7a8c8', '#3a1730'], ['#c7b5ff', '#24174a']];
 const assetUrl = id => `/api/files/assets/${id}`;
 
+// A page a demo account may not open: a notice in its place, with nothing to tap on it.
+const LOCKED_PAGE = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="750" height="1000" viewBox="0 0 750 1000"><rect width="750" height="1000" fill="#f4f1ea"/><g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle" fill="#17323a"><text x="375" y="430" font-size="90">&#128274;</text><text x="375" y="525" font-size="40" font-weight="700">This page is in the full book</text><text x="375" y="585" font-size="28">Contact Maxford Global to open every page.</text></g></svg>');
+
 const replaceAll = (list, items) => { list.splice(0, list.length, ...items); };
 
 function readerPages(catalogPages, original) {
   return catalogPages.map((page, index) => {
+    if (page.locked) return { img: LOCKED_PAGE, locked: true, acts: [], zones: [], qrRegions: [], say: [] };
     const own = original?.pages[index] || {};
     const reader = overlaysForReader(page.overlays || [], assetUrl);
     return {

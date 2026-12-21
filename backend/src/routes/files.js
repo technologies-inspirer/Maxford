@@ -2,7 +2,7 @@ import { createDecipheriv, createHash } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { Router } from 'express';
-import { readableBook, readableBy } from '../access.js';
+import { pageLimit, readableBook, readableBy } from '../access.js';
 import { notFound } from '../errors.js';
 import { requireUser } from '../security/sessions.js';
 import { ID, UUID } from '../validation.js';
@@ -51,6 +51,7 @@ export function fileRoutes({ pool, config }) {
     if (!ID.test(bookId) || !Number.isInteger(position) || position < 1) throw notFound();
     const book = await readableBook(pool, request.user.id, bookId);
     if (!book) throw notFound('This book is not in your library.');
+    if (book.page_limit != null && position > book.page_limit) throw notFound('This page is in the full book, not in the demo.');
     const { rows: [page] } = await pool.query('SELECT source_page, asset_id, thumb_asset_id FROM book_pages WHERE book_id = $1 AND position = $2', [bookId, position]);
     if (!page) throw notFound('This page does not exist.');
     return { book, page, kind };
@@ -98,7 +99,8 @@ export function fileRoutes({ pool, config }) {
          OR EXISTS (SELECT 1 FROM school_profiles s WHERE s.logo_asset_id = a.id AND s.user_id = $1)
          OR EXISTS (SELECT 1 FROM app_settings st WHERE st.key = 'organization' AND a.id::text IN (st.value->>'logoAssetId', st.value->>'letterHeadAssetId'))
          OR EXISTS (SELECT 1 FROM book_pages p JOIN books b ON b.id = p.book_id
-                     WHERE p.overlays @> jsonb_build_array(jsonb_build_object('assetId', a.id::text)) AND ${readableBy('$1')}))`,
+                     WHERE p.overlays @> jsonb_build_array(jsonb_build_object('assetId', a.id::text)) AND ${readableBy('$1')}
+                       AND p.position <= COALESCE(${pageLimit('$1')}, p.position)))`,
       [request.user.id, id]);
     if (!visible) throw notFound('This file is not available to your account.');
     await sendAsset(request, response, id);

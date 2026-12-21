@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { allowedStructure, readableBy, readableBook } from '../access.js';
+import { allowedStructure, pageLimit, readableBy, readableBook } from '../access.js';
 import { assetUrl, booksWithPages } from '../books.js';
 import { FieldErrors, notFound } from '../errors.js';
 import { requireUser } from '../security/sessions.js';
@@ -24,7 +24,7 @@ export function catalogRoutes({ pool, config }) {
       pool.query('SELECT id, name, description, is_original FROM series ORDER BY is_original DESC, lower(name)'),
       pool.query('SELECT id, name FROM classes ORDER BY sort'),
       pool.query('SELECT id, name, rtl FROM subjects ORDER BY lower(name)'),
-      pool.query(`SELECT b.* FROM books b WHERE ${readableBy('$1')} ${admin ? '' : "AND b.status = 'published'"} ORDER BY b.class_id, b.subject_id, lower(b.title)`, [user.id]),
+      pool.query(`SELECT b.*, ${pageLimit('$1')} AS page_limit FROM books b WHERE ${readableBy('$1')} ${admin ? '' : "AND b.status = 'published'"} ORDER BY b.class_id, b.subject_id, lower(b.title)`, [user.id]),
       pool.query('SELECT kind, key, asset_id FROM library_cards'),
       pool.query('SELECT book_id, page, updated_at FROM reading_progress WHERE user_id = $1 ORDER BY updated_at DESC', [user.id])
     ]);

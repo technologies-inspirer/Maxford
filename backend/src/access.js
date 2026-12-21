@@ -16,8 +16,16 @@ export function readableBy(userParam, b = 'b') {
   )`;
 }
 
+// How many pages of book alias `b` the account may open: NULL for the whole book, a number when the book's
+// series/class/subject was given to the account as a demo. Admins and "all content" accounts are never limited.
+export function pageLimit(userParam, b = 'b') {
+  return `(SELECT du.demo_pages FROM users du JOIN account_content dc ON dc.user_id = du.id
+    WHERE du.id = ${userParam} AND du.role <> 'admin' AND NOT du.all_content AND dc.demo
+      AND dc.series_id = ${b}.series_id AND dc.class_id = ${b}.class_id AND dc.subject_id = ${b}.subject_id)`;
+}
+
 export async function readableBook(db, userId, bookId) {
-  const { rows: [book] } = await db.query(`SELECT b.* FROM books b WHERE b.id = $2 AND ${readableBy('$1')}`, [userId, bookId]);
+  const { rows: [book] } = await db.query(`SELECT b.*, ${pageLimit('$1')} AS page_limit FROM books b WHERE b.id = $2 AND ${readableBy('$1')}`, [userId, bookId]);
   return book || null;
 }
 

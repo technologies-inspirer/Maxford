@@ -23,7 +23,10 @@ const requestOf = values => ({
   expiresAt: values.expiresAt || null,
   timezoneOffset: timezoneOffsetOf(values.expiresAt)
 });
-const contentOf = account => ({ allContent: !!account.allContent, keys: (account.content || []).map(item => `${item.seriesId}/${item.classId}/${item.subjectId}`) });
+const keyOf = item => `${item.seriesId}/${item.classId}/${item.subjectId}`;
+const contentOf = account => ({ allContent: !!account.allContent, keys: (account.content || []).map(keyOf),
+  demo: (account.content || []).filter(item => item.demo).map(keyOf), demoPages: String(account.demoPages || 12) });
+const sameKeys = (a, b) => a.length === b.length && a.every(key => b.includes(key));
 
 // The school's profile, principal/contact and account settings (email, status, expiry, devices, modules).
 function ProfileForm({ values, onChange, errors, creating, password, setPassword }) {
@@ -87,6 +90,7 @@ function ContentForm({ structure, value, onChange }) {
   return <div className="school-content">
     <label className="check-inline school-all-content"><input type="checkbox" checked={value.allContent} onChange={event => onChange({ ...value, allContent: event.target.checked })} /><span><b>All content</b> — every published book, including series and classes added later</span></label>
     <fieldset disabled={value.allContent} className="school-content-table">
+      <label className="portal-field school-demo-pages">Demo pages<input type="number" min="1" max="500" step="1" value={value.demoPages} onChange={event => onChange({ ...value, demoPages: event.target.value })} /><small className="field-hint">A subject marked Demo opens only this many pages from the start of each book.</small></label>
       <div className="school-content-tools">
         <label className="portal-field">Filter by series<select value={seriesFilter} onChange={event => setSeriesFilter(event.target.value)}><option value="">All series</option>{structure.series.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
         <button type="button" className="portal-secondary" onClick={() => toggle(allKeys, true)}>Select all shown</button>
@@ -98,13 +102,16 @@ function ContentForm({ structure, value, onChange }) {
         return <tr key={row.id}><th scope="row"><label><input type="checkbox" checked={all} ref={node => { if (node) node.indeterminate = some; }} onChange={event => toggle(keys, event.target.checked)} />{row.name}</label></th>
           <td><div className="school-edit-subjects">{row.options.map(option => {
             const on = value.keys.includes(option.key);
-            return <label key={option.key} className={on ? 'selected' : ''}><input type="checkbox" checked={on} onChange={event => toggle([option.key], event.target.checked)} /><span><bdi>{subjectName.get(option.subjectId)}</bdi> <span className="series-badge">{seriesName.get(option.seriesId)}</span></span></label>;
+            const demo = value.demo.includes(option.key);
+            return <span className="school-subject-choice" key={option.key}><label className={on ? 'selected' : ''}><input type="checkbox" checked={on} onChange={event => toggle([option.key], event.target.checked)} /><span><bdi>{subjectName.get(option.subjectId)}</bdi> <span className="series-badge">{seriesName.get(option.seriesId)}</span></span></label>
+              {on && <label className={demo ? 'selected' : ''}><input type="checkbox" checked={demo} aria-label={`${row.name} ${subjectName.get(option.subjectId)} demo only`} onChange={event => onChange({ ...value, demo: event.target.checked ? [...value.demo, option.key] : value.demo.filter(key => key !== option.key) })} /><span>Demo</span></label>}</span>;
           })}</div></td></tr>;
       })}</tbody></table> : <p className="portal-muted">No subjects are assigned to classes yet. Use Assign Classes and Assign Subjects first.</p>}
     </fieldset>
   </div>;
 }
-const itemsOf = keys => keys.map(key => { const [seriesId, classId, subjectId] = key.split('/'); return { seriesId, classId, subjectId }; });
+const itemsOf = ({ keys, demo }) => keys.map(key => { const [seriesId, classId, subjectId] = key.split('/'); return { seriesId, classId, subjectId, demo: demo.includes(key) }; });
+const contentRequest = content => ({ allContent: content.allContent, demoPages: Number(content.demoPages) });
 
 export function PasswordReset({ id, onDone }) {
   const [password, setPassword] = useState(''), [error, setError] = useState(''), [busy, setBusy] = useState(false);
@@ -168,7 +175,8 @@ export function SchoolEdit({ id }) {
   if (missing) return <div className="school-edit-page"><a className="school-back" href="#/admin/schools" aria-label="Back to School Register">&#8592;</a><section className="portal-empty"><h1>School not found</h1><p>It may have been removed. Return to School Register.</p><a href="#/admin/schools" className="portal-primary">School Register</a></section></div>;
   if (!account || !structure || !profile || !content) return <p className="portal-muted" role="status">Loading school…</p>;
   const profileChanged = JSON.stringify(profile) !== JSON.stringify(savedProfile);
-  const contentChanged = content.allContent !== savedContent.allContent || content.keys.length !== savedContent.keys.length || content.keys.some(key => !savedContent.keys.includes(key));
+  const contentChanged = content.allContent !== savedContent.allContent || content.demoPages !== savedContent.demoPages || !sameKeys(content.keys, savedContent.keys)
+    || !sameKeys(content.demo.filter(key => content.keys.includes(key)), savedContent.demo);
 
   async function saveProfile(event) {
     event.preventDefault();
@@ -179,7 +187,7 @@ export function SchoolEdit({ id }) {
   }
   async function saveContent() {
     setBusy('content');
-    try { await put(`/admin/accounts/${account.id}/content`, { allContent: content.allContent, items: itemsOf(content.keys) }); notify('Allowed content saved.'); await load(); }
+    try { await put(`/admin/accounts/${account.id}/content`, { ...contentRequest(content), items: itemsOf(content) }); notify('Allowed content saved.'); await load(); }
     catch (error) { notifyError(error); }
     finally { setBusy(''); }
   }
@@ -210,13 +218,13 @@ export function SchoolEdit({ id }) {
 export function SchoolCreate() {
   const { structure } = useAccountData(null);
   const [profile, setProfile] = useState(emptyProfile), [password, setPassword] = useState('');
-  const [content, setContent] = useState({ allContent: true, keys: [] });
+  const [content, setContent] = useState({ allContent: true, keys: [], demo: [], demoPages: '12' });
   const [errors, setErrors] = useState({}), [busy, setBusy] = useState(false);
   async function save(event) {
     event.preventDefault();
     setBusy(true); setErrors({});
     try {
-      const created = await post('/admin/accounts', { ...requestOf(profile), password, allContent: content.allContent, content: itemsOf(content.keys) });
+      const created = await post('/admin/accounts', { ...requestOf(profile), password, ...contentRequest(content), content: itemsOf(content) });
       notify(`${profile.schoolName} saved.`);
       location.hash = `#/admin/schools/edit/${created.id}`;
     } catch (error) {

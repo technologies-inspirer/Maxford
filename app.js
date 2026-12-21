@@ -227,6 +227,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       setPageImage(img, book, pg);
       node.append(img);
     }
+    if (pg.locked) return node;   // outside a demo: the notice picture only
     if (pg.html) node.append(el('div', { class: 'page-html', html: pg.html }));
     if (readerBook && live) {
       node.addEventListener('pointerdown', () => selectReaderPage(idx + 1), true);
@@ -1409,7 +1410,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
   }
 
   function openFocus(book, idx, fromEl, writeNow = false) {
-    if (focusEl || R?.busy) return;
+    if (focusEl || R?.busy || pageOf(book, idx)?.locked) return;
     stopSpeak(); closeMenu();
     const pg = pageOf(book, idx), ratio = book.ratio || 0.75;
     const patternQuestions = (pg.acts || []).filter(q => q.trace === 'pattern');
@@ -2392,10 +2393,12 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     editMode = false;
     const spreads = Math.ceil(book.pages.length / 2);
     const ratio = book.ratio || 0.75;
+    // (a demo account keeps every letter in the side rails, but opens the lessons and rhymes of its open pages only)
+    const open = item => !book.pages[item.page - 1]?.locked;
     const lessons = !readerBook ? englishLessons(book) : [];
-    const rhymes = !readerBook ? bookRhymes(book) : [];
+    const rhymes = !readerBook ? bookRhymes(book).filter(open) : [];
     const urduDock = !!book.rtl;   // an Urdu book: its rhyme list is in Urdu
-    let currentLesson = lessons[0];
+    let currentLesson = lessons.find(open);
     const lessonView = el('section', { class: 'english-lesson', hidden: true, 'aria-label': 'Letter learning' });
     const letterButtons = [];
     const stopLessonVideo = () => lessonView.querySelectorAll('iframe').forEach(frame => frame.remove());
@@ -2475,7 +2478,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       () => Object.assign(brush, previousBrush));
     }
     function selectLesson(lesson, fromHistory = false) {
-      if (R?.busy) return;
+      if (R?.busy || !lesson || !open(lesson)) return;
       if (editMode) { editMode = false; root.classList.remove('edit'); editBtn.classList.remove('on'); }
       show(Math.floor((lesson.page - 1) / 2));
       currentLesson = lesson;
@@ -2570,7 +2573,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
     };
     const englishLayout = lessons.length && el('div', { class: 'english-reader-layout' }, firstRail,
       el('div', { class: 'english-reader-center' }, stage, lessonView,
-        el('div', { class: 'english-reader-dock', role: 'toolbar', 'aria-label': urduDock ? 'حروف کی سرگرمیاں' : 'Letter activities', dir: urduDock ? 'rtl' : null, lang: urduDock ? 'ur' : null },
+        currentLesson && el('div', { class: 'english-reader-dock', role: 'toolbar', 'aria-label': urduDock ? 'حروف کی سرگرمیاں' : 'Letter activities', dir: urduDock ? 'rtl' : null, lang: urduDock ? 'ur' : null },
           el('button', { onclick: () => selectLesson(currentLesson), html: I.speaker + `<span>${urduDock ? 'حرف کا سبق' : `${kindOf(lessons[0] || {})} lesson`}</span>` }),
           el('button', { onclick: () => watchLesson(currentLesson), html: I.play + `<span>${urduDock ? 'کہانی' : 'Story'}</span>` }),
           el('button', { onclick: openTracing, html: I.pen + `<span>${urduDock ? 'لکھائی اور رنگ' : 'Trace & colour'}</span>` }),
@@ -2597,10 +2600,10 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       if (lessons.length) {
         const spreadOf = page => Math.floor((page - 1) / 2);
         const here = lessons.find(lesson => spreadOf(lesson.page) === s) || lessons.find(lesson => spreadOf(lesson.tracePage) === s);
-        currentLesson = here || currentLesson;
-        activityBtn.hidden = !here || editMode;
+        if (here && open(here)) currentLesson = here;
+        activityBtn.hidden = !here || !open(here) || editMode;
         if (here) activityBtn.setAttribute('aria-label', `Activity for letter ${here.letter.toUpperCase()}${here.letter}`);
-        letterButtons.forEach(button => button.setAttribute('aria-current', String(button.dataset.letter === currentLesson.key)));
+        letterButtons.forEach(button => button.setAttribute('aria-current', String(button.dataset.letter === (here || currentLesson)?.key)));
       }
       (rtl ? next : prev).disabled = s === 0;
       (rtl ? prev : next).disabled = s >= spreads - 1;
@@ -2609,7 +2612,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       mobileActions.replaceChildren();
       [s * 2, s * 2 + 1].forEach(idx => {
         const page = pageOf(book, idx);
-        if (!page) return;
+        if (!page || page.locked) return;
         const group = el('div', { class: 'reader-mobile-group' }, el('small', {}, `Page ${idx + 1}`));
         const button = (name, work) => group.append(el('button', { class: 'reader-mobile-action', disabled: editMode, 'aria-label': `Page ${idx + 1}: ${name}`, onclick: () => { if (R?.book !== book || R.busy) return; if (readerBook) selectReaderPage(idx + 1); work(); } }, name));
         const zoom = () => openFocus(book, idx, (idx === L(s) ? left : right).querySelector('.page'), true);

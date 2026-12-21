@@ -8,14 +8,14 @@ import { EMAIL, UUID, checkSchoolPassword, parseDeviceLimit, parseExpiry, parseL
 import { COUNTRIES, provincesOf, citiesOf } from '../../../src/data/locations.js';
 
 const ACCOUNT_SELECT = `
-  SELECT u.id, u.email, u.name, u.enabled, u.expires_at, u.device_limit, u.all_content, u.created_at, u.updated_at, sp.*,
+  SELECT u.id, u.email, u.name, u.enabled, u.expires_at, u.device_limit, u.all_content, u.demo_pages, u.created_at, u.updated_at, sp.*,
          (SELECT count(*) FROM sessions s WHERE s.user_id = u.id AND s.${ACTIVE_SESSION.replace('expires_at', 's.expires_at')}) AS active_sessions
     FROM users u JOIN school_profiles sp ON sp.user_id = u.id`;
 
 export const statusOf = row => !row.enabled ? 'disabled' : row.expires_at && new Date(row.expires_at) <= new Date() ? 'expired' : 'active';
 const accountJson = row => ({
   id: row.id, email: row.email, enabled: row.enabled, expiresAt: row.expires_at, deviceLimit: row.device_limit,
-  allContent: row.all_content, activeSessions: row.active_sessions, status: statusOf(row), createdAt: row.created_at, updatedAt: row.updated_at,
+  allContent: row.all_content, demoPages: row.demo_pages, activeSessions: row.active_sessions, status: statusOf(row), createdAt: row.created_at, updatedAt: row.updated_at,
   ...schoolProfileJson(row)
 });
 
@@ -35,7 +35,14 @@ function parseAccountFields(body, errors) {
   return { email, expiresAt, deviceLimit, modules, enabled };
 }
 
-// Allowed content: [{ seriesId, classId, subjectId }], each an assigned series/class/subject.
+// The number of pages a demo selection opens in each of its books.
+function parseDemoPages(value) {
+  const pages = value == null ? 12 : Number(value);
+  if (!Number.isInteger(pages) || pages < 1 || pages > 500) throw badRequest('Demo pages must be a number from 1 to 500.');
+  return pages;
+}
+
+// Allowed content: [{ seriesId, classId, subjectId, demo }], each an assigned series/class/subject.
 async function parseContent(db, items) {
   if (!Array.isArray(items) || items.length > 5000) throw badRequest('Send the allowed content as a list.');
   const keys = new Set(), rows = [];
@@ -43,7 +50,7 @@ async function parseContent(db, items) {
     const key = [item?.seriesId, item?.classId, item?.subjectId].join('/');
     if (keys.has(key)) continue;
     keys.add(key);
-    rows.push([item.seriesId, item.classId, item.subjectId]);
+    rows.push([item.seriesId, item.classId, item.subjectId, item.demo === true]);
   }
   if (!rows.length) return rows;
   const { rows: [{ count }] } = await db.query(
@@ -99,9 +106,9 @@ export function adminAccountRoutes({ pool }) {
     if (!UUID.test(request.params.id)) throw notFound('Account not found.');
     const { rows: [row] } = await pool.query(`${ACCOUNT_SELECT} WHERE u.id = $1 AND u.role = 'user'`, [request.params.id]);
     if (!row) throw notFound('Account not found.');
-    const { rows: content } = await pool.query('SELECT series_id, class_id, subject_id FROM account_content WHERE user_id = $1', [row.id]);
+    const { rows: content } = await pool.query('SELECT series_id, class_id, subject_id, demo FROM account_content WHERE user_id = $1', [row.id]);
     response.set('Cache-Control', 'no-store');
-    response.json({ ...accountJson(row), content: content.map(item => ({ seriesId: item.series_id, classId: item.class_id, subjectId: item.subject_id })) });
+    response.json({ ...accountJson(row), content: content.map(item => ({ seriesId: item.series_id, classId: item.class_id, subjectId: item.subject_id, demo: item.demo })) });
   });
 
   router.post('/accounts', async (request, response) => {
@@ -116,15 +123,15 @@ export function adminAccountRoutes({ pool }) {
       await uniqueEmail(client, account.email);
       const content = await parseContent(client, body.content || []);
       const { rows: [user] } = await client.query(
-        `INSERT INTO users (role, email, name, password_hash, enabled, expires_at, device_limit, all_content)
-         VALUES ('user', $1, $2, $3, $4, $5, $6, $7) RETURNING id`,
-        [account.email, profile.schoolName, passwordHash, account.enabled, account.expiresAt, account.deviceLimit, body.allContent === true]);
+        `INSERT INTO users (role, email, name, password_hash, enabled, expires_at, device_limit, all_content, demo_pages)
+         VALUES ('user', $1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+        [account.email, profile.schoolName, passwordHash, account.enabled, account.expiresAt, account.deviceLimit, body.allContent === true, parseDemoPages(body.demoPages)]);
       await client.query(
         `INSERT INTO school_profiles (user_id, school_name, description, address, country, province, city, phone, contact_name, contact_email, contact_phone, modules)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
         [user.id, profile.schoolName, profile.description, profile.address, profile.country, profile.province, profile.city, profile.phone, profile.contactName, profile.contactEmail, profile.contactPhone, JSON.stringify(account.modules)]);
-      for (const [seriesId, classId, subjectId] of content) {
-        await client.query('INSERT INTO account_content (user_id, series_id, class_id, subject_id) VALUES ($1, $2, $3, $4)', [user.id, seriesId, classId, subjectId]);
+      for (const [seriesId, classId, subjectId, demo] of content) {
+        await client.query('INSERT INTO account_content (user_id, series_id, class_id, subject_id, demo) VALUES ($1, $2, $3, $4, $5)', [user.id, seriesId, classId, subjectId, demo]);
       }
       return user.id;
     }).catch(error => { if (error.code === '23505') throw conflict('EMAIL_TAKEN', 'This email is already used by another account.', { email: 'This email is already used by another account.' }); throw error; });
@@ -162,10 +169,10 @@ export function adminAccountRoutes({ pool }) {
       const { rows: [user] } = await client.query("SELECT id FROM users WHERE id = $1 AND role = 'user' FOR UPDATE", [request.params.id]);
       if (!user) throw notFound('Account not found.');
       const content = await parseContent(client, body.items || []);
-      await client.query('UPDATE users SET all_content = $2, updated_at = now() WHERE id = $1', [user.id, body.allContent === true]);
+      await client.query('UPDATE users SET all_content = $2, demo_pages = $3, updated_at = now() WHERE id = $1', [user.id, body.allContent === true, parseDemoPages(body.demoPages)]);
       await client.query('DELETE FROM account_content WHERE user_id = $1', [user.id]);
-      for (const [seriesId, classId, subjectId] of content) {
-        await client.query('INSERT INTO account_content (user_id, series_id, class_id, subject_id) VALUES ($1, $2, $3, $4)', [user.id, seriesId, classId, subjectId]);
+      for (const [seriesId, classId, subjectId, demo] of content) {
+        await client.query('INSERT INTO account_content (user_id, series_id, class_id, subject_id, demo) VALUES ($1, $2, $3, $4, $5)', [user.id, seriesId, classId, subjectId, demo]);
       }
     });
     response.json({ ok: true });

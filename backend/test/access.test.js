@@ -66,7 +66,7 @@ test('changing allowed content applies at once; saved apart from the profile', a
   assert.equal((await browser.get(`/api/files/books/${englishBook}/pages/1`)).status, 404);
 
   const account = (await admin.get(`/api/admin/accounts/${id}`)).data;
-  assert.deepEqual(account.content, [{ seriesId, classId: 'class-1', subjectId: 'maths' }]);
+  assert.deepEqual(account.content, [{ seriesId, classId: 'class-1', subjectId: 'maths', demo: false }]);
 
   const invalid = await admin.put(`/api/admin/accounts/${id}/content`, { items: [{ seriesId, classId: 'class-2', subjectId: 'maths' }] });
   assert.equal(invalid.status, 400, 'only assigned series/class/subjects can be given');
@@ -78,6 +78,30 @@ test('unpublishing hides a book from schools again', async () => {
   assert.equal((await browser.get(`/api/files/books/${englishBook}/pages/1`)).status, 404);
   await admin.post(`/api/admin/books/${englishBook}/publish`, {});
   assert.equal((await browser.get(`/api/files/books/${englishBook}/pages/1`)).status, 200);
+});
+
+test('a demo selection opens only the first pages of its books', async () => {
+  const { data: { id: bookId } } = await admin.post('/api/admin/books', { title: 'Long Science', seriesId, classId: 'class-1', subjectId: 'science' });
+  for (let n = 0; n < 3; n++) await admin.request('POST', `/api/admin/books/${bookId}/pages`, { body: png(8 + n, 8), headers: { 'Content-Type': 'image/png' } });
+  await admin.post(`/api/admin/books/${bookId}/publish`, {});
+  const { id, browser } = await school('demo@test.pk', []);
+  const selection = { seriesId, classId: 'class-1', subjectId: 'science' };
+  assert.equal((await admin.put(`/api/admin/accounts/${id}/content`, { demoPages: 2, items: [{ ...selection, demo: true }] })).status, 200);
+
+  const book = (await browser.get('/api/catalog')).data.books.find(item => item.id === bookId);
+  assert.equal(book.demo, true);
+  assert.deepEqual(book.pages.map(page => [!!page.locked, !!page.url]), [[false, true], [false, true], [true, false]]);
+  assert.equal((await browser.get(`/api/files/books/${bookId}/pages/2`)).status, 200);
+  assert.equal((await browser.get(`/api/files/books/${bookId}/pages/3`)).status, 404);
+  assert.equal((await browser.get(`/api/files/books/${bookId}/thumbs/3`)).status, 404);
+
+  const account = (await admin.get(`/api/admin/accounts/${id}`)).data;
+  assert.equal(account.demoPages, 2);
+  assert.deepEqual(account.content, [{ ...selection, demo: true }]);
+  assert.equal((await admin.put(`/api/admin/accounts/${id}/content`, { demoPages: 0, items: [] })).status, 400);
+
+  await admin.put(`/api/admin/accounts/${id}/content`, { demoPages: 2, items: [selection] });
+  assert.equal((await browser.get(`/api/files/books/${bookId}/pages/3`)).status, 200, 'a full selection opens every page');
 });
 
 test('files are not served without a session', async () => {

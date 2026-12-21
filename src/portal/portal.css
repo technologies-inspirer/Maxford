@@ -255,6 +255,8 @@
 .school-edit-class-table tbody th { width: 100px; background: transparent; font-weight: 500; }
 .school-edit-class-table tbody th label { display: flex; align-items: center; gap: 7px; }
 .school-edit-subjects { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.school-subject-choice { display: inline-flex; gap: 2px; }
+.school-demo-pages { max-width: 280px; margin-bottom: 10px; }
 .school-edit-subjects label { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; padding: 3px 6px; border: 1px solid var(--portal-border); border-radius: 4px; font-size: .59rem; color: var(--portal-muted); cursor: pointer; overflow-wrap: anywhere; }
 .school-edit-subjects label.selected { background: var(--portal-accent-text); border-color: var(--portal-accent-text); color: #fffaf0; }
 .school-edit-subjects input[type=checkbox] { width: 12px; height: 12px; accent-color: var(--portal-gold); }
