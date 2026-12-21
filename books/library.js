@@ -332,6 +332,132 @@ window.PDF_BOOKS = [
      }
     ],
     "title": ""
+   },
+   "53": {
+    "url": "https://o2o.to/i/V5OLPRUIDFYZ",
+    "box": [
+     86.1,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "rH9OgKtv2sM",
+      "title": "Letter J Story",
+      "label": "Story"
+     },
+     {
+      "id": "haGtjvtdjoQ",
+      "title": "Letter J Vocabulary",
+      "label": "Vocabulary"
+     },
+     {
+      "id": "tDQi3Xz5Doo",
+      "title": "Letter J Phonic Poem",
+      "label": "Phonic Poem"
+     },
+     {
+      "id": "1Cheb6aV02I",
+      "title": "Letter J Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "Yp2fU3d_8WA",
+      "title": "Letter J Activities",
+      "label": "Activities"
+     }
+    ],
+    "title": ""
+   },
+   "57": {
+    "url": "https://o2o.to/i/SPIB3FM4CV15",
+    "box": [
+     86.1,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "9Nq9Ct3bTus",
+      "title": "Letter K Story",
+      "label": "Story"
+     },
+     {
+      "id": "agWgSQptpqU",
+      "title": "Letter K Vocabulary",
+      "label": "Vocabulary"
+     },
+     {
+      "id": "xeqEHzJklLM",
+      "title": "Letter K Phonic Poem",
+      "label": "Phonic Poem"
+     },
+     {
+      "id": "7Oj7wT8Vuyc",
+      "title": "Letter K Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "490jnYvJQCE",
+      "title": "Letter K Activities",
+      "label": "Activities"
+     }
+    ],
+    "title": ""
+   },
+   "61": {
+    "url": "https://o2o.to/i/M8IX6F7ELH01",
+    "box": [
+     86.1,
+     10.3,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "hUUmmpmNask",
+      "title": "Letter L Story",
+      "label": "Story"
+     },
+     {
+      "id": "UnOevI12g7M",
+      "title": "Letter L Vocabulary",
+      "label": "Vocabulary"
+     },
+     {
+      "id": "pn7VNU6E1VY",
+      "title": "Letter L Phonic Poem",
+      "label": "Phonic Poem"
+     },
+     {
+      "id": "zBMegj98sSc",
+      "title": "Letter L Formation",
+      "label": "Formation"
+     },
+     {
+      "id": "t9yqoXa02nw",
+      "title": "Letter L Activities",
+      "label": "Activities"
+     },
+     {
+      "id": "VMTVEGY8wZc",
+      "title": "Letter L Review",
+      "label": "Review"
+     },
+     {
+      "id": "ylRwNUYkloo",
+      "title": "Vegetable and Fruit Names",
+      "label": "Vegetables & Fruits"
+     },
+     {
+      "id": "JHTQODUt8E0",
+      "title": "Concept of Letter L",
+      "label": "Concept"
+     }
+    ],
+    "title": ""
    }
   }
  },

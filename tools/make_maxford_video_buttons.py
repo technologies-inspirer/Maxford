@@ -29,6 +29,8 @@ KINDS = [
     (r"teacher", 'teachers', "Teachers", 'اساتذہ', '👩‍🏫'),
     (r"parent", 'parents', "Parents", 'والدین', '👪'),
     (r"animals and birds", 'animals', 'Animals & Birds', 'جانور اور پرندے', '🐦'),
+    (r"vegetable|fruit", 'produce', 'Vegetables & Fruits', 'سبزیاں اور پھل', '🥕'),
+    (r"concept", 'concept', 'Concept', 'تصور', '💡'),
     (r"story", 'story', 'Story', 'کہانی', '📖'),
     (r"poem|rhyme", 'poem', 'Phonic Poem', 'نظم', '🎵'),
     (r"words? .*writing", 'words', 'Words & Writing', 'الفاظ اور لکھائی', '✏️'),
@@ -40,7 +42,7 @@ KINDS = [
     (r"activit", 'activity', 'Activities', 'سرگرمی', '🎨'),
     (r"lesson", 'lesson', 'Lesson', 'سبق', '📚'),
 ]
-ORDER = ['story', 'poem', 'words', 'objects', 'compare', 'lesson', 'activity', 'animals', 'review', 'formation', 'guides']
+ORDER = ['story', 'poem', 'words', 'objects', 'compare', 'lesson', 'concept', 'produce', 'activity', 'animals', 'review', 'formation', 'guides']
 GUIDES = ('Guides', 'رہنمائی', '👪')          # Teachers and Parents, one button with two tabs
 STEP = 4.5          # between buttons, % of the page height (as in Stemford English 3+)
 # the column's top corner on each page's big picture: (x, y, side); 'left' = x is the column's left edge,
@@ -59,6 +61,7 @@ ELSEWHERE = {
         'activity': lambda p: [p + 3],              # the letter's Activities page (e on 31 -> 34, f on 35 -> 38)
         'review': lambda p: [p + 4, p + 5],         # the two Review pages after the letter's Activities (d -> 27, 28)
         'animals': lambda p: {23: [29]}.get(p, []),  # "Animal and Bird Names"
+        'produce': lambda p: {61: [67]}.get(p, []),  # "Vegetable & Fruit Names"
     },
     'maxford-global-qaida-3-maths': {'formation': lambda p: [p + 1]},   # the number's writing page
     'maxford-global-qaida-3-urdu': {'formation': lambda p: [p + 1]},    # the letter's writing page
