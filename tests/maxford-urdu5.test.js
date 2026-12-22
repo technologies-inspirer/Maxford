@@ -14,12 +14,17 @@ const games = window.BOOK_ACTIVITIES[id];
 
 test('only printed QR codes with linked videos get playback buttons', () => {
   const printed = JSON.parse(readFileSync(new URL(`../${book.dir}/qr.json`, import.meta.url), 'utf8'));
-  const linked = Object.keys(printed).filter(page => printed[page].videos?.length);
+  const extra = JSON.parse(readFileSync(new URL(`../${book.dir}/videos-extra.json`, import.meta.url), 'utf8'));
+  const linked = Object.keys(printed).filter(page => printed[page].videos?.length || extra[page]?.length);
   assert.deepEqual(Object.keys(book.qr), linked);
-  assert.ok(printed[12].url);
-  assert.equal(book.qr[12], undefined);
+  assert.ok(printed[15].url);
+  assert.equal(book.qr[15], undefined, 'a printed QR page without videos has no button');
   assert.equal(book.qr[2].videos.length, 8);
   assert.equal(book.qr[8].videos.length, 5);
+  assert.equal(book.qr[12].videos.length, 4);
+  assert.equal(book.qr[32].videos.length, 5);
+  assert.equal(book.qr[52].videos.length, 4);
+  for (const [page, videos] of Object.entries(extra)) assert.ok(printed[page]?.url && videos.length, `page ${page} is a printed QR page`);
 });
 
 test('Prep Urdu has 110 reader pages and preserves right-to-left order', () => {

@@ -4471,6 +4471,468 @@ window.PDF_BOOKS = [
      }
     ],
     "title": "2"
+   },
+   "12": {
+    "url": "https://o2o.to/i/1BY3WTUFM9D5",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "ITedzGmn0V8",
+      "title": "Alif Aur Alif Maddah Ki Kahani | Maxford Global Urdu 5+ | Urdu Learning for Kids"
+     },
+     {
+      "id": "EVqNPm-DnVM",
+      "title": "Alif Aur Alif Maddah Se Alfaaz Saazi | Urdu Word Formation | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "18XWqhqJAxY",
+      "title": "Alif Aur Alif Maddah Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "gRTAMpL5wFQ",
+      "title": "Alif Aur Alif Maddah Ki Hidayat Baraye Waldain | Parents Guide | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "13": {
+    "url": "https://o2o.to/i/MH0KU8Z7F6JB",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "ux_Gen3RAlA",
+      "title": "Bay Pay Tay Ttay Ki Kahani | Urdu Alphabet Story | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "g04dfCEFkT8",
+      "title": "Bay Pay Tay Ttay Se Alfaaz Saazi | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "7e2o31YjIqk",
+      "title": "Bay Pay Tay Ttay Teachers Guide | Urdu Alphabet Teaching | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "KtZUD6qfBuw",
+      "title": "Bay Pay Tay Ttay Parents Guide | Urdu Alphabet Learning at Home | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "14": {
+    "url": "https://o2o.to/i/XVGZ9J1E5OQS",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "3R9XAS9tPzI",
+      "title": "Jeem Chay Hay Khay Ki Kahani | Urdu Alphabet Story | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "I9cujEBu72U",
+      "title": "Jeem Chay Hay Khay Se Alfaaz Saazi | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "F1w3v9F0L5A",
+      "title": "Jeem Chay Hay Khay Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "iLVv6arBa9M",
+      "title": "Jeem Chay Hay Khay Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "18": {
+    "url": "https://o2o.to/i/AMR52KZTJEDU",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "P4NBwRns0tk",
+      "title": "Suaad Zuaad Ki Kahani | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "Nt7jD61Wu0Y",
+      "title": "Suaad Zuaad Se Alfaaz Saazi | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "obUZryYZUNo",
+      "title": "Suaad Zuaad Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "ceJziRZdWBE",
+      "title": "Suaad Zuaad Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "19": {
+    "url": "https://o2o.to/i/MJ67ZOXWY81I",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "0jfq1LFC4Ro",
+      "title": "Toay Zoay Ki Kahani | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "HMCd1Yppw5o",
+      "title": "Toay Zoay Se Alfaaz Saazi | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "eNTe4a_HzaI",
+      "title": "Toay Zoay Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "jKsyFm6CSuk",
+      "title": "Toay Zoay Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "20": {
+    "url": "https://o2o.to/i/ERYAQP16FTO2",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "9UsMs-EO9IQ",
+      "title": "Ain Ghain Ki Kahani | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "wq5Qev4EaBQ",
+      "title": "Ain Ghain Se Alfaaz Saazi | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "WwBBirO7CK8",
+      "title": "Ain Ghain Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "jD-aKHt2WgE",
+      "title": "Ain Ghain Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "21": {
+    "url": "https://o2o.to/i/37H6W9NSGBI4",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "6fLNfa6yAoc",
+      "title": "Fay Qaaf Kaaf Gaaf Ki Kahani | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "HLcPDhJFciQ",
+      "title": "Fay Qaaf Kaaf Gaaf Se Alfaaz Saazi | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "0q4Fp6C5Gek",
+      "title": "Fay Qaaf Kaaf Gaaf Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "kgD8NiFp0Kw",
+      "title": "Fay Qaaf Kaaf Gaaf Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "22": {
+    "url": "https://o2o.to/i/TK4GHS61IOQY",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "aH9rG6E9KpY",
+      "title": "Laam Meem Noon Ki Kahani | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "WCRulzBOF38",
+      "title": "Laam Meem Noon Se Alfaaz Saazi | Urdu Haroof e Tahajji | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "s3ZWJHUq08I",
+      "title": "Laam Meem Noon Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "UMsdDOOyW0c",
+      "title": "Laam Meem Noon Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "24": {
+    "url": "https://o2o.to/i/NLRPC415W67O",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "3-hQvIy35Y8",
+      "title": "Musawwatay Aur Musmitay | Urdu Vowels and Consonants | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "x4ztYpGv-S8",
+      "title": "Musawwatay Aur Musmitay Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "32": {
+    "url": "https://o2o.to/i/LS0DIKOQ1U3H",
+    "box": [
+     85.7,
+     6.2,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "3OV4tFElcXM",
+      "title": "Musawwata Wao Se Arkaan Saazi | Urdu Phonics | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "t5WZWdwN5MQ",
+      "title": "Musawwata Wao Ke Seh Harfi Alfaaz | Urdu Three-Letter Words | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "MUCh-rC8x7s",
+      "title": "Wao Ke Chaar Harfi Alfaaz | Urdu Word Formation | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "YI7_4CFXcGI",
+      "title": "Wao Ke Chaar Harfi Alfaaz Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "p0xr3ulwkLA",
+      "title": "Musawwata Wao Se Arkaan Saazi Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "38": {
+    "url": "https://o2o.to/i/G6BZQCMNFVPE",
+    "box": [
+     85.7,
+     6.2,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "0YdzL9G-bCo",
+      "title": "Musawwata Yay Se Arkaan Saazi | Urdu Syllable Formation | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "rx-cISGZT5I",
+      "title": "Musawwata Yay Se Alfaaz Saazi | Urdu Word Formation | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "tPLsgtfl84k",
+      "title": "Musawwata Yay Se Alfaaz Saazi Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "86JKXS23hFk",
+      "title": "Musawwata Yay Se Alfaaz Saazi Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "42": {
+    "url": "https://o2o.to/i/5HNBE4CR80UF",
+    "box": [
+     85.7,
+     6.2,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "ZGZKxpPElE4",
+      "title": "Musawwata Bari Yay Se Do Harfi Arkaan Saazi | Urdu Phonics | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "rCFffvf07Yg",
+      "title": "Musawwata Bari Yay Se Do Harfi Arkaan Saazi Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "48": {
+    "url": "https://o2o.to/i/HZWR2KOUCYM9",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "3VDa-IWHFXo",
+      "title": "Do Chashmi Hay Ki Pehchan Ki Kahani | Urdu Alphabet Story | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "DmujUiDn_oY",
+      "title": "Do Chashmi Hay Ki Pehchan Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "xeTnzeXs8EA",
+      "title": "Do Chashmi Hay Ki Pehchan Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "50": {
+    "url": "https://o2o.to/i/9PIWRFNX1OL3",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "-L4GRjF0gzc",
+      "title": "Bh Ph Tth Ki Kahani | Urdu Murakkab Haroof Story | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "loCPvieR6zI",
+      "title": "Bh Ph Tth Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "PO3fxa5pejM",
+      "title": "Bh Ph Tth Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "51": {
+    "url": "https://o2o.to/i/5EO4TL96HJ1K",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "qPpilKPUCjg",
+      "title": "Jh Chh Ki Kahani | Urdu Murakkab Haroof Story | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "NaCdGlJlz0k",
+      "title": "Jh Chh Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "DtcvranTmv4",
+      "title": "Jh Chh Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "52": {
+    "url": "https://o2o.to/i/K0SAEILP524W",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "3ibyNi1VS-8",
+      "title": "Dh Ddh Rh Rrh Ki Kahani | Urdu Murakkab Haroof Story | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "9STPvWBTdlA",
+      "title": "Dh Ddh Rh Rrh Se Alfaaz Saazi | Urdu Murakkab Haroof | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "RPJ5k-U8eac",
+      "title": "Dh Ddh Rh Rrh Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "qfY3M9kwOAg",
+      "title": "Dh Ddh Rh Rrh Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "53": {
+    "url": "https://o2o.to/i/T1MVJZFLE538",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "PN3_PTe4ZU4",
+      "title": "Kh Gh Ki Kahani | Urdu Murakkab Haroof Story | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "Oi8UvenRluQ",
+      "title": "Kh Gh Se Alfaaz Saazi | Urdu Murakkab Haroof | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "2CSFw5uQlJQ",
+      "title": "Kh Gh Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "v_uj-iX9fsQ",
+      "title": "Kh Gh Ki Hidayat Baraye Walidain | Maxford Global Urdu 5+"
+     }
+    ]
+   },
+   "54": {
+    "url": "https://o2o.to/i/ZW0UPTCKL2OX",
+    "box": [
+     9.6,
+     10.5,
+     5.8,
+     4.6
+    ],
+    "videos": [
+     {
+      "id": "lVosCSAzRGk",
+      "title": "Lh Mh Nh Ki Kahani | Urdu Murakkab Haroof Story | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "GdABSCDtMuw",
+      "title": "Lh Mh Nh Se Alfaaz Saazi | Urdu Murakkab Haroof | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "haWGSylC2go",
+      "title": "Lh Mh Nh Ki Hidayat Baraye Asatiza Karam | Maxford Global Urdu 5+"
+     },
+     {
+      "id": "y_BoxEWWc6M",
+      "title": "Lh Mh Nh Parents Guide | Urdu Murakkab Haroof | Maxford Global Urdu 5+"
+     }
+    ]
    }
   }
  }
