@@ -89,7 +89,7 @@ test('every printed exercise is a question at its place on the page', () => {
 });
 
 test('printed QR codes open the publisher\'s videos, and game fixes point at the games', () => {
-  assert.deepEqual(Object.keys(book.qr), ['11', '15', '19', '23', '31', '35', '39', '43', '49', '53', '57', '61']);   // the publisher's videos behind the printed codes (more are added over time)
+  assert.deepEqual(Object.keys(book.qr), ['11', '12', '15', '16', '19', '20', '22', '23', '24', '27', '29', '31', '32', '34', '35', '36', '38', '39', '40', '42', '43', '44', '46', '49', '50', '52', '53', '54', '56', '57', '58', '60', '61', '62', '64', '65', '67', '68']);   // the printed codes' pages, and the pages their videos belong to (formation, activities, review...)
   assert.ok(book.qr[11].videos.length && book.qr[11].videos.every(v => /^[\w-]{11}$/.test(v.id) && /letter a/i.test(v.title)), 'page 11: letter a videos');
   assert.ok(book.qr[15].videos.length && book.qr[15].videos.every(v => /^[\w-]{11}$/.test(v.id) && /letter b/i.test(v.title)), 'page 15: letter b videos');
   assert.equal(Object.keys(GAME_FIXES[ID]).length, 26);

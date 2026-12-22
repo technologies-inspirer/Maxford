@@ -119,7 +119,12 @@ def rebuild_library():
                     for page, videos in json.load(f).items():
                         item = qr.get(page)
                         if not isinstance(item, dict):
-                            continue
+                            # a page with no QR of its own (a page of the same lesson): its videos get a button where
+                            # the nearest earlier QR sits, so the whole lesson's videos are one tap away on each page
+                            before = [int(k) for k, v in qr.items() if isinstance(v, dict) and v.get('box') and k.isdigit() and int(k) < int(page)]
+                            if not before:
+                                continue
+                            item = qr[page] = {'box': qr[str(max(before))]['box'], 'title': '', 'videos': []}
                         # a video already behind the QR keeps its place, but takes the title given here (for
                         # videos whose YouTube title names the wrong lesson)
                         # (and its short name for the player's button, 'label', when the publisher's list gives one)

@@ -30,7 +30,9 @@ test('the 2026-27 Qaida 3+ Urdu has its 159 printed pages, reads right to left, 
   // videos-extra.json)
   const withVideos = [11, 15, 20, 24, 27, 30, 33, 40, 43, 46, 49, 56, 59, 62, 65, 68, 71, 74, 81, 84, 87, 90, 97, 100, 103, 106, 113, 116, 119,
     122, 125, 128, 135, 138, 141, 144, 147];
-  assert.deepEqual(Object.keys(book.qr).map(Number), withVideos);
+  // the writing video of each letter sits on the next page (where the letter is written), so the pages with videos are those and the pages after them
+  assert.deepEqual(Object.keys(book.qr).map(Number).filter(page => !withVideos.includes(page - 1)), withVideos);
+  assert.ok(Object.keys(book.qr).map(Number).every(page => withVideos.includes(page) || withVideos.includes(page - 1)));
   for (const page of withVideos) {
     const ids = book.qr[page].videos.map(v => v.id);
     assert.ok(ids.length >= 2 && new Set(ids).size === ids.length, `page ${page}: videos, each once`);
