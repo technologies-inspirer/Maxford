@@ -3450,6 +3450,110 @@ window.PDF_BOOKS = [
      }
     ]
    },
+   "74": {
+    "url": "https://o2o.to/i/RQ7XTBPJK1NI",
+    "box": [
+     12.5,
+     9.8,
+     5.7,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "K7iGSqrCzvI",
+      "title": "Few and Many for Students | Basic Maths Concepts | Maxford Global Math 4+",
+      "label": "Few and Many"
+     },
+     {
+      "id": "t8Srpo9SUWs",
+      "title": "Few and Many Teachers Guide | Basic Maths Concepts | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "S-Cdyc9-oVA",
+      "title": "Few and Many Parents Guide | Maths Learning at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "102": {
+    "url": "https://o2o.to/i/CPX1KQDA207Y",
+    "box": [
+     84.4,
+     11.6,
+     5.6,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "7zIIq1Ba0Wc",
+      "title": "Cuboid Shape for Students | Learn 3D Shapes | Maxford Global Math 4+",
+      "label": "Cuboid & Revision"
+     },
+     {
+      "id": "P922MQhkrN4",
+      "title": "Cuboid Shape & Revision Teachers Guide | 3D Shapes | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "v7_4t5L6NBI",
+      "title": "Cuboid Shape & Revision Parents Guide | 3D Shapes | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "109": {
+    "url": "https://o2o.to/i/CQZNGWE5OIL1",
+    "box": [
+     84.4,
+     11.6,
+     5.6,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "uKaXX6LtRho",
+      "title": "Clock for Students | Learn to Tell Time | Maxford Global Math 4+",
+      "label": "Clock"
+     },
+     {
+      "id": "xODgCeATnn0",
+      "title": "Clock Teachers Guide | Teaching Time to Children | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "JQ584SbhYxc",
+      "title": "Clock Parents Guide | Learn to Tell Time at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "111": {
+    "url": "https://o2o.to/i/XZ1B2WCVS7T0",
+    "box": [
+     85.4,
+     49.4,
+     5.6,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "HnKjow2wTRk",
+      "title": "Money for Students | Learn Pakistani Coins and Notes | Maxford Global Math 4+",
+      "label": "Money"
+     },
+     {
+      "id": "og6L3ED2H3U",
+      "title": "Money Teachers Guide | Teaching Pakistani Coins and Notes | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "rhfeMtVm4CM",
+      "title": "Money Parents Guide | Learn Pakistani Coins and Notes at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
    "6": {
     "box": [
      86.2,
@@ -3750,6 +3854,121 @@ window.PDF_BOOKS = [
       "id": "7ow3CNBf13w",
       "title": "Number 20 Objects",
       "label": "Objects"
+     }
+    ]
+   },
+   "75": {
+    "box": [
+     12.5,
+     9.8,
+     5.7,
+     4.5
+    ],
+    "title": "",
+    "videos": [
+     {
+      "id": "tVBeYsobVrE",
+      "title": "Greater and Smaller Numbers | Number Comparison | Maxford Global Math 4+",
+      "label": "Greater Number"
+     },
+     {
+      "id": "loowuvrK4XE",
+      "title": "Greater and Smaller Numbers | Number Comparison | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "X8qRDUra1-o",
+      "title": "Greater and Smaller Numbers – Parents Guide | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "77": {
+    "box": [
+     12.5,
+     9.8,
+     5.7,
+     4.5
+    ],
+    "title": "",
+    "videos": [
+     {
+      "id": "tVBeYsobVrE",
+      "title": "Greater and Smaller Numbers | Number Comparison | Maxford Global Math 4+",
+      "label": "Greater Number"
+     }
+    ]
+   },
+   "79": {
+    "box": [
+     12.5,
+     9.8,
+     5.7,
+     4.5
+    ],
+    "title": "",
+    "videos": [
+     {
+      "id": "RLtFzniWjto",
+      "title": "Number Names for Students | Learn Numbers in Words | Maxford Global Math 4+",
+      "label": "Number Names"
+     },
+     {
+      "id": "O5s2TP1dDVc",
+      "title": "Number Names Teachers Guide | Teaching Numbers in Words | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "OmdBMyojBWA",
+      "title": "Number Names Parents Guide | Learn Numbers in Words at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "83": {
+    "box": [
+     12.5,
+     9.8,
+     5.7,
+     4.5
+    ],
+    "title": "",
+    "videos": [
+     {
+      "id": "T0rBQz3rr9I",
+      "title": "Forward Counting from 20 to 40 for Students | Maxford Global Math 4+",
+      "label": "Counting 20-40"
+     },
+     {
+      "id": "mYwlYouYfZ4",
+      "title": "Forward Counting from 20 to 40 Teachers Guide | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "cShQ-mAPvys",
+      "title": "Forward Counting from 20 to 40 Parents Guide | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "104": {
+    "box": [
+     84.4,
+     11.6,
+     5.6,
+     4.4
+    ],
+    "title": "",
+    "videos": [
+     {
+      "id": "P922MQhkrN4",
+      "title": "Cuboid Shape & Revision Teachers Guide | 3D Shapes | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "v7_4t5L6NBI",
+      "title": "Cuboid Shape & Revision Parents Guide | 3D Shapes | Maxford Global Math 4+",
+      "label": "Parent's Guide"
      }
     ]
    }

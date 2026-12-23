@@ -178,7 +178,32 @@ export function orderedInkStrokes(ink, start) {
     }
     const last = group.reduce((a, b) => distances.get(b) > distances.get(a) ? b : a), path = [];
     let index = last;
-    while (index != null) { path.unshift(points[index]); index = previous.get(index); }
+    const onPath = [];
+    while (index != null) { path.unshift(points[index]); onPath.push(index); index = previous.get(index); }
+    // A loop (the ring of an "a", "o" or "d") has two ways round: the shortest path to the far side only covers
+    // half of it. Carry on from where the path ends over what is left, so the whole letter is written.
+    const reach = (ink.step || 3) * 2, left = new Set(group.filter(i => !onPath.some(p => Math.hypot(points[i][0] - points[p][0], points[i][1] - points[p][1]) <= reach)));
+    let end = last;
+    while (left.size) {
+      const dist = new Map(group.map(i => [i, Infinity])), back = new Map(), todo = new Set(group);
+      dist.set(end, 0);
+      while (todo.size) {
+        const n = [...todo].reduce((a, b) => dist.get(b) < dist.get(a) ? b : a);
+        todo.delete(n);
+        if (dist.get(n) === Infinity) break;
+        for (const [nb, len] of edges[n]) if (todo.has(nb) && dist.get(n) + len < dist.get(nb)) { dist.set(nb, dist.get(n) + len); back.set(nb, n); }
+      }
+      const target = [...left].filter(i => dist.get(i) < Infinity).reduce((a, b) => a == null || dist.get(b) < dist.get(a) ? b : a, null);
+      if (target == null) break;
+      const leg = [];
+      for (let i = target; i != null && i !== end; i = back.get(i)) leg.unshift(i);
+      for (const i of leg) {
+        path.push(points[i]);
+        for (const other of left) if (Math.hypot(points[i][0] - points[other][0], points[i][1] - points[other][1]) <= reach) left.delete(other);
+      }
+      left.delete(target);
+      end = target;
+    }
     if (!strokes.length && Math.hypot(path[0][0] - start[0], path[0][1] - start[1]) > .1) path.unshift(start);
     strokes.push(path); at = path[path.length - 1];
   }
