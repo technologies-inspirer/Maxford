@@ -2871,6 +2871,32 @@ window.PDF_BOOKS = [
     ],
     "title": "Number 5"
    },
+   "17": {
+    "url": "https://o2o.to/i/T9EF51KJZOWR",
+    "box": [
+     86.2,
+     10.9,
+     5.8,
+     4.5
+    ],
+    "videos": [
+     {
+      "id": "Kl3WP3AAs80",
+      "title": "Comparison of Sizes & 2D Shapes | Maths for Kids",
+      "label": "Comparison of Sizes & 2D Shapes"
+     },
+     {
+      "id": "eYhzufZNUVY",
+      "title": "Comparison of Sizes & 2D Shapes Teachers Guide | Maxford Global Learning",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "s7PmLAGNmi8",
+      "title": "Comparison of Sizes & 2D Shapes Parents Guide | Maxford Global Learning",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
    "19": {
     "url": "https://o2o.to/i/RP63ON1GTBE0",
     "box": [
@@ -3295,6 +3321,32 @@ window.PDF_BOOKS = [
      }
     ]
    },
+   "58": {
+    "url": "https://o2o.to/i/RXWSV0J9IU4N",
+    "box": [
+     84.4,
+     11.6,
+     5.7,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "MDwauqJzU18",
+      "title": "Sphere Shape for Students | Learn 3D Shapes | Maxford Global Math 4+",
+      "label": "Sphere"
+     },
+     {
+      "id": "F8tB4MLypMY",
+      "title": "Sphere Shape Teachers Guide | Teaching 3D Shapes | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "A2EhH6Dm-vM",
+      "title": "Sphere Shape Parents Guide | Learn 3D Shapes at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
    "59": {
     "url": "https://o2o.to/i/TD20BQYP654X",
     "box": [
@@ -3472,6 +3524,110 @@ window.PDF_BOOKS = [
      {
       "id": "S-Cdyc9-oVA",
       "title": "Few and Many Parents Guide | Maths Learning at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "88": {
+    "url": "https://o2o.to/i/P4YVH12KQTMG",
+    "box": [
+     84.4,
+     11.6,
+     5.6,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "WE8nqD689EM",
+      "title": "Cube Shape for Students | Learn 3D Shapes | Maxford Global Math 4+ Copy Title",
+      "label": "Cube"
+     },
+     {
+      "id": "tkNJp3srrr8",
+      "title": "Cube Shape Teachers Guide | Teaching 3D Shapes | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "wJLpoS9KGHI",
+      "title": "Cube Shape Parents Guide | Learn 3D Shapes at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "94": {
+    "url": "https://o2o.to/i/HT78KI1O5PDR",
+    "box": [
+     84.4,
+     11.6,
+     5.6,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "UzFNS6ny6XY",
+      "title": "Pyramid Shape | Learn 3D Shapes | Maxford Global Math 4+",
+      "label": "Pyramid"
+     },
+     {
+      "id": "bsitlh9cOEk",
+      "title": "Pyramid Shape Teachers Guide | Teaching 3D Shapes | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "B1J94D23gL4",
+      "title": "Pyramid Shape Parents Guide | Learn 3D Shapes at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "95": {
+    "url": "https://o2o.to/i/MBHJO09QYI4D",
+    "box": [
+     84.4,
+     11.6,
+     5.6,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "hP_omcM0_nQ",
+      "title": "Addition for Students | Learn Basic Addition | Maxford Global Math 4+",
+      "label": "Addition"
+     },
+     {
+      "id": "irplKIqTi8E",
+      "title": "Addition – Teachers Guide | Teaching Basic Addition | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "UoBwILbOBuc",
+      "title": "Addition Parents Guide | Learn Basic Addition at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "99": {
+    "url": "https://o2o.to/i/A71DWK568N4V",
+    "box": [
+     84.4,
+     11.6,
+     5.6,
+     4.4
+    ],
+    "videos": [
+     {
+      "id": "R6tGGGK7mt8",
+      "title": "Subtraction for Students | Learn Basic Subtraction | Maxford Global Math 4+",
+      "label": "Subtraction"
+     },
+     {
+      "id": "-YsBzm_HAIE",
+      "title": "Subtraction Teachers Guide | Teaching Basic Subtraction | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "h0yH7QFc3sk",
+      "title": "Subtraction Parents Guide | Learn Basic Subtraction at Home | Maxford Global Math 4+",
       "label": "Parent's Guide"
      }
     ]
@@ -3968,6 +4124,84 @@ window.PDF_BOOKS = [
      {
       "id": "v7_4t5L6NBI",
       "title": "Cuboid Shape & Revision Parents Guide | 3D Shapes | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "87": {
+    "box": [
+     12.5,
+     9.8,
+     5.7,
+     4.5
+    ],
+    "title": "",
+    "videos": [
+     {
+      "id": "cP72ES6beeM",
+      "title": "Odd One Out for Students | Find the Different Object | Maxford Global Math 4+",
+      "label": "Odd One Out"
+     },
+     {
+      "id": "zxB1bj7DlEQ",
+      "title": "Odd One Out Teachers Guide | Teaching Logical Thinking | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "asmM_uMV5S4",
+      "title": "Odd One Out Parents Guide | Develop Logical Thinking at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "90": {
+    "box": [
+     84.4,
+     11.6,
+     5.6,
+     4.4
+    ],
+    "title": "",
+    "videos": [
+     {
+      "id": "nxjaHa3thfs",
+      "title": "Counting from 41 to 100 for Students | Learn Numbers | Maxford Global Math 4+",
+      "label": "Numbers 41 to 100"
+     },
+     {
+      "id": "pLn5IqXXhQA",
+      "title": "Numbers 41 to 100 Teachers Guide | Counting and Number Recognition | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "Shph0r8JIE4",
+      "title": "Numbers 41 to 100 Parents Guide | Counting and Learning at Home | Maxford Global Math 4+",
+      "label": "Parent's Guide"
+     }
+    ]
+   },
+   "93": {
+    "box": [
+     84.4,
+     11.6,
+     5.6,
+     4.4
+    ],
+    "title": "",
+    "videos": [
+     {
+      "id": "nxjaHa3thfs",
+      "title": "Counting from 41 to 100 for Students | Learn Numbers | Maxford Global Math 4+",
+      "label": "Numbers 41 to 100"
+     },
+     {
+      "id": "pLn5IqXXhQA",
+      "title": "Numbers 41 to 100 Teachers Guide | Counting and Number Recognition | Maxford Global Math 4+",
+      "label": "Teacher's Guide"
+     },
+     {
+      "id": "Shph0r8JIE4",
+      "title": "Numbers 41 to 100 Parents Guide | Counting and Learning at Home | Maxford Global Math 4+",
       "label": "Parent's Guide"
      }
     ]
