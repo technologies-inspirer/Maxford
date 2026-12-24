@@ -1,3 +1,4 @@
+import extraQuestions from './questions-maxford-maths4-extra.js';
 // The writing grids on the printed Number practice pages.
 const practicePages = [6, 8, 10, 12, 14, 20, 22, 24, 26, 30, 46, 48, 50, 52, 54, 60, 62, 64, 66, 68];
 const grid = { x: 9, y: 12.2, w: 84.5, h: 34.4 };
@@ -103,6 +104,9 @@ for (const page of [83, 84, 85, 86, 89, 90]) {
     'digits', null, { x: 69, y: 11.3 })];
   questions[page][0].stepBGuide.examples = 5;
 }
+
+// The colour, match and choose exercises, written by tools/make_maxford_maths4.py from the printed pages.
+for (const [page, list] of Object.entries(extraQuestions)) (questions[page] ??= []).push(...list);
 
 window.BOOK_QUESTIONS = window.BOOK_QUESTIONS || {};
 window.BOOK_QUESTIONS['maxford-global-qaida-4-maths'] = questions;
