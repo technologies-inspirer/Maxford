@@ -322,20 +322,26 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
   }
 
   /* ---------- exercise questions: each question of a practice page opens on its own ----------
-     { type: 'question', kind: 'colour' | 'write' | 'match' | 'choose', title, say?, button: {x, y}, crop: {x, y, w, h},
-       dots?: [{ id, x, y }], lines?: [{ x, y, w, h }], options?: [{ x, y, w, h, correct }], hint?: {x, y},
+     { type: 'question', kind: 'colour' | 'write' | 'match' | 'choose' | 'tick', title, say?, button: {x, y}, crop: {x, y, w, h},
+       dots?: [{ id | ids, x, y }], lines?: [{ x, y, w, h }], options?: [{ x, y, w, h, correct }], hint?: {x, y},
+       rows?: [{ yes: {x, y, w, h}, no: {…} }], stars?: [{x, y, w, h}],
        sample?: { page, x, y, w, h } }  (positions in % of the page). A choose question rings each right answer tapped. A colour or write question opens its part of
      the page with the pencil and colours; a match question puts a dot by each thing, and the child draws a line
-     from a dot to the dot of its pair (the same id). */
-  const QUESTION_ICON = { colour: '🖍️', write: '✏️', match: '🔗', choose: '⭕' };
-  const QUESTION_LABEL = { colour: 'Colour', write: 'Write', match: 'Match', choose: 'Circle' };
-  const QUESTION_LABEL_UR = { colour: 'رنگ بھریں', write: 'لکھیں', match: 'ملائیں', choose: 'دائرہ' };
+     from a dot to the dot of its pair (the same id). Where several things share one answer — three groups of
+     pictures and the one number 5 — that answer's dot carries `ids`, the id of every line that ends on it.
+     A tick question is the printed checklist at the foot of a review page: the grown-up ticks Yes or No on each
+     of its rows (books/checklists.js, through src/data/books.js). */
+  const QUESTION_ICON = { colour: '🖍️', write: '✏️', match: '🔗', choose: '⭕', tick: '✅' };
+  const QUESTION_LABEL = { colour: 'Colour', write: 'Write', match: 'Match', choose: 'Circle', tick: 'Checklist' };
+  const QUESTION_LABEL_UR = { colour: 'رنگ بھریں', write: 'لکھیں', match: 'ملائیں', choose: 'دائرہ', tick: 'چیک لسٹ' };
   // what the question window tells the child, in the book's language
   const QSAY = {
     en: { again: 'Try again!', lines: 'Write on the lines!', trace: what => `Trace on the ${what}!`, inside: 'Colour inside a picture!', matched: 'Well done! You matched them all.',
-      found: 'Well done! You found them all.', use: (names, name) => [`Use ${names} for the ${name}!`, `Use ${names} for the ${name}. Look at the small picture.`], or: ' or ', like: 'Like this' },
+      found: 'Well done! You found them all.', use: (names, name) => [`Use ${names} for the ${name}!`, `Use ${names} for the ${name}. Look at the small picture.`], or: ' or ', like: 'Like this',
+      yes: 'Yes', no: 'No', ticked: 'Thank you! The checklist is filled in.' },
     ur: { again: 'دوبارہ کوشش کریں!', lines: 'لکیروں کے اندر لکھیں!', trace: () => 'حرف کے اوپر لکھیں!', inside: 'تصویر کے اندر رنگ بھریں!', matched: 'شاباش! آپ نے سب ملا لیا۔',
-      found: 'شاباش! آپ نے سب ڈھونڈ لیا۔', use: names => [`${names} رنگ لگائیں!`, `یہاں ${names} رنگ لگائیں۔ چھوٹی تصویر دیکھیں۔`], or: ' یا ', like: 'ایسے' }
+      found: 'شاباش! آپ نے سب ڈھونڈ لیا۔', use: names => [`${names} رنگ لگائیں!`, `یہاں ${names} رنگ لگائیں۔ چھوٹی تصویر دیکھیں۔`], or: ' یا ', like: 'ایسے',
+      yes: 'جی ہاں', no: 'جی نہیں', ticked: 'شکریہ! چیک لسٹ مکمل ہو گئی۔' }
   };
   function questionButton(book, idx, q, live) {
     const btn = el('button', { class: 'story-btn question-btn', style: `left:${q.button.x}%;top:${q.button.y}%`, 'aria-label': q.title,
@@ -394,9 +400,10 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         svg.append(l); return l;
       };
       const local = d => [(d.x - c.x) / c.w * 100, (d.y - c.y) / c.h * 100];
-      const pairs = new Set(q.dots.map(d => d.id)).size, joined = new Set();
+      const idsOf = d => d.ids || [d.id];
+      const pairs = new Set(q.dots.flatMap(idsOf)).size, joined = new Set();
       const dots = q.dots.map(d => {
-        const b = el('button', { class: 'match-dot', style: at(d.x, d.y), 'aria-label': `Dot ${d.id}` });
+        const b = el('button', { class: 'match-dot', style: at(d.x, d.y), 'aria-label': `Dot ${idsOf(d).join(' ')}` });
         b.dot = d; scene.append(b); return b;
       });
       let from = null, live = null;
@@ -424,10 +431,13 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         live.remove(); live = null;
         if (!near || near.d > 4) return;
         const end = near.b;
-        if (end.dot.id === start.dot.id && !end.classList.contains('done')) {
+        const id = idsOf(start.dot).find(i => !joined.has(i) && idsOf(end.dot).includes(i));
+        if (id && !end.classList.contains('done')) {
           line(local(start.dot), local(end.dot), 'joined');
-          // every dot of that pair is done (a letter may have a dot on each side)
-          dots.forEach(b => { if (b.dot.id === start.dot.id) b.classList.add('done'); }); joined.add(start.dot.id);
+          joined.add(id);
+          // a dot is done once every line that ends on it is drawn (a letter may have a dot on each side, and
+          // the one number three groups of pictures all point at waits for all three)
+          dots.forEach(b => { if (idsOf(b.dot).every(i => joined.has(i))) b.classList.add('done'); });
           if (joined.size === pairs) { chime('done'); feedback(ur ? ALL_DONE.ur : ALL_DONE.en); speak('', T.matched, null, el('div')); }
           else { chime('good'); feedback(praise()); }
         } else {
@@ -463,6 +473,50 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
           }
         });
         scene.append(b);
+      });
+      parts.push(said);
+    } else if (q.kind === 'tick') {
+      // the printed checklist, for the grown-up: Yes or No on each line, and in the Urdu books a mark out of five
+      // stars under them. Nothing here is right or wrong, so an answer is only remembered, and the last line
+      // answered finishes it. Tapping the other box of a line moves the tick there.
+      const rows = q.rows.map(() => []);
+      const answers = new Array(q.rows.length).fill(null);
+      const stars = [];
+      let told = false;
+      const check = () => {
+        if (answers.some(a => !a) || (q.stars?.length && !stars.some(s => s.classList.contains('ringed')))) return;
+        if (told) return;
+        told = true;
+        chime('done'); feedback(ur ? ALL_DONE.ur : ALL_DONE.en); speak('', T.ticked || T.found, null, el('div'));
+      };
+      const TICK_MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+      const STAR_MARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5-5.9-3.2-5.9 3.2 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+      // the mark is drawn in the box, not written in it, so it keeps the box's size whatever the screen
+      const hit = (r, label, cls, mark) => {
+        const b = el('button', { class: cls, 'aria-label': label, html: mark,
+          style: `${at(r.x, r.y)};width:${r.w / c.w * 100}%;height:${r.h / c.h * 100}%` });
+        scene.append(b); return b;
+      };
+      q.rows.forEach((row, i) => {
+        ['yes', 'no'].forEach(which => {
+          const b = hit(row[which], `${T[which] || which}, line ${i + 1}`, `tick-hit ${which}`, TICK_MARK);
+          b.addEventListener('click', () => {
+            rows[i].forEach(o => o.classList.remove('ringed'));
+            b.classList.add('ringed');
+            if (!answers[i]) chime('good');
+            answers[i] = which;
+            check();
+          });
+          rows[i].push(b);
+        });
+      });
+      (q.stars || []).forEach((s, i) => {
+        const b = hit(s, `${i + 1} of ${q.stars.length}`, 'tick-hit star', STAR_MARK);
+        b.addEventListener('click', () => {
+          stars.forEach((o, k) => o.classList.toggle('ringed', k <= i));
+          chime('good'); check();
+        });
+        stars.push(b);
       });
       parts.push(said);
     } else {
