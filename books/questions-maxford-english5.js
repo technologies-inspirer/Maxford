@@ -1,3 +1,4 @@
+import extraQuestions from './questions-maxford-english5-extra.js';
 // Writing areas measured from the printed Prep English worksheets.
 const box = (x, y, w, h) => ({ x, y, w, h });
 const rows = (x, top, width, height, count, spacing) =>
@@ -76,6 +77,9 @@ for (const [page, sentence, x, width, starts] of [
     'Read each sentence aloud, then copy it on the line below it.',
     starts.map(y => box(x, y, width, 5.04)));
 }
+
+// The match and choose exercises, written by tools/make_maxford_english5.py from the printed pages.
+for (const [page, list] of Object.entries(extraQuestions)) (questions[page] ??= []).push(...list);
 
 window.BOOK_QUESTIONS = window.BOOK_QUESTIONS || {};
 window.BOOK_QUESTIONS['maxford-global-qaida-5-english'] = questions;
