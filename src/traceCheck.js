@@ -154,12 +154,31 @@ export function orderedInkStrokes(ink, start) {
   }
   let first = 0;
   points.forEach((point, index) => { if (Math.hypot(point[0] - start[0], point[1] - start[1]) < Math.hypot(points[first][0] - start[0], points[first][1] - start[1])) first = index; });
-  const seen = new Set(), groups = [];
-  for (let i = 0; i < points.length; i++) {
-    if (seen.has(i)) continue;
-    const group = [i]; seen.add(i);
-    for (let k = 0; k < group.length; k++) for (const [next] of edges[group[k]]) if (!seen.has(next)) { seen.add(next); group.push(next); }
-    groups.push(group);
+  const components = () => {
+    const seen = new Set(), found = [];
+    for (let i = 0; i < points.length; i++) {
+      if (seen.has(i)) continue;
+      const group = [i]; seen.add(i);
+      for (let k = 0; k < group.length; k++) for (const [next] of edges[group[k]]) if (!seen.has(next)) { seen.add(next); group.push(next); }
+      found.push(group);
+    }
+    return found;
+  };
+  let groups = components();
+  // A dotted ring (the "a" or "o" of a workbook) can break into pieces where the dashes are far apart. Join big pieces
+  // across a gap of a few dashes; small ones (the dot of an "i" or "j") stay separate strokes.
+  const bridge = (ink.step || 3) * 8, big = 5;
+  for (let joined = true; joined;) {
+    joined = false;
+    let best = null;
+    for (let a = 0; a < groups.length; a++) for (let b = a + 1; b < groups.length; b++) {
+      if (groups[a].length < big || groups[b].length < big) continue;
+      for (const i of groups[a]) for (const j of groups[b]) {
+        const gap = Math.hypot(points[i][0] - points[j][0], points[i][1] - points[j][1]);
+        if (gap <= bridge && (!best || gap < best[0])) best = [gap, i, j];
+      }
+    }
+    if (best) { edges[best[1]].push([best[2], best[0]]); edges[best[2]].push([best[1], best[0]]); groups = components(); joined = true; }
   }
   groups.sort((a, b) => Number(b.includes(first)) - Number(a.includes(first)) || b.length - a.length);
   const strokes = [];
