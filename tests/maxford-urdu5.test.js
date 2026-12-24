@@ -8,9 +8,11 @@ globalThis.window = {};
 await import('../books/library.js');
 await import('../books/activities-maxford-urdu5.js');
 await import('../books/questions-maxford-urdu5.js');
+await import('../books/checklists.js');
 const [book] = getLearningBooks(window.PDF_BOOKS, { classId: 'prep', seriesId: 'maxford', subjectId: 'urdu' });
 const questions = window.BOOK_QUESTIONS[id];
 const games = window.BOOK_ACTIVITIES[id];
+const checklists = window.BOOK_CHECKLISTS[id];
 
 test('only printed QR codes with linked videos get playback buttons', () => {
   const printed = JSON.parse(readFileSync(new URL(`../${book.dir}/qr.json`, import.meta.url), 'utf8'));
@@ -37,9 +39,11 @@ test('Prep Urdu has 110 reader pages and preserves right-to-left order', () => {
 
 test('printed exercises have their activities and reference-only pages stay clear', () => {
   const readOnly = new Set([1, 6, 8, 24]);
+  // page 110 is the printed checklist, which comes from books/checklists.js rather than this book's file
   for (let page = 1; page <= book.pages; page++) {
-    assert.equal(Boolean(questions[page]?.length), !readOnly.has(page), `page ${page}`);
+    assert.equal(Boolean(questions[page]?.length || checklists[page]), !readOnly.has(page), `page ${page}`);
   }
+  assert.equal(checklists[110].rows.length, 28);
   assert.deepEqual(Object.keys(games), ['10', '11']);
   assert.deepEqual(questions[60].find(item => item.kind === 'colour').parts.map(part => part.part),
     ['سیب', 'وہیل', 'کیلا', 'پتّا', 'مالٹا', 'کوّا']);
