@@ -149,6 +149,584 @@ export default {
    ]
   }
  ],
+ "15": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Count and colour the right number.",
+   "say": "Count the things in each box. Tap the number that tells how many.",
+   "button": {
+    "x": 51.5,
+    "y": 9.6
+   },
+   "crop": {
+    "x": 8.5,
+    "y": 11.8,
+    "w": 86.0,
+    "h": 20.8
+   },
+   "options": [
+    {
+     "x": 12.6,
+     "y": 26.85,
+     "w": 5.6,
+     "h": 4.3,
+     "correct": false,
+     "label": "3"
+    },
+    {
+     "x": 19.8,
+     "y": 26.85,
+     "w": 5.6,
+     "h": 4.3,
+     "correct": true,
+     "label": "4"
+    },
+    {
+     "x": 27.0,
+     "y": 26.85,
+     "w": 5.6,
+     "h": 4.3,
+     "correct": false,
+     "label": "5"
+    },
+    {
+     "x": 40.5,
+     "y": 26.85,
+     "w": 5.6,
+     "h": 4.3,
+     "correct": true,
+     "label": "3"
+    },
+    {
+     "x": 47.7,
+     "y": 26.85,
+     "w": 5.6,
+     "h": 4.3,
+     "correct": false,
+     "label": "4"
+    },
+    {
+     "x": 54.9,
+     "y": 26.85,
+     "w": 5.6,
+     "h": 4.3,
+     "correct": false,
+     "label": "5"
+    },
+    {
+     "x": 68.3,
+     "y": 26.85,
+     "w": 5.6,
+     "h": 4.3,
+     "correct": false,
+     "label": "3"
+    },
+    {
+     "x": 75.5,
+     "y": 26.85,
+     "w": 5.6,
+     "h": 4.3,
+     "correct": false,
+     "label": "4"
+    },
+    {
+     "x": 82.7,
+     "y": 26.85,
+     "w": 5.6,
+     "h": 4.3,
+     "correct": true,
+     "label": "5"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "kind": "match",
+   "title": "Count and connect each group to the correct number.",
+   "say": "Count each group, then draw a line from it to the number that tells how many.",
+   "button": {
+    "x": 50.5,
+    "y": 56.0
+   },
+   "crop": {
+    "x": 9.0,
+    "y": 58.2,
+    "w": 83.0,
+    "h": 31.6
+   },
+   "dots": [
+    {
+     "id": "strawberries",
+     "x": 20.5,
+     "y": 63.1
+    },
+    {
+     "id": "balls",
+     "x": 20.5,
+     "y": 73.9
+    },
+    {
+     "id": "squirrels",
+     "x": 20.5,
+     "y": 84.7
+    },
+    {
+     "id": "stars",
+     "x": 81.3,
+     "y": 63.1
+    },
+    {
+     "id": "almonds",
+     "x": 81.3,
+     "y": 73.9
+    },
+    {
+     "id": "apples",
+     "x": 81.3,
+     "y": 84.7
+    },
+    {
+     "ids": [
+      "balls",
+      "stars",
+      "apples"
+     ],
+     "x": 50.9,
+     "y": 66.0
+    },
+    {
+     "ids": [
+      "strawberries",
+      "squirrels",
+      "almonds"
+     ],
+     "x": 50.9,
+     "y": 75.4
+    }
+   ]
+  }
+ ],
+ "16": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Colour as many squares as there are objects in each group.",
+   "say": "Count the things in the row, then fill that many squares, starting from the left.",
+   "button": {
+    "x": 49.0,
+    "y": 11.0
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 13.2,
+    "w": 82.0,
+    "h": 58.3
+   },
+   "options": [
+    {
+     "x": 53.92,
+     "y": 14.01,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 14.01,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 14.01,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 14.01,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 14.01,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 5"
+    },
+    {
+     "x": 53.92,
+     "y": 17.73,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 17.73,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 17.73,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 17.73,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 17.73,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 5"
+    },
+    {
+     "x": 53.92,
+     "y": 26.51,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 26.51,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 26.51,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 26.51,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 26.51,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 5"
+    },
+    {
+     "x": 53.92,
+     "y": 30.23,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 30.23,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 30.23,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 30.23,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 30.23,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 5"
+    },
+    {
+     "x": 53.92,
+     "y": 38.81,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 38.81,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 38.81,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 38.81,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 38.81,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 5"
+    },
+    {
+     "x": 53.92,
+     "y": 42.53,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 42.53,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 42.53,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 42.53,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 42.53,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 5"
+    },
+    {
+     "x": 53.92,
+     "y": 50.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 50.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 50.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 50.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 50.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 5"
+    },
+    {
+     "x": 53.92,
+     "y": 54.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 54.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 54.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 54.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 54.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 5"
+    },
+    {
+     "x": 53.92,
+     "y": 63.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 63.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 63.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 63.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 63.41,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 5"
+    },
+    {
+     "x": 53.92,
+     "y": 67.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 1"
+    },
+    {
+     "x": 58.56,
+     "y": 67.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 2"
+    },
+    {
+     "x": 63.2,
+     "y": 67.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 3"
+    },
+    {
+     "x": 67.84,
+     "y": 67.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 4"
+    },
+    {
+     "x": 72.48,
+     "y": 67.13,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 5"
+    }
+   ]
+  }
+ ],
  "20": [
   {
    "type": "question",
