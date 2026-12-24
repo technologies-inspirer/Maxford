@@ -141,7 +141,9 @@ GROUPS = [   # (what it is, which column, which row, how many)
 ]
 dots = [{'id': name, 'x': x, 'y': ROW_Y[row]} for name, x, row, _ in GROUPS]
 for count, (x, y) in ((4, FOUR), (5, FIVE)):
-    dots.append({'ids': [name for name, _, _, n in GROUPS if n == count], 'x': x, 'y': y})
+    # one dot on each side of the printed number, so that neither hides it
+    ids = [name for name, _, _, n in GROUPS if n == count]
+    dots += [{'ids': ids, 'x': x - 4.5, 'y': y}, {'ids': ids, 'x': x + 4.5, 'y': y}]
 QUESTIONS.setdefault(15, []).append(match(
     'Count and connect each group to the correct number.',
     'Count each group, then draw a line from it to the number that tells how many.',
@@ -164,6 +166,75 @@ QUESTIONS.setdefault(16, []).append(choose(
     'Colour as many squares as there are objects in each group.',
     'Count the things in the row, then fill that many squares, starting from the left.',
     [8.0, 13.2, 82.0, 58.3], options))
+
+
+# ---------- "Write 'B' for the biggest" and "Write 'S' for the shortest" ----------
+# Three animals with an empty circle beside each. The child taps the circle of the one the page asks for.
+BIGGEST = {   # page: (title, say, the three circles left to right, which one is right)
+    17: ("Write 'B' for the biggest.", 'Look at the three animals. Tap the circle beside the biggest one.',
+         ((31.8, 86.4), (59.0, 86.6), (81.5, 86.6)), 0, ('the elephant', 'the lion', 'the deer')),
+    28: ("Write 'S' for the shortest.", 'Look at the three animals. Tap the circle beside the shortest one.',
+         ((26.7, 87.9), (54.5, 88.1), (84.4, 88.0)), 1, ('the cat', 'the squirrel', 'the goat')),
+}
+for page, (title, say, circles, right, names) in BIGGEST.items():
+    QUESTIONS.setdefault(page, []).append(choose(title, say, [8.0, 73.0, 84.0, 18.0], [
+        (x, y, 5.6, 4.6, i == right, names[i]) for i, (x, y) in enumerate(circles)]))
+
+
+# ---------- "Colour as many squares as there are objects in each group" on Review page 32 (printed 33) ----------
+ROWS32 = [(14.2, 'bees', 7), (26.6, 'balls', 10), (39.2, 'bananas', 8), (52.1, 'strawberries', 6), (64.5, 'pencils', 9)]
+options = []
+for top, _, count in ROWS32:
+    for row in range(2):
+        for column in range(5):
+            options.append((57.2 + 4.65 * (column + .5), top + 1.85 + row * 3.7, 4.4, 3.5,
+                            row * 5 + column < count, f'square {row * 5 + column + 1}'))
+QUESTIONS.setdefault(32, []).append(choose(
+    'Colour as many squares as there are objects in each group.',
+    'Count the things in the row, then fill that many squares, starting from the left.',
+    [4.0, 13.5, 86.0, 58.8], options))
+
+
+# ---------- "Connect each object to the figure that has the same shape" (page 18, printed 19) ----------
+# The picture frame and the rectangle are joined on the page already, so the child draws the other three.
+QUESTIONS.setdefault(18, []).append(match(
+    'Connect each object to the figure that has the same shape.',
+    'Look at each thing, then draw a line to the shape it is made of.',
+    [{'id': 'circle', 'x': 42.2, 'y': 18.7}, {'id': 'circle', 'x': 82.2, 'y': 38.8},     # the clock
+     {'id': 'square', 'x': 62.0, 'y': 18.3}, {'id': 'square', 'x': 19.8, 'y': 39.3},     # the gift
+     {'id': 'triangle', 'x': 82.2, 'y': 18.4}, {'id': 'triangle', 'x': 39.2, 'y': 38.6}],  # the road sign
+    [10.0, 13.5, 82.0, 30.0]))
+
+
+# ---------- "How many are there? Connect each group to the correct number" (Review page 31, printed 32) ----------
+GROUPS31 = [('chicks', 25.2, 19.0, 5), ('bananas', 25.2, 30.5, 7), ('the empty box', 25.2, 42.0, 0),
+            ('stars', 76.9, 19.0, 8), ('strawberries', 76.9, 30.5, 2), ('bees', 76.9, 42.0, 9)]
+NUMBER_Y31 = {8: 16.0, 7: 21.9, 0: 27.7, 9: 33.6, 5: 39.5, 2: 45.4}   # the discs down the middle of the page
+dots = [{'id': name, 'x': x, 'y': y} for name, x, y, _ in GROUPS31]
+# a dot on each side of the printed number, so that neither hides it
+dots += [{'id': name, 'x': 51.0 + side, 'y': NUMBER_Y31[count]}
+         for name, _, _, count in GROUPS31 for side in (-2.6, 2.6)]
+QUESTIONS.setdefault(31, []).append(match(
+    'How many are there? Connect each group to the correct number.',
+    'Count the things in each box, then draw a line to the number that tells how many.',
+    dots, [8.5, 12.0, 85.0, 37.5]))
+
+
+# ---------- "Match the numbers with their names" (page 43, printed 44) ----------
+NAMES43 = ['seven', 'three', 'nine', 'ten', 'eight', 'two', 'four', 'one', 'six', 'five']
+ROW_Y43 = (15.0, 22.9, 30.7, 38.5, 46.4, 54.2, 62.0, 69.8, 77.7, 85.5)
+NUMBER_NAME = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+dots = []
+for i, number in enumerate(NUMBER_NAME):
+    dots.append({'id': number, 'x': 18.6, 'y': ROW_Y43[i]})                       # the printed numeral 1 to 10
+    dots.append({'id': number, 'x': 69.9, 'y': ROW_Y43[NAMES43.index(number)]})   # its name, in the printed order
+QUESTIONS.setdefault(43, []).append(match(
+    'Match the numbers with their names.',
+    'Draw a line from each number to its name.',
+    dots, [7.0, 12.0, 86.0, 78.0]))
+
+# Page 34's "Circle the correct number" is left out: the three boxes there show one cube, one ten rod and one
+# more ten rod, and none of the numbers printed under them (11 12 13, 11 13 18, 19 12 18) is what they hold.
 
 
 def build():

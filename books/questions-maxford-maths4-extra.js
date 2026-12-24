@@ -292,7 +292,16 @@ export default {
       "stars",
       "apples"
      ],
-     "x": 50.9,
+     "x": 46.4,
+     "y": 66.0
+    },
+    {
+     "ids": [
+      "balls",
+      "stars",
+      "apples"
+     ],
+     "x": 55.4,
      "y": 66.0
     },
     {
@@ -301,7 +310,16 @@ export default {
       "squirrels",
       "almonds"
      ],
-     "x": 50.9,
+     "x": 46.4,
+     "y": 75.4
+    },
+    {
+     "ids": [
+      "strawberries",
+      "squirrels",
+      "almonds"
+     ],
+     "x": 55.4,
      "y": 75.4
     }
    ]
@@ -727,6 +745,100 @@ export default {
    ]
   }
  ],
+ "17": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Write 'B' for the biggest.",
+   "say": "Look at the three animals. Tap the circle beside the biggest one.",
+   "button": {
+    "x": 50.0,
+    "y": 70.8
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 73.0,
+    "w": 84.0,
+    "h": 18.0
+   },
+   "options": [
+    {
+     "x": 29.0,
+     "y": 84.1,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "the elephant"
+    },
+    {
+     "x": 56.2,
+     "y": 84.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "the lion"
+    },
+    {
+     "x": 78.7,
+     "y": 84.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "the deer"
+    }
+   ]
+  }
+ ],
+ "18": [
+  {
+   "type": "question",
+   "kind": "match",
+   "title": "Connect each object to the figure that has the same shape.",
+   "say": "Look at each thing, then draw a line to the shape it is made of.",
+   "button": {
+    "x": 51.0,
+    "y": 11.3
+   },
+   "crop": {
+    "x": 10.0,
+    "y": 13.5,
+    "w": 82.0,
+    "h": 30.0
+   },
+   "dots": [
+    {
+     "id": "circle",
+     "x": 42.2,
+     "y": 18.7
+    },
+    {
+     "id": "circle",
+     "x": 82.2,
+     "y": 38.8
+    },
+    {
+     "id": "square",
+     "x": 62.0,
+     "y": 18.3
+    },
+    {
+     "id": "square",
+     "x": 19.8,
+     "y": 39.3
+    },
+    {
+     "id": "triangle",
+     "x": 82.2,
+     "y": 18.4
+    },
+    {
+     "id": "triangle",
+     "x": 39.2,
+     "y": 38.6
+    }
+   ]
+  }
+ ],
  "20": [
   {
    "type": "question",
@@ -886,6 +998,700 @@ export default {
       "#7b5ea7",
       "#ff8fab"
      ]
+    }
+   ]
+  }
+ ],
+ "28": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Write 'S' for the shortest.",
+   "say": "Look at the three animals. Tap the circle beside the shortest one.",
+   "button": {
+    "x": 50.0,
+    "y": 70.8
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 73.0,
+    "w": 84.0,
+    "h": 18.0
+   },
+   "options": [
+    {
+     "x": 23.9,
+     "y": 85.6,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "the cat"
+    },
+    {
+     "x": 51.7,
+     "y": 85.8,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "the squirrel"
+    },
+    {
+     "x": 81.6,
+     "y": 85.7,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "the goat"
+    }
+   ]
+  }
+ ],
+ "31": [
+  {
+   "type": "question",
+   "kind": "match",
+   "title": "How many are there? Connect each group to the correct number.",
+   "say": "Count the things in each box, then draw a line to the number that tells how many.",
+   "button": {
+    "x": 51.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 8.5,
+    "y": 12.0,
+    "w": 85.0,
+    "h": 37.5
+   },
+   "dots": [
+    {
+     "id": "chicks",
+     "x": 25.2,
+     "y": 19.0
+    },
+    {
+     "id": "bananas",
+     "x": 25.2,
+     "y": 30.5
+    },
+    {
+     "id": "the empty box",
+     "x": 25.2,
+     "y": 42.0
+    },
+    {
+     "id": "stars",
+     "x": 76.9,
+     "y": 19.0
+    },
+    {
+     "id": "strawberries",
+     "x": 76.9,
+     "y": 30.5
+    },
+    {
+     "id": "bees",
+     "x": 76.9,
+     "y": 42.0
+    },
+    {
+     "id": "chicks",
+     "x": 48.4,
+     "y": 39.5
+    },
+    {
+     "id": "chicks",
+     "x": 53.6,
+     "y": 39.5
+    },
+    {
+     "id": "bananas",
+     "x": 48.4,
+     "y": 21.9
+    },
+    {
+     "id": "bananas",
+     "x": 53.6,
+     "y": 21.9
+    },
+    {
+     "id": "the empty box",
+     "x": 48.4,
+     "y": 27.7
+    },
+    {
+     "id": "the empty box",
+     "x": 53.6,
+     "y": 27.7
+    },
+    {
+     "id": "stars",
+     "x": 48.4,
+     "y": 16.0
+    },
+    {
+     "id": "stars",
+     "x": 53.6,
+     "y": 16.0
+    },
+    {
+     "id": "strawberries",
+     "x": 48.4,
+     "y": 45.4
+    },
+    {
+     "id": "strawberries",
+     "x": 53.6,
+     "y": 45.4
+    },
+    {
+     "id": "bees",
+     "x": 48.4,
+     "y": 33.6
+    },
+    {
+     "id": "bees",
+     "x": 53.6,
+     "y": 33.6
+    }
+   ]
+  }
+ ],
+ "32": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Colour as many squares as there are objects in each group.",
+   "say": "Count the things in the row, then fill that many squares, starting from the left.",
+   "button": {
+    "x": 47.0,
+    "y": 11.3
+   },
+   "crop": {
+    "x": 4.0,
+    "y": 13.5,
+    "w": 86.0,
+    "h": 58.8
+   },
+   "options": [
+    {
+     "x": 57.33,
+     "y": 14.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 61.97,
+     "y": 14.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 66.62,
+     "y": 14.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 71.28,
+     "y": 14.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 75.92,
+     "y": 14.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 5"
+    },
+    {
+     "x": 57.33,
+     "y": 18.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 6"
+    },
+    {
+     "x": 61.97,
+     "y": 18.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 7"
+    },
+    {
+     "x": 66.62,
+     "y": 18.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 8"
+    },
+    {
+     "x": 71.28,
+     "y": 18.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 9"
+    },
+    {
+     "x": 75.92,
+     "y": 18.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 10"
+    },
+    {
+     "x": 57.33,
+     "y": 26.7,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 61.97,
+     "y": 26.7,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 66.62,
+     "y": 26.7,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 71.28,
+     "y": 26.7,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 75.92,
+     "y": 26.7,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 5"
+    },
+    {
+     "x": 57.33,
+     "y": 30.4,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 6"
+    },
+    {
+     "x": 61.97,
+     "y": 30.4,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 7"
+    },
+    {
+     "x": 66.62,
+     "y": 30.4,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 8"
+    },
+    {
+     "x": 71.28,
+     "y": 30.4,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 9"
+    },
+    {
+     "x": 75.92,
+     "y": 30.4,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 10"
+    },
+    {
+     "x": 57.33,
+     "y": 39.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 61.97,
+     "y": 39.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 66.62,
+     "y": 39.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 71.28,
+     "y": 39.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 75.92,
+     "y": 39.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 5"
+    },
+    {
+     "x": 57.33,
+     "y": 43.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 6"
+    },
+    {
+     "x": 61.97,
+     "y": 43.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 7"
+    },
+    {
+     "x": 66.62,
+     "y": 43.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 8"
+    },
+    {
+     "x": 71.28,
+     "y": 43.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 9"
+    },
+    {
+     "x": 75.92,
+     "y": 43.0,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 10"
+    },
+    {
+     "x": 57.33,
+     "y": 52.2,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 61.97,
+     "y": 52.2,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 66.62,
+     "y": 52.2,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 71.28,
+     "y": 52.2,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 75.92,
+     "y": 52.2,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 5"
+    },
+    {
+     "x": 57.33,
+     "y": 55.9,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 6"
+    },
+    {
+     "x": 61.97,
+     "y": 55.9,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 7"
+    },
+    {
+     "x": 66.62,
+     "y": 55.9,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 8"
+    },
+    {
+     "x": 71.28,
+     "y": 55.9,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 9"
+    },
+    {
+     "x": 75.92,
+     "y": 55.9,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 10"
+    },
+    {
+     "x": 57.33,
+     "y": 64.6,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 61.97,
+     "y": 64.6,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 66.62,
+     "y": 64.6,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 71.28,
+     "y": 64.6,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 75.92,
+     "y": 64.6,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 5"
+    },
+    {
+     "x": 57.33,
+     "y": 68.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 6"
+    },
+    {
+     "x": 61.97,
+     "y": 68.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 7"
+    },
+    {
+     "x": 66.62,
+     "y": 68.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 8"
+    },
+    {
+     "x": 71.28,
+     "y": 68.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 9"
+    },
+    {
+     "x": 75.92,
+     "y": 68.3,
+     "w": 4.4,
+     "h": 3.5,
+     "correct": false,
+     "label": "square 10"
+    }
+   ]
+  }
+ ],
+ "43": [
+  {
+   "type": "question",
+   "kind": "match",
+   "title": "Match the numbers with their names.",
+   "say": "Draw a line from each number to its name.",
+   "button": {
+    "x": 50.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 7.0,
+    "y": 12.0,
+    "w": 86.0,
+    "h": 78.0
+   },
+   "dots": [
+    {
+     "id": "one",
+     "x": 18.6,
+     "y": 15.0
+    },
+    {
+     "id": "one",
+     "x": 69.9,
+     "y": 69.8
+    },
+    {
+     "id": "two",
+     "x": 18.6,
+     "y": 22.9
+    },
+    {
+     "id": "two",
+     "x": 69.9,
+     "y": 54.2
+    },
+    {
+     "id": "three",
+     "x": 18.6,
+     "y": 30.7
+    },
+    {
+     "id": "three",
+     "x": 69.9,
+     "y": 22.9
+    },
+    {
+     "id": "four",
+     "x": 18.6,
+     "y": 38.5
+    },
+    {
+     "id": "four",
+     "x": 69.9,
+     "y": 62.0
+    },
+    {
+     "id": "five",
+     "x": 18.6,
+     "y": 46.4
+    },
+    {
+     "id": "five",
+     "x": 69.9,
+     "y": 85.5
+    },
+    {
+     "id": "six",
+     "x": 18.6,
+     "y": 54.2
+    },
+    {
+     "id": "six",
+     "x": 69.9,
+     "y": 77.7
+    },
+    {
+     "id": "seven",
+     "x": 18.6,
+     "y": 62.0
+    },
+    {
+     "id": "seven",
+     "x": 69.9,
+     "y": 15.0
+    },
+    {
+     "id": "eight",
+     "x": 18.6,
+     "y": 69.8
+    },
+    {
+     "id": "eight",
+     "x": 69.9,
+     "y": 46.4
+    },
+    {
+     "id": "nine",
+     "x": 18.6,
+     "y": 77.7
+    },
+    {
+     "id": "nine",
+     "x": 69.9,
+     "y": 30.7
+    },
+    {
+     "id": "ten",
+     "x": 18.6,
+     "y": 85.5
+    },
+    {
+     "id": "ten",
+     "x": 69.9,
+     "y": 38.5
     }
    ]
   }
