@@ -2115,5 +2115,1863 @@ export default {
     }
    ]
   }
+ ],
+ "55": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Circle the number 15.",
+   "say": "Find every 15 on the page and tap it.",
+   "button": {
+    "x": 51.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 7.0,
+    "y": 12.0,
+    "w": 88.0,
+    "h": 24.0
+   },
+   "options": [
+    {
+     "x": 14.3,
+     "y": 15.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "8"
+    },
+    {
+     "x": 30.7,
+     "y": 15.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": true,
+     "label": "15"
+    },
+    {
+     "x": 47.6,
+     "y": 15.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "7"
+    },
+    {
+     "x": 64.1,
+     "y": 15.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "16"
+    },
+    {
+     "x": 80.3,
+     "y": 15.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 14.3,
+     "y": 21.2,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "9"
+    },
+    {
+     "x": 30.7,
+     "y": 21.2,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "5"
+    },
+    {
+     "x": 47.6,
+     "y": 21.2,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 64.1,
+     "y": 21.2,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": true,
+     "label": "15"
+    },
+    {
+     "x": 80.3,
+     "y": 21.2,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "17"
+    },
+    {
+     "x": 14.3,
+     "y": 28.4,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "12"
+    },
+    {
+     "x": 30.7,
+     "y": 28.4,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "16"
+    },
+    {
+     "x": 47.6,
+     "y": 28.4,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": true,
+     "label": "15"
+    },
+    {
+     "x": 64.1,
+     "y": 28.4,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "3"
+    },
+    {
+     "x": 80.3,
+     "y": 28.4,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "4"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Count the objects in each group and colour the circle with the correct number.",
+   "say": "Count the things in each group, then tap the number that tells how many.",
+   "button": {
+    "x": 50.5,
+    "y": 40.8
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 43.0,
+    "w": 85.0,
+    "h": 25.0
+   },
+   "options": [
+    {
+     "x": 16.2,
+     "y": 61.9,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "10, under the flowers"
+    },
+    {
+     "x": 25.9,
+     "y": 61.9,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": true,
+     "label": "12, under the flowers"
+    },
+    {
+     "x": 35.6,
+     "y": 61.9,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "15, under the flowers"
+    },
+    {
+     "x": 59.1,
+     "y": 61.8,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "10, under the stars"
+    },
+    {
+     "x": 68.9,
+     "y": 61.8,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "12, under the stars"
+    },
+    {
+     "x": 78.6,
+     "y": 61.8,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": true,
+     "label": "14, under the stars"
+    }
+   ]
+  }
+ ],
+ "56": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Colour as many squares as there are objects in each group.",
+   "say": "Count the things in the row, then fill that many squares, starting from the left.",
+   "button": {
+    "x": 47.0,
+    "y": 35.8
+   },
+   "crop": {
+    "x": 4.0,
+    "y": 38.0,
+    "w": 86.0,
+    "h": 36.5
+   },
+   "options": [
+    {
+     "x": 57.25,
+     "y": 39.6,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 61.35,
+     "y": 39.6,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 65.45,
+     "y": 39.6,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 69.55,
+     "y": 39.6,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 73.65,
+     "y": 39.6,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 5"
+    },
+    {
+     "x": 77.75,
+     "y": 39.6,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 6"
+    },
+    {
+     "x": 57.25,
+     "y": 43.3,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 7"
+    },
+    {
+     "x": 61.35,
+     "y": 43.3,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 8"
+    },
+    {
+     "x": 65.45,
+     "y": 43.3,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 9"
+    },
+    {
+     "x": 69.55,
+     "y": 43.3,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 10"
+    },
+    {
+     "x": 73.65,
+     "y": 43.3,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 11"
+    },
+    {
+     "x": 77.75,
+     "y": 43.3,
+     "w": 3.8,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 12"
+    },
+    {
+     "x": 57.25,
+     "y": 52.9,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 61.87,
+     "y": 52.9,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 66.49,
+     "y": 52.9,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 71.11,
+     "y": 52.9,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 75.73,
+     "y": 52.9,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 5"
+    },
+    {
+     "x": 57.25,
+     "y": 56.6,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 6"
+    },
+    {
+     "x": 61.87,
+     "y": 56.6,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 7"
+    },
+    {
+     "x": 66.49,
+     "y": 56.6,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 8"
+    },
+    {
+     "x": 71.11,
+     "y": 56.6,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 9"
+    },
+    {
+     "x": 75.73,
+     "y": 56.6,
+     "w": 4.32,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 10"
+    },
+    {
+     "x": 57.25,
+     "y": 66.1,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 1"
+    },
+    {
+     "x": 60.82,
+     "y": 66.1,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 2"
+    },
+    {
+     "x": 64.39,
+     "y": 66.1,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 3"
+    },
+    {
+     "x": 67.96,
+     "y": 66.1,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 4"
+    },
+    {
+     "x": 71.53,
+     "y": 66.1,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 5"
+    },
+    {
+     "x": 75.1,
+     "y": 66.1,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 6"
+    },
+    {
+     "x": 78.67,
+     "y": 66.1,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 7"
+    },
+    {
+     "x": 57.25,
+     "y": 69.8,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 8"
+    },
+    {
+     "x": 60.82,
+     "y": 69.8,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 9"
+    },
+    {
+     "x": 64.39,
+     "y": 69.8,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 10"
+    },
+    {
+     "x": 67.96,
+     "y": 69.8,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 11"
+    },
+    {
+     "x": 71.53,
+     "y": 69.8,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 12"
+    },
+    {
+     "x": 75.1,
+     "y": 69.8,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 13"
+    },
+    {
+     "x": 78.67,
+     "y": 69.8,
+     "w": 3.27,
+     "h": 3.5,
+     "correct": true,
+     "label": "square 14"
+    }
+   ]
+  }
+ ],
+ "57": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Write 'L' for the longest.",
+   "say": "Look at the three vehicles. Tap the box beside the longest one.",
+   "button": {
+    "x": 50.0,
+    "y": 70.8
+   },
+   "crop": {
+    "x": 5.0,
+    "y": 73.0,
+    "w": 90.0,
+    "h": 19.0
+   },
+   "options": [
+    {
+     "x": 31.05,
+     "y": 85.2,
+     "w": 7.5,
+     "h": 5.2,
+     "correct": true,
+     "label": "the bus"
+    },
+    {
+     "x": 59.9,
+     "y": 85.2,
+     "w": 7.4,
+     "h": 5.2,
+     "correct": false,
+     "label": "the van"
+    },
+    {
+     "x": 85.55,
+     "y": 85.2,
+     "w": 7.5,
+     "h": 5.2,
+     "correct": false,
+     "label": "the car"
+    }
+   ]
+  }
+ ],
+ "69": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Circle the number 18.",
+   "say": "Find every 18 on the page and tap it.",
+   "button": {
+    "x": 51.0,
+    "y": 8.8
+   },
+   "crop": {
+    "x": 7.0,
+    "y": 11.0,
+    "w": 88.0,
+    "h": 24.0
+   },
+   "options": [
+    {
+     "x": 14.5,
+     "y": 14.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": true,
+     "label": "18"
+    },
+    {
+     "x": 30.8,
+     "y": 14.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "12"
+    },
+    {
+     "x": 47.8,
+     "y": 14.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "16"
+    },
+    {
+     "x": 64.2,
+     "y": 14.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": true,
+     "label": "18"
+    },
+    {
+     "x": 80.2,
+     "y": 14.1,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "20"
+    },
+    {
+     "x": 14.5,
+     "y": 20.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 30.8,
+     "y": 20.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "14"
+    },
+    {
+     "x": 47.8,
+     "y": 20.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": true,
+     "label": "18"
+    },
+    {
+     "x": 64.2,
+     "y": 20.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "15"
+    },
+    {
+     "x": 80.2,
+     "y": 20.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": true,
+     "label": "18"
+    },
+    {
+     "x": 14.5,
+     "y": 26.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": true,
+     "label": "18"
+    },
+    {
+     "x": 30.8,
+     "y": 26.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "13"
+    },
+    {
+     "x": 47.8,
+     "y": 26.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 64.2,
+     "y": 26.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": true,
+     "label": "18"
+    },
+    {
+     "x": 80.2,
+     "y": 26.3,
+     "w": 7.0,
+     "h": 5.0,
+     "correct": false,
+     "label": "17"
+    }
+   ]
+  },
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Count the objects in each group and colour the circle with the correct number.",
+   "say": "Count the things in each group, then tap the number that tells how many.",
+   "button": {
+    "x": 51.0,
+    "y": 36.8
+   },
+   "crop": {
+    "x": 7.0,
+    "y": 39.0,
+    "w": 88.0,
+    "h": 50.0
+   },
+   "options": [
+    {
+     "x": 16.2,
+     "y": 58.5,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": true,
+     "label": "18, under the flowers"
+    },
+    {
+     "x": 25.9,
+     "y": 58.5,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "15, under the flowers"
+    },
+    {
+     "x": 35.6,
+     "y": 58.5,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "13, under the flowers"
+    },
+    {
+     "x": 59.1,
+     "y": 58.5,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "19, under the watches"
+    },
+    {
+     "x": 68.8,
+     "y": 58.5,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": true,
+     "label": "20, under the watches"
+    },
+    {
+     "x": 78.5,
+     "y": 58.5,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "12, under the watches"
+    },
+    {
+     "x": 16.2,
+     "y": 83.7,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": true,
+     "label": "19, under the balloons"
+    },
+    {
+     "x": 25.9,
+     "y": 83.7,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "15, under the balloons"
+    },
+    {
+     "x": 35.6,
+     "y": 83.7,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "16, under the balloons"
+    },
+    {
+     "x": 59.1,
+     "y": 83.7,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "20, under the birds"
+    },
+    {
+     "x": 68.8,
+     "y": 83.7,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": false,
+     "label": "14, under the birds"
+    },
+    {
+     "x": 78.5,
+     "y": 83.7,
+     "w": 7.4,
+     "h": 4.2,
+     "correct": true,
+     "label": "16, under the birds"
+    }
+   ]
+  }
+ ],
+ "70": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Circle the correct number.",
+   "say": "Count the ten rod and the ones, then tap the number they make.",
+   "button": {
+    "x": 50.0,
+    "y": 46.3
+   },
+   "crop": {
+    "x": 7.0,
+    "y": 48.5,
+    "w": 86.0,
+    "h": 42.0
+   },
+   "options": [
+    {
+     "x": 11.75,
+     "y": 63.6,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": true,
+     "label": "11"
+    },
+    {
+     "x": 18.05,
+     "y": 63.6,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "12"
+    },
+    {
+     "x": 24.55,
+     "y": 63.6,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "13"
+    },
+    {
+     "x": 40.75,
+     "y": 63.6,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 47.05,
+     "y": 63.6,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": true,
+     "label": "13"
+    },
+    {
+     "x": 53.55,
+     "y": 63.6,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "18"
+    },
+    {
+     "x": 70.15,
+     "y": 63.6,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "19"
+    },
+    {
+     "x": 76.25,
+     "y": 63.6,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "12"
+    },
+    {
+     "x": 82.75,
+     "y": 63.6,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": true,
+     "label": "18"
+    },
+    {
+     "x": 12.05,
+     "y": 85.0,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": true,
+     "label": "14"
+    },
+    {
+     "x": 18.05,
+     "y": 85.0,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "15"
+    },
+    {
+     "x": 24.55,
+     "y": 85.0,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "16"
+    },
+    {
+     "x": 40.95,
+     "y": 85.0,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "19"
+    },
+    {
+     "x": 47.15,
+     "y": 85.0,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "14"
+    },
+    {
+     "x": 53.55,
+     "y": 85.0,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": true,
+     "label": "17"
+    },
+    {
+     "x": 69.95,
+     "y": 85.0,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 76.35,
+     "y": 85.0,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": true,
+     "label": "16"
+    },
+    {
+     "x": 82.75,
+     "y": 85.0,
+     "w": 5.5,
+     "h": 3.4,
+     "correct": false,
+     "label": "15"
+    }
+   ]
+  }
+ ],
+ "74": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Tick (✓) the group that has 'many' objects.",
+   "say": "Look at the two groups. Tap the circle of the one with more.",
+   "button": {
+    "x": 50.5,
+    "y": 49.8
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 52.0,
+    "w": 85.0,
+    "h": 15.5
+   },
+   "options": [
+    {
+     "x": 39.2,
+     "y": 60.6,
+     "w": 7.0,
+     "h": 5.6,
+     "correct": false,
+     "label": "four ice creams"
+    },
+    {
+     "x": 84.3,
+     "y": 60.6,
+     "w": 7.0,
+     "h": 5.6,
+     "correct": true,
+     "label": "five ice creams"
+    }
+   ],
+   "mark": "tick"
+  },
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Cross (✗) the group that has 'few' objects.",
+   "say": "Look at the two groups. Tap the circle of the one with fewer.",
+   "button": {
+    "x": 50.5,
+    "y": 69.1
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 71.3,
+    "w": 85.0,
+    "h": 16.0
+   },
+   "options": [
+    {
+     "x": 42.2,
+     "y": 79.75,
+     "w": 7.0,
+     "h": 5.5,
+     "correct": false,
+     "label": "ten erasers"
+    },
+    {
+     "x": 84.0,
+     "y": 79.75,
+     "w": 7.0,
+     "h": 5.5,
+     "correct": true,
+     "label": "six erasers"
+    }
+   ],
+   "mark": "cross"
+  }
+ ],
+ "75": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Colour the greater number in each set.",
+   "say": "Look at the two numbers, then tap the greater one.",
+   "button": {
+    "x": 49.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 1.0,
+    "y": 12.0,
+    "w": 96.0,
+    "h": 78.0
+   },
+   "options": [
+    {
+     "x": 12.3,
+     "y": 17.3,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": false,
+     "label": "16"
+    },
+    {
+     "x": 28.2,
+     "y": 17.3,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": true,
+     "label": "20"
+    },
+    {
+     "x": 12.3,
+     "y": 31.9,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": true,
+     "label": "5"
+    },
+    {
+     "x": 28.2,
+     "y": 31.9,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": false,
+     "label": "3"
+    },
+    {
+     "x": 12.3,
+     "y": 46.6,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 28.2,
+     "y": 46.6,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": true,
+     "label": "14"
+    },
+    {
+     "x": 12.3,
+     "y": 61.2,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": true,
+     "label": "13"
+    },
+    {
+     "x": 28.2,
+     "y": 61.2,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 12.3,
+     "y": 75.9,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": true,
+     "label": "8"
+    },
+    {
+     "x": 28.2,
+     "y": 75.9,
+     "w": 12.0,
+     "h": 7.0,
+     "correct": false,
+     "label": "2"
+    },
+    {
+     "x": 59.05,
+     "y": 16.15,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": true,
+     "label": "6"
+    },
+    {
+     "x": 76.95,
+     "y": 16.15,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": false,
+     "label": "1"
+    },
+    {
+     "x": 59.05,
+     "y": 30.75,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": false,
+     "label": "7"
+    },
+    {
+     "x": 76.95,
+     "y": 30.75,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": true,
+     "label": "9"
+    },
+    {
+     "x": 59.05,
+     "y": 45.55,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": false,
+     "label": "18"
+    },
+    {
+     "x": 76.95,
+     "y": 45.55,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": true,
+     "label": "20"
+    },
+    {
+     "x": 59.05,
+     "y": 60.05,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": true,
+     "label": "3"
+    },
+    {
+     "x": 76.95,
+     "y": 60.05,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": false,
+     "label": "1"
+    },
+    {
+     "x": 59.05,
+     "y": 74.75,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": false,
+     "label": "13"
+    },
+    {
+     "x": 76.95,
+     "y": 74.75,
+     "w": 13.5,
+     "h": 10.5,
+     "correct": true,
+     "label": "19"
+    }
+   ]
+  }
+ ],
+ "76": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Tick (✓) the greater number in each set.",
+   "say": "Look at the two numbers, then tap the circle under the greater one.",
+   "button": {
+    "x": 50.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 10.0,
+    "y": 12.0,
+    "w": 80.0,
+    "h": 78.0
+   },
+   "options": [
+    {
+     "x": 16.05,
+     "y": 13.5,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "11"
+    },
+    {
+     "x": 30.25,
+     "y": 13.5,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 16.05,
+     "y": 29.1,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "2"
+    },
+    {
+     "x": 30.25,
+     "y": 29.1,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "20"
+    },
+    {
+     "x": 16.05,
+     "y": 44.6,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "9"
+    },
+    {
+     "x": 30.25,
+     "y": 44.6,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "4"
+    },
+    {
+     "x": 16.05,
+     "y": 60.2,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "3"
+    },
+    {
+     "x": 30.25,
+     "y": 60.2,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "10"
+    },
+    {
+     "x": 16.05,
+     "y": 75.7,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "13"
+    },
+    {
+     "x": 30.25,
+     "y": 75.7,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "5"
+    },
+    {
+     "x": 63.15,
+     "y": 13.5,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "9"
+    },
+    {
+     "x": 77.35,
+     "y": 13.5,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "12"
+    },
+    {
+     "x": 63.15,
+     "y": 29.1,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "15"
+    },
+    {
+     "x": 77.35,
+     "y": 29.1,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "8"
+    },
+    {
+     "x": 63.15,
+     "y": 44.6,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "6"
+    },
+    {
+     "x": 77.35,
+     "y": 44.6,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "16"
+    },
+    {
+     "x": 63.15,
+     "y": 60.2,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "18"
+    },
+    {
+     "x": 77.35,
+     "y": 60.2,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "15"
+    },
+    {
+     "x": 63.15,
+     "y": 75.7,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "1"
+    },
+    {
+     "x": 77.35,
+     "y": 75.7,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "7"
+    }
+   ],
+   "mark": "tick"
+  }
+ ],
+ "77": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Colour the smaller number in each set.",
+   "say": "Look at the two numbers, then tap the smaller one.",
+   "button": {
+    "x": 49.0,
+    "y": 11.8
+   },
+   "crop": {
+    "x": 1.0,
+    "y": 14.0,
+    "w": 96.0,
+    "h": 76.0
+   },
+   "options": [
+    {
+     "x": 8.5,
+     "y": 18.05,
+     "w": 13.0,
+     "h": 11.5,
+     "correct": true,
+     "label": "3"
+    },
+    {
+     "x": 28.0,
+     "y": 18.05,
+     "w": 13.0,
+     "h": 11.5,
+     "correct": false,
+     "label": "6"
+    },
+    {
+     "x": 8.5,
+     "y": 36.15,
+     "w": 13.0,
+     "h": 11.5,
+     "correct": false,
+     "label": "15"
+    },
+    {
+     "x": 28.0,
+     "y": 36.15,
+     "w": 13.0,
+     "h": 11.5,
+     "correct": true,
+     "label": "10"
+    },
+    {
+     "x": 8.5,
+     "y": 54.25,
+     "w": 13.0,
+     "h": 11.5,
+     "correct": true,
+     "label": "12"
+    },
+    {
+     "x": 28.0,
+     "y": 54.25,
+     "w": 13.0,
+     "h": 11.5,
+     "correct": false,
+     "label": "18"
+    },
+    {
+     "x": 8.5,
+     "y": 72.35,
+     "w": 13.0,
+     "h": 11.5,
+     "correct": false,
+     "label": "7"
+    },
+    {
+     "x": 28.0,
+     "y": 72.35,
+     "w": 13.0,
+     "h": 11.5,
+     "correct": true,
+     "label": "2"
+    },
+    {
+     "x": 56.25,
+     "y": 18.45,
+     "w": 15.5,
+     "h": 10.5,
+     "correct": false,
+     "label": "20"
+    },
+    {
+     "x": 75.55,
+     "y": 18.45,
+     "w": 15.5,
+     "h": 10.5,
+     "correct": true,
+     "label": "14"
+    },
+    {
+     "x": 56.25,
+     "y": 36.55,
+     "w": 15.5,
+     "h": 10.5,
+     "correct": true,
+     "label": "5"
+    },
+    {
+     "x": 75.55,
+     "y": 36.55,
+     "w": 15.5,
+     "h": 10.5,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 56.25,
+     "y": 54.65,
+     "w": 15.5,
+     "h": 10.5,
+     "correct": false,
+     "label": "19"
+    },
+    {
+     "x": 75.55,
+     "y": 54.65,
+     "w": 15.5,
+     "h": 10.5,
+     "correct": true,
+     "label": "17"
+    },
+    {
+     "x": 56.25,
+     "y": 72.75,
+     "w": 15.5,
+     "h": 10.5,
+     "correct": true,
+     "label": "8"
+    },
+    {
+     "x": 75.55,
+     "y": 72.75,
+     "w": 15.5,
+     "h": 10.5,
+     "correct": false,
+     "label": "13"
+    }
+   ]
+  }
+ ],
+ "78": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Tick (✓) the smaller number in each set.",
+   "say": "Look at the two numbers, then tap the circle under the smaller one.",
+   "button": {
+    "x": 50.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 10.0,
+    "y": 12.0,
+    "w": 80.0,
+    "h": 78.0
+   },
+   "options": [
+    {
+     "x": 16.05,
+     "y": 13.5,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "20"
+    },
+    {
+     "x": 30.25,
+     "y": 13.5,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "11"
+    },
+    {
+     "x": 16.05,
+     "y": 29.1,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "8"
+    },
+    {
+     "x": 30.25,
+     "y": 29.1,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "15"
+    },
+    {
+     "x": 16.05,
+     "y": 44.6,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "10"
+    },
+    {
+     "x": 30.25,
+     "y": 44.6,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "17"
+    },
+    {
+     "x": 16.05,
+     "y": 60.2,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "12"
+    },
+    {
+     "x": 30.25,
+     "y": 60.2,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "6"
+    },
+    {
+     "x": 16.05,
+     "y": 75.7,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "9"
+    },
+    {
+     "x": 30.25,
+     "y": 75.7,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 63.15,
+     "y": 13.5,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "3"
+    },
+    {
+     "x": 77.35,
+     "y": 13.5,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "4"
+    },
+    {
+     "x": 63.15,
+     "y": 29.1,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "19"
+    },
+    {
+     "x": 77.35,
+     "y": 29.1,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "2"
+    },
+    {
+     "x": 63.15,
+     "y": 44.6,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "4"
+    },
+    {
+     "x": 77.35,
+     "y": 44.6,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "8"
+    },
+    {
+     "x": 63.15,
+     "y": 60.2,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "13"
+    },
+    {
+     "x": 77.35,
+     "y": 60.2,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "9"
+    },
+    {
+     "x": 63.15,
+     "y": 75.7,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": true,
+     "label": "7"
+    },
+    {
+     "x": 77.35,
+     "y": 75.7,
+     "w": 6.5,
+     "h": 12.4,
+     "correct": false,
+     "label": "17"
+    }
+   ],
+   "mark": "tick"
+  }
+ ],
+ "81": [
+  {
+   "type": "question",
+   "kind": "match",
+   "title": "Match the numbers with their names.",
+   "say": "Draw a line from each number to its name.",
+   "button": {
+    "x": 52.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 7.0,
+    "y": 12.0,
+    "w": 90.0,
+    "h": 78.0
+   },
+   "dots": [
+    {
+     "id": "eleven",
+     "x": 18.6,
+     "y": 15.0
+    },
+    {
+     "id": "eleven",
+     "x": 65.3,
+     "y": 38.5
+    },
+    {
+     "id": "twelve",
+     "x": 18.6,
+     "y": 22.9
+    },
+    {
+     "id": "twelve",
+     "x": 65.3,
+     "y": 54.2
+    },
+    {
+     "id": "thirteen",
+     "x": 18.6,
+     "y": 30.7
+    },
+    {
+     "id": "thirteen",
+     "x": 65.3,
+     "y": 77.7
+    },
+    {
+     "id": "fourteen",
+     "x": 18.6,
+     "y": 38.5
+    },
+    {
+     "id": "fourteen",
+     "x": 65.3,
+     "y": 62.0
+    },
+    {
+     "id": "fifteen",
+     "x": 18.6,
+     "y": 46.4
+    },
+    {
+     "id": "fifteen",
+     "x": 65.3,
+     "y": 30.7
+    },
+    {
+     "id": "sixteen",
+     "x": 18.6,
+     "y": 54.2
+    },
+    {
+     "id": "sixteen",
+     "x": 65.3,
+     "y": 69.8
+    },
+    {
+     "id": "seventeen",
+     "x": 18.6,
+     "y": 62.0
+    },
+    {
+     "id": "seventeen",
+     "x": 65.3,
+     "y": 15.0
+    },
+    {
+     "id": "eighteen",
+     "x": 18.6,
+     "y": 69.8
+    },
+    {
+     "id": "eighteen",
+     "x": 65.3,
+     "y": 85.5
+    },
+    {
+     "id": "nineteen",
+     "x": 18.6,
+     "y": 77.7
+    },
+    {
+     "id": "nineteen",
+     "x": 65.3,
+     "y": 46.4
+    },
+    {
+     "id": "twenty",
+     "x": 18.6,
+     "y": 85.5
+    },
+    {
+     "id": "twenty",
+     "x": 65.3,
+     "y": 22.9
+    }
+   ]
+  }
  ]
 };

@@ -73,8 +73,10 @@ for page, (name, boxes, colours, say) in COLOUR_OBJECT.items():
     QUESTIONS[page] = [colour('Colour the object.', say, [(name, b, colours) for b in boxes])]
 
 
-def choose(title, say, crop, options, button=None):
-    return {
+def choose(title, say, crop, options, button=None, mark=None):
+    """options: (middle x, middle y, width, height, is it right, what it is). mark 'tick' or 'cross' where the
+    printed task asks for that mark instead of a ring round the answer."""
+    q = {
         'type': 'question', 'kind': 'choose', 'title': title, 'say': say,
         'button': {'x': button[0], 'y': button[1]} if button else
                   {'x': round(crop[0] + crop[2] / 2, 2), 'y': round(max(crop[1] - 2.2, 2), 2)},
@@ -82,6 +84,9 @@ def choose(title, say, crop, options, button=None):
         'options': [{'x': round(x - w / 2, 2), 'y': round(y - h / 2, 2), 'w': w, 'h': h,
                      'correct': ok, 'label': label} for x, y, w, h, ok, label in options]
     }
+    if mark:
+        q['mark'] = mark
+    return q
 
 
 # ---------- "Count the objects and tick the correct number" on the 11 to 15 practice pages ----------
@@ -235,6 +240,156 @@ QUESTIONS.setdefault(43, []).append(match(
 
 # Page 34's "Circle the correct number" is left out: the three boxes there show one cube, one ten rod and one
 # more ten rod, and none of the numbers printed under them (11 12 13, 11 13 18, 19 12 18) is what they hold.
+
+
+# ---------- "Circle the number N" on the Review pages ----------
+# A panel of fifteen numbers, five to a row; the child taps every one of them that is the number asked for.
+CIRCLE_GRID = {   # page: (the number to find, where the columns and rows are, the fifteen numbers in reading order)
+    55: (15, (17.8, 34.2, 51.1, 67.6, 83.8), (17.6, 23.7, 30.9),
+         (8, 15, 7, 16, 10, 9, 5, 11, 15, 17, 12, 16, 15, 3, 4), [7.0, 12.0, 88.0, 24.0]),
+    69: (18, (18.0, 34.3, 51.3, 67.7, 83.7), (16.6, 22.8, 28.8),
+         (18, 12, 16, 18, 20, 11, 14, 18, 15, 18, 18, 13, 11, 18, 17), [7.0, 11.0, 88.0, 24.0]),
+}
+for page, (wanted, xs, ys, numbers, crop) in CIRCLE_GRID.items():
+    assert len(numbers) == len(xs) * len(ys)
+    options = [(xs[i % 5], ys[i // 5], 7.0, 5.0, n == wanted, str(n)) for i, n in enumerate(numbers)]
+    QUESTIONS.setdefault(page, []).append(choose(
+        f'Circle the number {wanted}.', f'Find every {wanted} on the page and tap it.', crop, options))
+
+
+# ---------- "Count the objects in each group and colour the circle with the correct number" ----------
+# Each group of pictures has three numbers printed under it, in their own little boxes.
+COUNT_GROUPS = {   # page: (crop, ((the group, the three boxes' middle x, their y, the three numbers, the count), ...))
+    55: ([8.0, 43.0, 85.0, 25.0], (
+        ('flowers', (19.9, 29.6, 39.3), 64.0, (10, 12, 15), 12),
+        ('stars', (62.8, 72.6, 82.3), 63.9, (10, 12, 14), 14))),
+    69: ([7.0, 39.0, 88.0, 50.0], (
+        ('flowers', (19.9, 29.6, 39.3), 60.6, (18, 15, 13), 18),
+        ('watches', (62.8, 72.5, 82.2), 60.6, (19, 20, 12), 20),
+        ('balloons', (19.9, 29.6, 39.3), 85.8, (19, 15, 16), 19),
+        ('birds', (62.8, 72.5, 82.2), 85.8, (20, 14, 16), 16))),
+}
+for page, (crop, groups) in COUNT_GROUPS.items():
+    options = []
+    for name, xs, y, numbers, total in groups:
+        assert total in numbers, (page, name, numbers, total)
+        for x, number in zip(xs, numbers):
+            options.append((x, y, 7.4, 4.2, number == total, f'{number}, under the {name}'))
+    QUESTIONS.setdefault(page, []).append(choose(
+        'Count the objects in each group and colour the circle with the correct number.',
+        'Count the things in each group, then tap the number that tells how many.', crop, options))
+
+
+# ---------- "Colour as many squares as there are objects in each group" on Review page 56 (printed 57) ----------
+# Here each ten frame is cut to the size of its row, so every square of it is coloured.
+ROWS56 = [(39.5, 'mangoes', 6, 4.10), (52.8, 'cars', 5, 4.62), (66.0, 'apples', 7, 3.57)]
+options = []
+for top, _, columns, cell in ROWS56:
+    for row in range(2):
+        for column in range(columns):
+            options.append((57.1 + cell * (column + .5), top + 1.85 + row * 3.7, cell - .3, 3.5,
+                            True, f'square {row * columns + column + 1}'))
+QUESTIONS.setdefault(56, []).append(choose(
+    'Colour as many squares as there are objects in each group.',
+    'Count the things in the row, then fill that many squares, starting from the left.',
+    [4.0, 38.0, 86.0, 36.5], options))
+
+
+# ---------- "Write 'L' for the longest" (page 57, printed 58) ----------
+QUESTIONS.setdefault(57, []).append(choose(
+    "Write 'L' for the longest.", 'Look at the three vehicles. Tap the box beside the longest one.',
+    [5.0, 73.0, 90.0, 19.0],
+    [(34.8, 87.8, 7.5, 5.2, True, 'the bus'), (63.6, 87.8, 7.4, 5.2, False, 'the van'),
+     (89.3, 87.8, 7.5, 5.2, False, 'the car')]))
+
+
+# ---------- "Circle the correct number" on the Tens and Ones page 70 (printed 71) ----------
+# Six boxes of blocks: a rod of ten and a stack of ones, with three numbers printed under each.
+TENS_ONES = (   # (the three numbers' x, their y, the three numbers, what the blocks make)
+    ((14.5, 20.8, 27.3), 65.3, (11, 12, 13), 11), ((43.5, 49.8, 56.3), 65.3, (11, 13, 18), 13),
+    ((72.9, 79.0, 85.5), 65.3, (19, 12, 18), 18), ((14.8, 20.8, 27.3), 86.7, (14, 15, 16), 14),
+    ((43.7, 49.9, 56.3), 86.7, (19, 14, 17), 17), ((72.7, 79.1, 85.5), 86.7, (11, 16, 15), 16),
+)
+options = []
+for xs, y, numbers, total in TENS_ONES:
+    assert total in numbers, (numbers, total)
+    for x, number in zip(xs, numbers):
+        options.append((x, y, 5.5, 3.4, number == total, str(number)))
+QUESTIONS.setdefault(70, []).append(choose(
+    'Circle the correct number.', 'Count the ten rod and the ones, then tap the number they make.',
+    [7.0, 48.5, 86.0, 42.0], options))
+
+
+# ---------- "Tick the group that has 'many'" and "Cross the group that has 'few'" (page 74, printed 75) ----------
+QUESTIONS.setdefault(74, []).append(choose(
+    "Tick (✓) the group that has 'many' objects.", 'Look at the two groups. Tap the circle of the one with more.',
+    [8.0, 52.0, 85.0, 15.5],
+    [(42.7, 63.4, 7.0, 5.6, False, 'four ice creams'), (87.8, 63.4, 7.0, 5.6, True, 'five ice creams')],
+    mark='tick'))
+QUESTIONS.setdefault(74, []).append(choose(
+    "Cross (✗) the group that has 'few' objects.", 'Look at the two groups. Tap the circle of the one with fewer.',
+    [8.0, 71.3, 85.0, 16.0],
+    [(45.7, 82.5, 7.0, 5.5, False, 'ten erasers'), (87.5, 82.5, 7.0, 5.5, True, 'six erasers')],
+    mark='cross'))
+
+
+# ---------- Greater and smaller numbers (pages 75 to 78, printed 76 to 79) ----------
+# Two numbers in each set; the child colours or ticks the one the page asks for.
+GREATER_SMALLER = {
+    # page: (title, say, mark, greater?, crop, ((left x, right x, y, width, height, left number, right number), ...))
+    75: ('Colour the greater number in each set.', 'Look at the two numbers, then tap the greater one.',
+         None, True, [1.0, 12.0, 96.0, 78.0], (
+             (18.3, 34.2, 20.8, 12.0, 7.0, 16, 20), (18.3, 34.2, 35.4, 12.0, 7.0, 5, 3),
+             (18.3, 34.2, 50.1, 12.0, 7.0, 10, 14), (18.3, 34.2, 64.7, 12.0, 7.0, 13, 10),
+             (18.3, 34.2, 79.4, 12.0, 7.0, 8, 2),
+             (65.8, 83.7, 21.4, 13.5, 10.5, 6, 1), (65.8, 83.7, 36.0, 13.5, 10.5, 7, 9),
+             (65.8, 83.7, 50.8, 13.5, 10.5, 18, 20), (65.8, 83.7, 65.3, 13.5, 10.5, 3, 1),
+             (65.8, 83.7, 80.0, 13.5, 10.5, 13, 19))),
+    77: ('Colour the smaller number in each set.', 'Look at the two numbers, then tap the smaller one.',
+         None, False, [1.0, 14.0, 96.0, 76.0], (
+             (15.0, 34.5, 23.8, 13.0, 11.5, 3, 6), (15.0, 34.5, 41.9, 13.0, 11.5, 15, 10),
+             (15.0, 34.5, 60.0, 13.0, 11.5, 12, 18), (15.0, 34.5, 78.1, 13.0, 11.5, 7, 2),
+             (64.0, 83.3, 23.7, 15.5, 10.5, 20, 14), (64.0, 83.3, 41.8, 15.5, 10.5, 5, 10),
+             (64.0, 83.3, 59.9, 15.5, 10.5, 19, 17), (64.0, 83.3, 78.0, 15.5, 10.5, 8, 13))),
+    76: ('Tick (✓) the greater number in each set.', 'Look at the two numbers, then tap the circle under the greater one.',
+         'tick', True, [10.0, 12.0, 80.0, 78.0], (
+             (19.3, 33.5, 19.7, 6.5, 12.4, 11, 10), (19.3, 33.5, 35.3, 6.5, 12.4, 2, 20),
+             (19.3, 33.5, 50.8, 6.5, 12.4, 9, 4), (19.3, 33.5, 66.4, 6.5, 12.4, 3, 10),
+             (19.3, 33.5, 81.9, 6.5, 12.4, 13, 5),
+             (66.4, 80.6, 19.7, 6.5, 12.4, 9, 12), (66.4, 80.6, 35.3, 6.5, 12.4, 15, 8),
+             (66.4, 80.6, 50.8, 6.5, 12.4, 6, 16), (66.4, 80.6, 66.4, 6.5, 12.4, 18, 15),
+             (66.4, 80.6, 81.9, 6.5, 12.4, 1, 7))),
+    78: ('Tick (✓) the smaller number in each set.', 'Look at the two numbers, then tap the circle under the smaller one.',
+         'tick', False, [10.0, 12.0, 80.0, 78.0], (
+             (19.3, 33.5, 19.7, 6.5, 12.4, 20, 11), (19.3, 33.5, 35.3, 6.5, 12.4, 8, 15),
+             (19.3, 33.5, 50.8, 6.5, 12.4, 10, 17), (19.3, 33.5, 66.4, 6.5, 12.4, 12, 6),
+             (19.3, 33.5, 81.9, 6.5, 12.4, 9, 10),
+             (66.4, 80.6, 19.7, 6.5, 12.4, 3, 4), (66.4, 80.6, 35.3, 6.5, 12.4, 19, 2),
+             (66.4, 80.6, 50.8, 6.5, 12.4, 4, 8), (66.4, 80.6, 66.4, 6.5, 12.4, 13, 9),
+             (66.4, 80.6, 81.9, 6.5, 12.4, 7, 17))),
+}
+for page, (title, say, mark, greater, crop, sets) in GREATER_SMALLER.items():
+    options = []
+    for lx, rx, y, w, h, left, right in sets:
+        assert left != right, (page, y)
+        wanted = max(left, right) if greater else min(left, right)
+        options.append((lx, y, w, h, left == wanted, str(left)))
+        options.append((rx, y, w, h, right == wanted, str(right)))
+    QUESTIONS.setdefault(page, []).append(choose(title, say, crop, options, mark=mark))
+
+
+# ---------- "Match the numbers with their names" for 11 to 20 (page 81, printed 82) ----------
+NAMES81 = ['seventeen', 'twenty', 'fifteen', 'eleven', 'nineteen', 'twelve', 'fourteen', 'sixteen',
+           'thirteen', 'eighteen']
+TEEN_NAME = ['eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen',
+             'nineteen', 'twenty']
+dots = []
+for i, number in enumerate(TEEN_NAME):
+    dots.append({'id': number, 'x': 18.6, 'y': ROW_Y43[i]})                       # the printed numeral 11 to 20
+    dots.append({'id': number, 'x': 65.3, 'y': ROW_Y43[NAMES81.index(number)]})   # its name, in the printed order
+QUESTIONS.setdefault(81, []).append(match(
+    'Match the numbers with their names.', 'Draw a line from each number to its name.',
+    dots, [7.0, 12.0, 90.0, 78.0]))
 
 
 def build():
