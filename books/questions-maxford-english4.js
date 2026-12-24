@@ -1,4 +1,5 @@
-﻿// The printed lowercase and capital letter practice spreads in Simply Phonics Step B.
+﻿import extraQuestions from './questions-maxford-english4-extra.js';
+// The printed lowercase and capital letter practice spreads in Simply Phonics Step B.
 const lessonPages = [6, 10, 14, 18, 24, 28, 32, 36, 42, 46, 50, 54, 60, 64, 68, 72, 78, 82, 86, 90, 94, 100, 104, 108, 112, 116];
 const box = (x, y, w, h) => ({ x, y, w, h });
 const questions = {};
@@ -20,5 +21,8 @@ for (const [index, page] of lessonPages.entries()) {
     }];
   }
 }
+// The match and choose exercises, written by tools/make_maxford_english4.py from the printed pages.
+for (const [page, list] of Object.entries(extraQuestions)) (questions[page] ??= []).push(...list);
+
 window.BOOK_QUESTIONS = window.BOOK_QUESTIONS || {};
 window.BOOK_QUESTIONS['maxford-global-qaida-4-english'] = questions;
