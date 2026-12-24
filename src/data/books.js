@@ -1,5 +1,23 @@
 const books = window.DEMO_BOOKS;
 
+// The printed checklist at the foot of a review page (books/checklists.js), as a question the grown-up fills in.
+const checklistOf = (book, page) => {
+  const list = window.BOOK_CHECKLISTS?.[book.id]?.[page];
+  if (!list) return [];
+  const box = ([x, y, w, h]) => ({ x, y, w, h });
+  return [{
+    type: 'question',
+    kind: 'tick',
+    title: book.rtl ? 'چیک لسٹ' : 'Checklist',
+    say: book.rtl ? 'ہر جملے کے سامنے جی ہاں یا جی نہیں پر نشان لگائیں۔'
+      : 'This one is for the grown-up. Tap Yes or No on each line.',
+    button: list.button || { x: 60, y: list.crop[1] },
+    crop: box(list.crop),
+    rows: list.rows.map(row => ({ yes: box(row.yes), no: box(row.no) })),
+    stars: (list.stars || []).map(box)
+  }];
+};
+
 // Add each PDF book once, even if this module runs again (e.g. a dev-server hot reload).
 const known = new Set(books.map(book => book.id));
 books.unshift(...(window.PDF_BOOKS || []).filter(book => !known.has(book.id)).map(book => ({
@@ -22,7 +40,8 @@ books.unshift(...(window.PDF_BOOKS || []).filter(book => !known.has(book.id)).ma
     acts: [].concat(window.BOOK_ACTIVITIES?.[book.id]?.[index + 1] || []).map((act, i) => {
       const fix = window.GAME_FIXES?.[book.id]?.[index + 1]?.[i];
       return fix && act.type === 'game' ? { ...act, ...fix } : act;
-    }).concat(window.BOOK_QUESTIONS?.[book.id]?.[index + 1] || []),   // exercise questions (books/questions.js)
+    }).concat(window.BOOK_QUESTIONS?.[book.id]?.[index + 1] || [],   // exercise questions (books/questions.js)
+      checklistOf(book, index + 1)),
     zones: window.BOOK_ZONES?.[book.id]?.[index + 1] || []
   }))
 })));

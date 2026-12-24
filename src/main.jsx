@@ -24,6 +24,7 @@ async function startApp() {
     import('../books/activities-maxford-english4.js'),
     import('../books/activities-maxford-urdu5.js'),
     import('../books/game-crops.js'),
+    import('../books/checklists.js'),
     import('../books/questions.js'),
     import('../books/questions-maxford.js'),
     import('../books/questions-maxford-english4.js'),

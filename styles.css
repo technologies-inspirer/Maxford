@@ -677,6 +677,13 @@ img.ink { pointer-events: none; }
   font: 900 min(9vmin, 64px)/1 system-ui, sans-serif; animation: mark-pop .35s cubic-bezier(.2, .9, .3, 1.4); }
 .choose-hit.mark-tick.ringed::after { content: '✓'; color: #2a9d8f; }
 .choose-hit.mark-cross.ringed::after { content: '✗'; color: #e63946; }
+/* the printed checklist: a tick drawn in the Yes or No box, green or red as the box is printed */
+.tick-hit { position: absolute; border: 0; background: transparent; padding: 0; cursor: pointer; z-index: 2; border-radius: 4px; }
+.tick-hit svg { display: block; width: 100%; height: 100%; fill: none; stroke: #2a9d8f; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.tick-hit.no svg { stroke: #e63946; }
+.tick-hit.star svg { fill: #f4a93c; stroke: #d98a16; stroke-width: 1.4; }
+.tick-hit.ringed svg { opacity: 1; animation: mark-pop .35s cubic-bezier(.2, .9, .3, 1.4); }
+.tick-hit:focus-visible { outline: 3px solid #4aa3df; outline-offset: 2px; }
 @keyframes mark-pop { from { transform: scale(.3); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 .q-swatches { position: absolute; z-index: 2; display: flex; gap: 3px; padding: 3px; border-radius: 99px; background: #fffc; box-shadow: 0 1px 4px #0003; pointer-events: none; }

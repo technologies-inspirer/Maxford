@@ -13,7 +13,12 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 # book id: True for an Urdu (right-to-left) book, for example {'maxford-english-3': False, 'maxford-urdu-3': True}
-BOOKS = {}
+# The 3+ books are left as they are; only English 3+ is listed, so that its checklists stay in the file.
+BOOKS = {
+    'maxford-global-qaida-3-english': False,
+    'maxford-global-qaida-4-english': False, 'maxford-global-qaida-4-maths': False, 'maxford-global-qaida-4-urdu': True,
+    'maxford-global-qaida-5-english': False, 'maxford-global-qaida-5-maths': False, 'maxford-global-qaida-5-urdu': True,
+}
 
 def white_parts(im, y_from):
     """White components (boxes, stars) below y_from (% of the page): [x, y, w, h] in % of the page."""
@@ -34,15 +39,38 @@ def yellowish(im, r, blue_limit=200, below=False):
     b, g, rr = ring[:, 0], ring[:, 1], ring[:, 2]
     return ((rr > 220) & (g > 190) & (b < blue_limit)).mean() > .25
 
+def panel(im):
+    """The checklist's yellow panel low on the page: [x, y, w, h] in % of the page, or None. Some pages fill it
+    pale yellow, others only draw a yellow border round white, so take the whole shape, not the colour by a box."""
+    h, w = im.shape[:2]
+    b, g, r = im[:, :, 0].astype(int), im[:, :, 1].astype(int), im[:, :, 2].astype(int)
+    yellow = ((r > 215) & (g > 175) & (b < 205)).astype(np.uint8)
+    yellow[:int(.55 * h)] = 0
+    yellow = cv2.morphologyEx(yellow, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    n, _, stats, _ = cv2.connectedComponentsWithStats(yellow, 8)
+    wide = [s for s in stats[1:] if s[2] > .6 * w and s[3] > .05 * h]
+    if not wide:
+        return None
+    x, y, bw, bh, _ = max(wide, key=lambda s: s[2] * s[3])
+    return [x / w * 100, y / h * 100, bw / w * 100, bh / h * 100]
+
 def find(book, page, urdu):
     im = cv2.imread(str(ROOT / f'books/{book}/p{page:03}.jpg'))
     if im is None:
         return None
     parts = white_parts(im, 60)
-    maxford = book == 'maxford-global-qaida-3-english'
+    maxford = book.startswith('maxford-global-qaida-')
     # Maxford has smaller boxes on a paler yellow panel. Keep the other editions' thresholds unchanged.
-    boxes = [r for r in parts if 2 < r[2] < 3.2 and 1.3 < r[3] < 2.1 and yellowish(im, r, 220, below=True)] if maxford else [
-        r for r in parts if 3.5 < r[2] < 11 and 1.6 < r[3] < 4.5 and yellowish(im, r)]
+    if maxford:
+        p = panel(im)
+        if not p:
+            return None
+        # the first answer row rides up onto the green/red headings, so allow a little above the panel
+        inside = lambda r: (p[0] - 1 <= r[0] and r[0] + r[2] <= p[0] + p[2] + 1
+                            and p[1] - 2.5 <= r[1] and r[1] + r[3] <= p[1] + p[3] + 1)
+        boxes = [r for r in parts if 2 < r[2] < 3.2 and 1.3 < r[3] < 2.1 and inside(r)]
+    else:
+        boxes = [r for r in parts if 3.5 < r[2] < 11 and 1.6 < r[3] < 4.5 and yellowish(im, r)]
     if len(boxes) < 8:
         return None
     # two columns of boxes, rows paired by height
