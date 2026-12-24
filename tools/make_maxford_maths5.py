@@ -253,9 +253,109 @@ questions[109] = [colour(
     [(name, b, [c], shape) for name, b, c, shape in PATTERNS],
     [0.0, 33.0, 100.0, 57.0], (60.0, 31.0))]
 
+# ---------------------------------------------------------------------------
+# The writing worksheets. Every one of these pages asks the child to write in printed boxes, so the whole
+# exercise is given to the pencil, as the Prep Urdu book does. The pages left out below print no writing
+# of their own: the contents (1, 2), the hundred chart (3), the ascending and descending lesson (31),
+# the length, height and weight pictures to talk about (100, 101, 103, 105), the blocks to colour (104),
+# the heavy and light ticking (106), the sorting crosses (111) and the table of 2 to read aloud (112).
+FULL = [5.0, 13.0, 90.0, 77.0]
+LOWER = [5.0, 42.0, 90.0, 48.0]
+COUNT_WRITE = 'Count the tens and the ones in each row, then write the number.'
+BACKWARD = 'Say the numbers backwards and write each one in its box.'
+TENS_ONES = 'Count the bundles and the single blocks, then write the tens and the ones.'
+SEQUENCE = 'Count, colour and write the number, then fill in the numbers that are missing.'
+WRITE_PAGES = {
+    4: ('Count and write the number.', 'Count the animals in each picture and write how many there are.'),
+    5: ('Count and write the numbers.', 'Count the objects in each row and write the number.'),
+    6: ('Write backward counting from 9 to 0.', BACKWARD),
+    9: ('How many ones make one ten?', 'Count the blocks and write your answer in the box.', LOWER),
+    10: ('Count and write the numbers from 10 to 19.', COUNT_WRITE),
+    11: ('Write backward counting from 19 to 10.', BACKWARD),
+    13: ('Group the objects in tens and write the value of tens and ones.', TENS_ONES),
+    14: ('Write the values of tens and ones.', TENS_ONES),
+    15: ('Count and write the number in each circle.', 'Count the things in each set and write the number in its circle.'),
+    16: ('Count the blocks and write the numbers in the boxes.', 'Write each number, then put <, > or = in the circle between them.'),
+    17: ('Count and write the number of dots in the boxes.', 'Write each number, then use <, > or = to compare them.'),
+    19: ('Count and write the numbers from 20 to 29.', COUNT_WRITE),
+    20: ('Write backward counting from 29 to 20.', BACKWARD),
+    22: ('Write the values of tens and ones.', TENS_ONES),
+    23: ('Count and write the numbers from 30 to 39.', COUNT_WRITE),
+    24: ('Write backward counting from 39 to 30.', BACKWARD),
+    26: ('Write the values of tens and ones.', TENS_ONES),
+    27: ('Count and write the numbers from 40 to 49.', COUNT_WRITE),
+    28: ('Write backward counting from 49 to 40.', BACKWARD),
+    30: ('Write the values of tens and ones.', TENS_ONES),
+    32: ('Arrange the following numbers in ascending order.', 'Write the numbers again, from the smallest to the greatest.'),
+    33: ('Arrange the following numbers in descending order.', 'Write the numbers again, from the greatest to the smallest.'),
+    34: ('Arrange the numbers in ascending and descending order.', 'Write each row again in the order the arrow asks for.'),
+    37: ('Write the missing numbers that come between, before and after.', 'Look at the number given and write the one that is missing.'),
+    38: ('Write the missing numbers from 1 to 49 to help the squirrel find its home.', 'Follow the path and write each number that is missing.'),
+    39: ('Write the numerals for the number words, and the numbers in words.', 'Read each number word and write its numeral, then write each numeral in words.'),
+    41: ('Write forward counting from 0 to 49.', 'Write the numbers in order, from 0 up to 49.'),
+    42: ('Write backward counting from 49 to 0.', BACKWARD),
+    43: ('Count and write the numbers from 50 to 59.', COUNT_WRITE),
+    44: ('Write backward counting from 59 to 50.', BACKWARD),
+    46: ('Count, colour and write the correct number.', SEQUENCE),
+    47: ('Count and write the numbers from 60 to 69.', COUNT_WRITE),
+    48: ('Write backward counting from 69 to 60.', BACKWARD),
+    51: ('Count and write the numbers from 70 to 79.', COUNT_WRITE),
+    52: ('Write backward counting from 79 to 70.', BACKWARD),
+    54: ('Count, colour and write the correct number.', SEQUENCE),
+    55: ('Count and write the numbers from 80 to 89.', COUNT_WRITE),
+    56: ('Write backward counting from 89 to 80.', BACKWARD),
+    58: ('Count, colour and write the correct number.', SEQUENCE),
+    59: ('Count and write the numbers from 90 to 99.', COUNT_WRITE),
+    60: ('Write backward counting from 99 to 90.', BACKWARD),
+    62: ('Count, colour and write the correct number.', SEQUENCE),
+    63: ('Write the missing numbers.', 'Count on to one hundred and write the numbers that are missing.', LOWER),
+    64: ('Write the missing numbers that come between, before and after.', 'Look at the number given and write the one that is missing.'),
+    65: ('Write the numerals for the number words, and the numbers in words.', 'Read each number word and write its numeral, then write each numeral in words.'),
+    67: ('Write forward counting from 50 to 99.', 'Write the numbers in order, from 50 up to 99.'),
+    68: ('Write backward counting from 99 to 50.', BACKWARD),
+    70: ('Read, trace and write the ordinal numbers from first to tenth.', 'Trace each ordinal word, then write it again on its own line.'),
+    73: ('Count, write and add.', 'Count the fruits in the basket, write how many of each, then write the total.', LOWER),
+    75: ('Count and add the shapes.', 'Count the shapes in both groups, then write the addition and its answer.'),
+    76: ('Count on your fingers and add the numbers.', 'Use the fingers in the picture to add, then write the answer.'),
+    77: ('Add the following numbers using fingers.', 'Add each pair across and down, and write the answer.'),
+    78: ('Add the numbers with the help of tallies.', 'Count the tally marks of both numbers together and write the total.'),
+    79: ('Read each word problem and write the answer.', 'Read the question, count in the picture, then write the addition and its answer.'),
+    80: ('Add the numbers on the number lines and write the answers.', 'Start at the first number and jump forward on the line, then write where you land.'),
+    83: ('Subtract and write the answer.', 'Cross out the ones that are taken away, count what is left and write it.', LOWER),
+    85: ('Count and subtract the shapes.', 'Count the shapes, cross out the ones taken away and write the answer.'),
+    86: ('Count on your fingers and subtract.', 'Fold down the fingers you take away, then write how many are left.'),
+    87: ('Subtract the following numbers using fingers.', 'Subtract each pair across and down, and write the answer.'),
+    88: ('Subtract the numbers with the help of tallies.', 'Cross out the tally marks you take away and write what is left.'),
+    89: ('Read each word problem and write the answer.', 'Read the question, cross out in the picture, then write the subtraction and its answer.'),
+    90: ('Subtract the numbers on the number lines and write the answers.', 'Start at the first number and jump back on the line, then write where you land.'),
+    91: ('Write one more and one less for each number.', 'Write the number that comes after and the one that comes before.'),
+    92: ('Count and write the even and odd numbers.', 'Count each group, write its number, then circle the even ones and tick the odd ones.'),
+    95: ('Count the chicks and the eggs in groups of two.', 'Count each circle, then write how many groups and how many there are altogether.'),
+    96: ('Count the butterflies and the pencils in groups of three.', 'Count each group, then write how many groups and how many there are altogether.'),
+    97: ('Count the birds and the caps in groups of five.', 'Trace the boxes round each group, then write how many groups and how many there are altogether.'),
+    98: ('Share the things equally and write how many each one gets.', 'Give one to each, then write how many each one has.'),
+    99: ('Count by 2s, 3s and 5s and fill in the missing numbers.', 'Carry on the skip counting and write each number that is missing.'),
+    102: ('Measure and write the length of the given objects.', 'Count the paperclips, blocks, feet and handspans, and write each length.'),
+    107: ('Write how much each container can hold.', 'Count what fits in each one and write the number.'),
+    110: ('Sort the shapes by their colour and shape.', 'Write how many there are of each, then trace the lines that join a shape to its family.'),
+    113: ('Write the time.', 'Look at the hands of each clock and write the time under it.'),
+    114: ('Read the sentences and draw the hour and minute hands of the clock.', 'Read the time in the sentence, then draw the two hands on the clock.'),
+    115: ('Write the next day and the day before.', 'Write the day that comes next, the day before, and the letters that are missing.'),
+    117: ('Circle the correct option, then count, add and write.', 'Read the price of each coin and note, then write what they come to.'),
+}
+for page, entry in WRITE_PAGES.items():
+    title, say = entry[0], entry[1]
+    crop = entry[2] if len(entry) > 2 else FULL
+    questions.setdefault(page, []).append({
+        'type': 'question', 'kind': 'write', 'title': title, 'say': say,
+        'button': {'x': 50.0, 'y': round(crop[1] - 2.6, 2)},
+        'crop': box(crop)
+    })
+
+
 OUT.write_text(
-    '// Generated by tools/make_maxford_maths5.py: the match, choose and colour exercises of\n'
-    '// Maxford Global Qaida 5+ Maths. The writing exercises are in questions-maxford-maths5.js.\n'
+    '// Generated by tools/make_maxford_maths5.py: the match, choose, colour and writing exercises of\n'
+    '// Maxford Global Qaida 5+ Maths that questions-maxford-maths5.js does not hold itself.\n'
     'export default ' + json.dumps({str(k): v for k, v in sorted(questions.items())},
                                    ensure_ascii=False, indent=1) + ';\n',
     encoding='utf-8')
