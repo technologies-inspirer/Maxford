@@ -2056,11 +2056,16 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       return true;
     }
 
-    function advanceToNextStroke(t) {
+    // carryOn: the finger is still down, so the child writes straight into the next stroke. A letter printed as
+    // dashes leaves specks of ink beside it (the frayed end of a dash, the edge of the printed start marker); each
+    // is a stroke of its own, and a one-point stroke is over the moment it starts. Ending the drag there cut the
+    // child off before they had written anything. An "a" built from a glyph still stops: its dot slides onto the
+    // stem between the two strokes, and the child starts the stem afresh.
+    function advanceToNextStroke(t, carryOn = false) {
       t.stroke++;
       t.progress = 0;
       t.covered.fill(0);
-      painting = null;
+      if (!carryOn) painting = null;
     }
 
     // Colour the letter around the finger: only the letter's own ink, never anything beside it.
@@ -2086,6 +2091,15 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       paintLetter(t, c);
       lx.restore();
       cover(s, t.covered, q, r);
+      cover(s, t.written, q, r);
+    }
+
+    // A letter printed as dashes can fall into several strokes (the ring of an "a", then its stick). A child who
+    // writes it in one movement never lifts between them, so the stroke count never advances and the letter stayed
+    // unfinished. Count it as written when every part of it has been gone over, however the strokes were ordered.
+    // An "a" built from a glyph keeps its own two-stroke rule: its dot slides onto the stem between them.
+    function wholeLetterWritten(t, test) {
+      return t.m.glyph !== 'a' && t.written && test(t.shape, t.written);
     }
 
     function finishStroke(t, strokes, c, onRelease = false) {
@@ -2094,7 +2108,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
       if (t.progress < strokes[t.stroke].length
         && !strokeInkFinished(t.shape, t.strokeInk[t.stroke], t.covered, onRelease)) return false;
       if (t.stroke === strokes.length - 1) complete(t, c);
-      else advanceToNextStroke(t);
+      else advanceToNextStroke(t, !onRelease && !!painting && t.m.glyph !== 'a');
       return true;
     }
 
@@ -2117,6 +2131,8 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         if (t.progress >= checkpoints.length) complete(t, c);
       } else if (strokes.length <= 1) {
         if (finished(t.shape, t.covered)) complete(t, c);
+      } else if (wholeLetterWritten(t, finished)) {
+        complete(t, c);
       } else if (finishStroke(t, strokes, c)) {
         saveLetters();
         scheduleHint();
@@ -2135,8 +2151,10 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
           t.circle?.classList.remove('on');
           layer.classList.remove('busy');
         }
-      } else if (strokes.length > 1) finishStroke(t, strokes, c, true);
-      else if (nearlyFinished(t.shape, t.covered)) complete(t, c);
+      } else if (strokes.length > 1) {
+        if (wholeLetterWritten(t, nearlyFinished)) complete(t, c);
+        else finishStroke(t, strokes, c, true);
+      } else if (nearlyFinished(t.shape, t.covered)) complete(t, c);
       saveLetters();
       scheduleHint();
     }
@@ -2319,6 +2337,8 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         t.shape = inkShape(alpha, w, h);
         t.img = im;
         t.covered = new Uint8Array(t.shape.middle.length);
+        // what has been gone over anywhere in the letter, kept across pen lifts (t.covered is per stroke)
+        t.written = new Uint8Array(t.shape.middle.length);
         if (t.m.fill) {
           const fill = new Image();
           fill.src = t.m.fill.src;
@@ -2379,7 +2399,7 @@ export function mountBookActivityApp(app, { intro = false, onPositionChange, lib
         layer.classList.remove('busy');
         targets.forEach(t => {
           t.done = false; t.badge = null; t.circle = null; t.stroke = 0; t.progress = 0;
-          if (startsReady && t.shape?.middle.length) { t.covered.fill(0); addCircle(t); }
+          if (startsReady && t.shape?.middle.length) { t.covered.fill(0); t.written.fill(0); addCircle(t); }
         });
         showScore();
         scheduleHint();
