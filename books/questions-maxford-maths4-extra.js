@@ -311,5 +311,425 @@ export default {
     }
    ]
   }
+ ],
+ "46": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Count the objects and tick the correct number.",
+   "say": "Count the things in each group. Tap the circle under the right number.",
+   "button": {
+    "x": 70.5,
+    "y": 48.8
+   },
+   "crop": {
+    "x": 49.0,
+    "y": 51.0,
+    "w": 43.0,
+    "h": 39.5
+   },
+   "options": [
+    {
+     "x": 62.8,
+     "y": 63.9,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 68.0,
+     "y": 63.9,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "11"
+    },
+    {
+     "x": 73.4,
+     "y": 63.9,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "8"
+    },
+    {
+     "x": 78.9,
+     "y": 63.9,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "5"
+    },
+    {
+     "x": 62.8,
+     "y": 81.9,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 68.0,
+     "y": 81.9,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "4"
+    },
+    {
+     "x": 73.4,
+     "y": 81.9,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "6"
+    },
+    {
+     "x": 78.9,
+     "y": 81.9,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "9"
+    }
+   ]
+  }
+ ],
+ "48": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Count the objects and tick the correct number.",
+   "say": "Count the things in each group. Tap the circle under the right number.",
+   "button": {
+    "x": 70.5,
+    "y": 48.8
+   },
+   "crop": {
+    "x": 49.0,
+    "y": 51.0,
+    "w": 43.0,
+    "h": 39.5
+   },
+   "options": [
+    {
+     "x": 62.8,
+     "y": 63.8,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 68.0,
+     "y": 63.8,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "12"
+    },
+    {
+     "x": 73.4,
+     "y": 63.8,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "9"
+    },
+    {
+     "x": 78.9,
+     "y": 63.8,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "6"
+    },
+    {
+     "x": 62.8,
+     "y": 81.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "9"
+    },
+    {
+     "x": 68.0,
+     "y": 81.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "10"
+    },
+    {
+     "x": 73.4,
+     "y": 81.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "8"
+    },
+    {
+     "x": 78.9,
+     "y": 81.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "11"
+    }
+   ]
+  }
+ ],
+ "50": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Count the objects and tick the correct number.",
+   "say": "Count the things in each group. Tap the circle under the right number.",
+   "button": {
+    "x": 70.5,
+    "y": 48.8
+   },
+   "crop": {
+    "x": 49.0,
+    "y": 51.0,
+    "w": 43.0,
+    "h": 39.5
+   },
+   "options": [
+    {
+     "x": 62.8,
+     "y": 63.6,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 68.0,
+     "y": 63.6,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 73.4,
+     "y": 63.6,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "12"
+    },
+    {
+     "x": 78.9,
+     "y": 63.6,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "9"
+    },
+    {
+     "x": 62.8,
+     "y": 81.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "13"
+    },
+    {
+     "x": 68.0,
+     "y": 81.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "9"
+    },
+    {
+     "x": 73.4,
+     "y": 81.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "8"
+    },
+    {
+     "x": 78.9,
+     "y": 81.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "12"
+    }
+   ]
+  }
+ ],
+ "52": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Count the objects and tick the correct number.",
+   "say": "Count the things in each group. Tap the circle under the right number.",
+   "button": {
+    "x": 70.5,
+    "y": 48.8
+   },
+   "crop": {
+    "x": 49.0,
+    "y": 51.0,
+    "w": 43.0,
+    "h": 39.5
+   },
+   "options": [
+    {
+     "x": 62.8,
+     "y": 63.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 68.0,
+     "y": 63.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "13"
+    },
+    {
+     "x": 73.4,
+     "y": 63.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "9"
+    },
+    {
+     "x": 78.9,
+     "y": 63.3,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "6"
+    },
+    {
+     "x": 62.8,
+     "y": 81.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "12"
+    },
+    {
+     "x": 68.0,
+     "y": 81.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 73.4,
+     "y": 81.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "14"
+    },
+    {
+     "x": 78.9,
+     "y": 81.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "11"
+    }
+   ]
+  }
+ ],
+ "54": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Count the objects and tick the correct number.",
+   "say": "Count the things in each group. Tap the circle under the right number.",
+   "button": {
+    "x": 70.5,
+    "y": 48.8
+   },
+   "crop": {
+    "x": 49.0,
+    "y": 51.0,
+    "w": 43.0,
+    "h": 39.5
+   },
+   "options": [
+    {
+     "x": 62.8,
+     "y": 63.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "13"
+    },
+    {
+     "x": 68.0,
+     "y": 63.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "12"
+    },
+    {
+     "x": 73.4,
+     "y": 63.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 78.9,
+     "y": 63.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "14"
+    },
+    {
+     "x": 62.8,
+     "y": 81.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 68.0,
+     "y": 81.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "13"
+    },
+    {
+     "x": 73.4,
+     "y": 81.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": true,
+     "label": "15"
+    },
+    {
+     "x": 78.9,
+     "y": 81.4,
+     "w": 4.8,
+     "h": 9.0,
+     "correct": false,
+     "label": "12"
+    }
+   ]
+  }
  ]
 };
