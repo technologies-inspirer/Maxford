@@ -1,3 +1,4 @@
+import extraQuestions from './questions-maxford-maths5-extra.js';
 const box = (x, y, w, h) => ({ x, y, w, h });
 const writing = (title, say, button, crop, lines) => ({
   type: 'question',
@@ -109,6 +110,9 @@ for (const [page, groups] of Object.entries(shapes)) {
   exercise.workbookGuide = { paths: groups.flatMap((strokes, group) => strokes.map(points => ({ points, group }))) };
   questions[page] = [exercise];
 }
+
+// The match, choose and colour exercises, written by tools/make_maxford_maths5.py from the printed pages.
+for (const [page, list] of Object.entries(extraQuestions)) (questions[page] ??= []).push(...list);
 
 window.BOOK_QUESTIONS = window.BOOK_QUESTIONS || {};
 window.BOOK_QUESTIONS['maxford-global-qaida-5-maths'] = questions;
