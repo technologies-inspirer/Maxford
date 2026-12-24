@@ -3973,5 +3973,641 @@ export default {
     }
    ]
   }
+ ],
+ "87": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Circle the odd one in each group.",
+   "say": "Look at each row. Three of them belong together. Tap the one that does not.",
+   "button": {
+    "x": 51.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 12.0,
+    "w": 86.0,
+    "h": 72.0
+   },
+   "options": [
+    {
+     "x": 14.7,
+     "y": 16.9,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "a lollipop"
+    },
+    {
+     "x": 34.5,
+     "y": 16.9,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "a slice of cake"
+    },
+    {
+     "x": 53.4,
+     "y": 16.9,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "an ice cream"
+    },
+    {
+     "x": 72.7,
+     "y": 16.9,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": true,
+     "label": "a lemon"
+    },
+    {
+     "x": 14.7,
+     "y": 34.3,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "a mango"
+    },
+    {
+     "x": 34.5,
+     "y": 34.3,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "an apple"
+    },
+    {
+     "x": 53.4,
+     "y": 34.3,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "a pear"
+    },
+    {
+     "x": 72.7,
+     "y": 34.3,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": true,
+     "label": "a sandwich"
+    },
+    {
+     "x": 14.7,
+     "y": 50.8,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": true,
+     "label": "a crocodile"
+    },
+    {
+     "x": 34.5,
+     "y": 50.8,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "a mantis"
+    },
+    {
+     "x": 53.4,
+     "y": 50.8,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "an ant"
+    },
+    {
+     "x": 72.7,
+     "y": 50.8,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "a butterfly"
+    },
+    {
+     "x": 14.7,
+     "y": 68.2,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "a jacket"
+    },
+    {
+     "x": 34.5,
+     "y": 68.2,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "a shirt"
+    },
+    {
+     "x": 53.4,
+     "y": 68.2,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": false,
+     "label": "a life jacket"
+    },
+    {
+     "x": 72.7,
+     "y": 68.2,
+     "w": 15.0,
+     "h": 13.0,
+     "correct": true,
+     "label": "a pair of shoes"
+    }
+   ]
+  }
+ ],
+ "103": [
+  {
+   "type": "question",
+   "kind": "match",
+   "title": "Match the shapes with the pictures.",
+   "say": "Draw a line from each shape to the thing that is made like it.",
+   "button": {
+    "x": 52.5,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 10.0,
+    "y": 12.0,
+    "w": 85.0,
+    "h": 80.0
+   },
+   "dots": [
+    {
+     "id": "pyramid",
+     "x": 31.5,
+     "y": 21.2
+    },
+    {
+     "id": "pyramid",
+     "x": 68.1,
+     "y": 62.9
+    },
+    {
+     "id": "sphere",
+     "x": 31.5,
+     "y": 42.4
+    },
+    {
+     "id": "sphere",
+     "x": 68.1,
+     "y": 84.5
+    },
+    {
+     "id": "cube",
+     "x": 31.5,
+     "y": 62.9
+    },
+    {
+     "id": "cube",
+     "x": 68.1,
+     "y": 21.2
+    },
+    {
+     "id": "cuboid",
+     "x": 31.5,
+     "y": 84.5
+    },
+    {
+     "id": "cuboid",
+     "x": 68.1,
+     "y": 42.4
+    }
+   ]
+  }
+ ],
+ "104": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Tick (✓) the greater number in each set.",
+   "say": "Tap the circle under the greater number of each pair.",
+   "button": {
+    "x": 51.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 12.0,
+    "w": 86.0,
+    "h": 82.0
+   },
+   "options": [
+    {
+     "x": 14.5,
+     "y": 26.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "2"
+    },
+    {
+     "x": 34.5,
+     "y": 26.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "12"
+    },
+    {
+     "x": 14.5,
+     "y": 42.1,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "20"
+    },
+    {
+     "x": 34.5,
+     "y": 42.1,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "8"
+    },
+    {
+     "x": 14.5,
+     "y": 57.8,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "14"
+    },
+    {
+     "x": 34.5,
+     "y": 57.8,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 14.5,
+     "y": 73.7,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "1"
+    },
+    {
+     "x": 34.5,
+     "y": 73.7,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "4"
+    },
+    {
+     "x": 14.5,
+     "y": 89.4,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "9"
+    },
+    {
+     "x": 34.5,
+     "y": 89.4,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "6"
+    },
+    {
+     "x": 60.2,
+     "y": 26.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "20"
+    },
+    {
+     "x": 79.1,
+     "y": 26.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "3"
+    },
+    {
+     "x": 60.2,
+     "y": 42.1,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "6"
+    },
+    {
+     "x": 79.1,
+     "y": 42.1,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "16"
+    },
+    {
+     "x": 60.2,
+     "y": 57.8,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "11"
+    },
+    {
+     "x": 79.1,
+     "y": 57.8,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "10"
+    },
+    {
+     "x": 60.2,
+     "y": 73.7,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "15"
+    },
+    {
+     "x": 79.1,
+     "y": 73.7,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "7"
+    },
+    {
+     "x": 60.2,
+     "y": 89.4,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "19"
+    },
+    {
+     "x": 79.1,
+     "y": 89.4,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "20"
+    }
+   ],
+   "mark": "tick"
+  },
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Cross (✗) the smaller number in each set.",
+   "say": "Tap the circle under the smaller number of each pair.",
+   "button": {
+    "x": 51.0,
+    "y": 9.8
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 12.0,
+    "w": 86.0,
+    "h": 82.0
+   },
+   "options": [
+    {
+     "x": 14.5,
+     "y": 26.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "2"
+    },
+    {
+     "x": 34.5,
+     "y": 26.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "12"
+    },
+    {
+     "x": 14.5,
+     "y": 42.1,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "20"
+    },
+    {
+     "x": 34.5,
+     "y": 42.1,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "8"
+    },
+    {
+     "x": 14.5,
+     "y": 57.8,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "14"
+    },
+    {
+     "x": 34.5,
+     "y": 57.8,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "10"
+    },
+    {
+     "x": 14.5,
+     "y": 73.7,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "1"
+    },
+    {
+     "x": 34.5,
+     "y": 73.7,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "4"
+    },
+    {
+     "x": 14.5,
+     "y": 89.4,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "9"
+    },
+    {
+     "x": 34.5,
+     "y": 89.4,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "6"
+    },
+    {
+     "x": 60.2,
+     "y": 26.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "20"
+    },
+    {
+     "x": 79.1,
+     "y": 26.3,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "3"
+    },
+    {
+     "x": 60.2,
+     "y": 42.1,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "6"
+    },
+    {
+     "x": 79.1,
+     "y": 42.1,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "16"
+    },
+    {
+     "x": 60.2,
+     "y": 57.8,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "11"
+    },
+    {
+     "x": 79.1,
+     "y": 57.8,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "10"
+    },
+    {
+     "x": 60.2,
+     "y": 73.7,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "15"
+    },
+    {
+     "x": 79.1,
+     "y": 73.7,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "7"
+    },
+    {
+     "x": 60.2,
+     "y": 89.4,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": true,
+     "label": "19"
+    },
+    {
+     "x": 79.1,
+     "y": 89.4,
+     "w": 5.6,
+     "h": 4.6,
+     "correct": false,
+     "label": "20"
+    }
+   ],
+   "mark": "cross"
+  }
+ ],
+ "111": [
+  {
+   "type": "question",
+   "kind": "choose",
+   "title": "Circle the correct option.",
+   "say": "Look at the money in each box, then tap what it is worth.",
+   "button": {
+    "x": 50.5,
+    "y": 24.3
+   },
+   "crop": {
+    "x": 8.0,
+    "y": 26.5,
+    "w": 85.0,
+    "h": 22.0
+   },
+   "options": [
+    {
+     "x": 13.25,
+     "y": 43.1,
+     "w": 8.5,
+     "h": 4.0,
+     "correct": true,
+     "label": "Rs. 1"
+    },
+    {
+     "x": 23.05,
+     "y": 43.1,
+     "w": 8.5,
+     "h": 4.0,
+     "correct": false,
+     "label": "Rs. 2"
+    },
+    {
+     "x": 41.95,
+     "y": 43.1,
+     "w": 8.5,
+     "h": 4.0,
+     "correct": true,
+     "label": "Rs. 5"
+    },
+    {
+     "x": 51.55,
+     "y": 43.1,
+     "w": 8.5,
+     "h": 4.0,
+     "correct": false,
+     "label": "Rs. 2"
+    },
+    {
+     "x": 69.3,
+     "y": 43.1,
+     "w": 9.0,
+     "h": 4.0,
+     "correct": true,
+     "label": "Rs. 10"
+    },
+    {
+     "x": 80.4,
+     "y": 43.1,
+     "w": 9.0,
+     "h": 4.0,
+     "correct": false,
+     "label": "Rs. 20"
+    }
+   ]
+  }
  ]
 };
