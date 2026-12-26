@@ -89,9 +89,20 @@ test('every printed exercise is a question at its place on the page', () => {
 });
 
 test('printed QR codes open the publisher\'s videos, and game fixes point at the games', () => {
-  assert.deepEqual(Object.keys(book.qr), ['11', '12', '15', '16', '19', '20', '22', '23', '24', '27', '29', '31', '32', '34', '35', '36', '38', '39', '40', '42', '43', '44', '46', '49', '50', '52', '53', '54', '56', '57', '58', '60', '61', '62', '64', '65', '67', '68']);   // the printed codes' pages, and the pages their videos belong to (formation, activities, review...)
+  // the printed codes' pages, and the pages their videos belong to (formation, activities, review...)
+  assert.deepEqual(Object.keys(book.qr), ['11', '12', '15', '16', '19', '20', '22', '23', '24', '27', '29', '31', '32', '34', '35', '36', '38', '39', '40', '42', '43', '44', '46',
+    '49', '50', '52', '53', '54', '56', '57', '58', '60', '61', '62', '64', '65', '67', '68', '69', '70', '72', '73', '74', '76', '77', '78', '80', '81', '82', '84', '85', '87',
+    '88', '90', '91', '92', '94', '95', '96', '98', '99', '100', '102', '103', '105', '107', '108', '110', '111', '112', '114', '115', '116', '118', '119', '120', '122', '123',
+    '125', '126', '128', '129', '130', '132']);
   assert.ok(book.qr[11].videos.length && book.qr[11].videos.every(v => /^[\w-]{11}$/.test(v.id) && /letter a/i.test(v.title)), 'page 11: letter a videos');
   assert.ok(book.qr[15].videos.length && book.qr[15].videos.every(v => /^[\w-]{11}$/.test(v.id) && /letter b/i.test(v.title)), 'page 15: letter b videos');
+  // a to z: the sound page has the letter's story, vocabulary and phonic poem, the next page its formation
+  for (const [k, page] of SOUND_PAGES.entries()) {
+    const letter = String.fromCharCode(97 + k);
+    assert.equal(book.qr[page]?.videos.length, 3, `page ${page}: letter ${letter} story, vocabulary and phonic poem`);
+    const formation = (book.qr[page + 1]?.videos || []).map(v => v.title).join(' | ');
+    assert.match(formation, new RegExp(`letter ${letter}${letter}? formation`, 'i'), `page ${page + 1}: letter ${letter} formation`);
+  }
   assert.equal(Object.keys(GAME_FIXES[ID]).length, 26);
   for (const [page, games] of Object.entries(GAME_FIXES[ID])) for (const index of Object.keys(games)) assert.equal(list(page)[index]?.type, 'game', `page ${page}`);
 });
